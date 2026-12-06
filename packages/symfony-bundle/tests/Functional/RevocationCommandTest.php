@@ -7,7 +7,7 @@ namespace Biscuit\BiscuitBundle\Tests\Functional;
 use Biscuit\Auth\Algorithm;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\BlockBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Revocation\RevocationChecker;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
 use Biscuit\BiscuitBundle\Tests\TestKernel;
@@ -71,9 +71,9 @@ final class RevocationCommandTest extends KernelTestCase
     #[Test]
     public function itRevokesTheDeepestBlockOfASecp256r1Token(): void
     {
-        $root = new KeyPair(Algorithm::Secp256r1);
+        $root = PrivateKey::generate(Algorithm::Secp256r1);
         $parent = (new BiscuitBuilder('user("alice")'))
-            ->build($root->getPrivateKey())
+            ->build($root)
             ->append(new BlockBuilder('check if resource("report")'));
         $child = $parent->append(new BlockBuilder('check if operation("read")'));
 

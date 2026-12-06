@@ -9,10 +9,46 @@ use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\PublicKey;
 use Biscuit\Exception\PrivateKeyException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class KeyPairTest extends TestCase
 {
+    private const DEPRECATION = 'KeyPair is deprecated, use Biscuit\\Auth\\PrivateKey instead';
+
+    /** @var list<string> */
+    private array $deprecations = [];
+
+    protected function setUp(): void
+    {
+        set_error_handler(function (int $_level, string $message): bool {
+            $this->deprecations[] = $message;
+
+            return true;
+        }, E_DEPRECATED);
+    }
+
+    protected function tearDown(): void
+    {
+        restore_error_handler();
+    }
+
+    #[Test]
+    public function constructorTriggersDeprecation(): void
+    {
+        new KeyPair();
+
+        static::assertSame(['Biscuit\\Auth\\KeyPair::__construct(): ' . self::DEPRECATION], $this->deprecations);
+    }
+
+    #[Test]
+    public function fromPrivateKeyTriggersDeprecation(): void
+    {
+        KeyPair::fromPrivateKey(PrivateKey::generate());
+
+        static::assertSame(['Biscuit\\Auth\\KeyPair::fromPrivateKey(): ' . self::DEPRECATION], $this->deprecations);
+    }
+
     public function testKeyPairGeneration(): void
     {
         $keyPair = new KeyPair();

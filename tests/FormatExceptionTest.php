@@ -7,7 +7,7 @@ namespace Biscuit\Tests;
 use Biscuit\Auth\Authorizer;
 use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\Exception\Base64Exception;
 use Biscuit\Exception\BiscuitException;
@@ -30,7 +30,7 @@ class FormatExceptionTest extends TestCase
     #[Test]
     public function invalidBase64TokenThrowsBase64Exception(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
         $rootKey = $keyPair->getPublicKey();
         $this->expectException(Base64Exception::class);
 
@@ -46,7 +46,7 @@ class FormatExceptionTest extends TestCase
     #[Test]
     public function invalidByteSequenceThrowsBytesException(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
         $rootKey = $keyPair->getPublicKey();
         $this->expectException(BytesException::class);
 
@@ -62,11 +62,11 @@ class FormatExceptionTest extends TestCase
     #[Test]
     public function verifyingWithWrongRootKeyThrowsSignatureException(): void
     {
-        $rootA = new KeyPair();
-        $rootB = new KeyPair();
+        $rootA = PrivateKey::generate();
+        $rootB = PrivateKey::generate();
 
         $builder = new BiscuitBuilder('user("alice");');
-        $biscuit = $builder->build($rootA->getPrivateKey());
+        $biscuit = $builder->build($rootA);
         $token = $biscuit->toBase64();
 
         $unverified = UnverifiedBiscuit::fromBase64($token);

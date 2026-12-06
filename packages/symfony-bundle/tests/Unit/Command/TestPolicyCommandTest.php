@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Unit\Command;
 
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\Command\TestPolicyCommand;
 use Biscuit\BiscuitBundle\Key\KeyManager;
@@ -292,11 +292,11 @@ final class TestPolicyCommandTest extends TestCase
 
     private function createTokenManager(): BiscuitTokenManager
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
 
         $keyManager = new KeyManager(
             $keyPair->getPublicKey()->toHex(),
-            $keyPair->getPrivateKey()->toHex(),
+            $keyPair->toHex(),
             null,
             null,
         );

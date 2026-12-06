@@ -32,34 +32,32 @@ use Biscuit\Auth\PublicKey;
  */
 trait BiscuitTestTrait
 {
-    private static ?KeyPair $testKeyPair = null;
+    private static ?PrivateKey $testPrivateKey = null;
 
     /**
-     * Gets the test key pair, creating one if it doesn't exist.
+     * Gets the test key pair.
+     *
+     * @deprecated use getTestPrivateKey() and getTestPublicKey() instead
      */
     protected static function getTestKeyPair(): KeyPair
     {
-        if (null === self::$testKeyPair) {
-            self::$testKeyPair = new KeyPair();
-        }
-
-        return self::$testKeyPair;
+        return KeyPair::fromPrivateKey(self::getTestPrivateKey());
     }
 
     /**
-     * Gets the public key from the test key pair.
+     * Gets the public key matching the test private key.
      */
     protected static function getTestPublicKey(): PublicKey
     {
-        return self::getTestKeyPair()->getPublicKey();
+        return self::getTestPrivateKey()->getPublicKey();
     }
 
     /**
-     * Gets the private key from the test key pair.
+     * Gets the test private key, creating one if it doesn't exist.
      */
     protected static function getTestPrivateKey(): PrivateKey
     {
-        return self::getTestKeyPair()->getPrivateKey();
+        return self::$testPrivateKey ??= PrivateKey::generate();
     }
 
     /**
@@ -95,12 +93,12 @@ trait BiscuitTestTrait
     }
 
     /**
-     * Resets the test key pair.
+     * Resets the test keys.
      *
-     * Use this in tearDownAfterClass() or when you need a fresh key pair.
+     * Use this in tearDownAfterClass() or when you need fresh keys.
      */
     protected static function resetTestKeyPair(): void
     {
-        self::$testKeyPair = null;
+        self::$testPrivateKey = null;
     }
 }

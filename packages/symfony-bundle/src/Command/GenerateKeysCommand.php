@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Biscuit\BiscuitBundle\Command;
 
 use Biscuit\Auth\Algorithm;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -44,13 +44,13 @@ final class GenerateKeysCommand extends Command
             default => throw new InvalidArgumentException(sprintf('Unknown algorithm: %s. Use "ed25519" or "secp256r1".', $algorithm)),
         };
 
-        $keyPair = new KeyPair($algo);
+        $privateKey = PrivateKey::generate($algo);
 
         $io->section('Generated Key Pair');
         $io->definitionList(
             ['Algorithm' => $algorithm],
-            ['Public Key' => $keyPair->getPublicKey()->toHex()],
-            ['Private Key' => $keyPair->getPrivateKey()->toHex()],
+            ['Public Key' => $privateKey->getPublicKey()->toHex()],
+            ['Private Key' => $privateKey->toHex()],
         );
 
         $io->warning('Store the private key securely! It will not be shown again.');
@@ -64,8 +64,8 @@ final class GenerateKeysCommand extends Command
             sprintf("        private_key: '%%env(BISCUIT_PRIVATE_KEY)%%'"),
             '',
             '# Add to your .env.local:',
-            sprintf('BISCUIT_PUBLIC_KEY=%s', $keyPair->getPublicKey()->toHex()),
-            sprintf('BISCUIT_PRIVATE_KEY=%s', $keyPair->getPrivateKey()->toHex()),
+            sprintf('BISCUIT_PUBLIC_KEY=%s', $privateKey->getPublicKey()->toHex()),
+            sprintf('BISCUIT_PRIVATE_KEY=%s', $privateKey->toHex()),
         ]);
 
         $io->success('Key pair generated successfully.');

@@ -6,7 +6,7 @@ namespace Biscuit\Laravel\Tests;
 
 use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Laravel\BiscuitServiceProvider;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Config;
@@ -17,7 +17,7 @@ use Orchestra\Testbench\TestCase as Testbench;
  */
 abstract class TestCase extends Testbench
 {
-    private KeyPair $keys;
+    private PrivateKey $privateKey;
 
     protected function getPackageProviders($app): array
     {
@@ -26,10 +26,10 @@ abstract class TestCase extends Testbench
 
     protected function defineEnvironment($app): void
     {
-        $this->keys = new KeyPair();
+        $this->privateKey = PrivateKey::generate();
 
-        Config::set('biscuit.public_key', $this->keys->getPublicKey()->toHex());
-        Config::set('biscuit.private_key', $this->keys->getPrivateKey()->toHex());
+        Config::set('biscuit.public_key', $this->privateKey->getPublicKey()->toHex());
+        Config::set('biscuit.private_key', $this->privateKey->toHex());
         Config::set('biscuit.cookie', 'biscuit');
         Config::set('biscuit.policies', [
             'posts.read' => 'allow if right("posts", "read")',
@@ -46,14 +46,14 @@ abstract class TestCase extends Testbench
         $router->get('/posts/{post}', static fn(string $post): string => $post)->middleware('can:posts.edit,post');
     }
 
-    public function keys(): KeyPair
+    public function privateKey(): PrivateKey
     {
-        return $this->keys;
+        return $this->privateKey;
     }
 
     public function mint(string $code): Biscuit
     {
-        return (new BiscuitBuilder($code))->build($this->keys->getPrivateKey());
+        return (new BiscuitBuilder($code))->build($this->privateKey);
     }
 
     /**
