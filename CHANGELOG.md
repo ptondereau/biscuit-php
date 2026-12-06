@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-06
+
 ### Extension
 
 #### Added
@@ -185,7 +187,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Extension releases up to 0.5.6 are described in the [GitHub releases](https://github.com/ptondereau/biscuit-php/releases).
 
-[Unreleased]: https://github.com/ptondereau/biscuit-php/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/ptondereau/biscuit-php/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/ptondereau/biscuit-php/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/ptondereau/biscuit-php/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/ptondereau/biscuit-php/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/ptondereau/biscuit-php/compare/v0.6.0...v0.7.0
