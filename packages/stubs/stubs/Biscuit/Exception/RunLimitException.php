@@ -19,6 +19,7 @@ namespace Biscuit\Exception;
  * - `1` too many facts generated
  * - `2` too many engine iterations
  * - `3` too much time spent (default limit is 1 ms)
+ * - `4` too many evaluation steps
  *
  * ```php
  * try {

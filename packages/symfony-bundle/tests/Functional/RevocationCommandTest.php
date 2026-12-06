@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Functional;
 
+use Biscuit\Auth\Algorithm;
+use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\BlockBuilder;
+use Biscuit\Auth\KeyPair;
 use Biscuit\BiscuitBundle\Revocation\RevocationChecker;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
 use Biscuit\BiscuitBundle\Tests\TestKernel;
@@ -58,6 +61,29 @@ final class RevocationCommandTest extends KernelTestCase
 
         self::assertSame(Command::SUCCESS, $exit);
         self::assertStringContainsString($deepest, $tester->getDisplay());
+
+        $checker = self::getContainer()->get(RevocationChecker::class);
+        self::assertInstanceOf(RevocationChecker::class, $checker);
+        self::assertTrue($checker->check($child)->isRevoked());
+        self::assertFalse($checker->check($parent)->isRevoked(), 'The ancestor must keep working.');
+    }
+
+    #[Test]
+    public function itRevokesTheDeepestBlockOfASecp256r1Token(): void
+    {
+        $root = new KeyPair(Algorithm::Secp256r1);
+        $parent = (new BiscuitBuilder('user("alice")'))
+            ->build($root->getPrivateKey())
+            ->append(new BlockBuilder('check if resource("report")'));
+        $child = $parent->append(new BlockBuilder('check if operation("read")'));
+
+        $this->bootWithInMemoryStore();
+
+        $tester = $this->tester('biscuit:revocation:revoke');
+        $exit = $tester->execute(['token' => $child->toBase64()]);
+
+        self::assertSame(Command::SUCCESS, $exit);
+        self::assertStringContainsString('> 2: ' . $child->revocationIds()[2], $tester->getDisplay());
 
         $checker = self::getContainer()->get(RevocationChecker::class);
         self::assertInstanceOf(RevocationChecker::class, $checker);

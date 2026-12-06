@@ -258,6 +258,57 @@ try {
 
 Arguments left `null` keep their current value. Limits travel with snapshots.
 
+### Deserialization Limits
+
+`Biscuit::fromBase64()`, `Biscuit::fromBytes()` and `UnverifiedBiscuit::fromBase64()`
+accept every valid token by default. Pass `DeserializationLimits` to reject a token
+while it is deserialized, for example when it is too large or has too many blocks:
+
+```php
+$limits = new DeserializationLimits(
+    maxTokenSize: 4096,
+    maxBlocks: 4,
+    allowedInternalSigningAlgorithms: [Algorithm::Ed25519],
+    attenuations: new BlockLimits(maxFacts: 0, maxRules: 0, allowClosures: false),
+);
+
+try {
+    $token = Biscuit::fromBase64($serialized, $rootPublicKey, $limits);
+} catch (DeserializationLimitException $e) {
+    // the token goes over a limit
+} catch (FormatException $e) {
+    // the token is not valid
+}
+```
+
+Arguments left `null` allow everything. `authority` and `attenuations` take the
+`BlockLimits` of the authority block and of each attenuation block. `BlockLimits`
+also takes allow-lists of Datalog features, such as `allowedCheckKinds` or
+`allowedBinaryOps`.
+
+`DeserializationLimits::allowNothing()` and `BlockLimits::allowNothing()` take the
+same arguments and start from limits that allow nothing, so you enable only what
+your tokens use:
+
+```php
+$limits = DeserializationLimits::allowNothing(
+    maxTokenSize: 1024,
+    maxBlocks: 1,
+    minSignatureVersion: 0,
+    allowUnsealedTokens: true,
+    allowedInternalSigningAlgorithms: [Algorithm::Ed25519],
+    authority: BlockLimits::allowNothing(
+        maxBlockSize: 512,
+        maxFacts: 8,
+        maxSymbolsPerBlock: 16,
+        maxTermsPerPredicate: 2,
+        maxNameLength: 32,
+        maxStringLength: 64,
+        allowedTermTypes: [TermType::StringTerm],
+    ),
+);
+```
+
 ### Root Key Rotation
 
 Set a root key ID on the token. To verify the token, give a key set. The key set uses the root key ID as the index.

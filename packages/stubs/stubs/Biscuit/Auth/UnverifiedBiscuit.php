@@ -7,6 +7,7 @@ namespace Biscuit\Auth;
 use Biscuit\Exception\Base64Exception;
 use Biscuit\Exception\BlockAppendException;
 use Biscuit\Exception\BuilderStateException;
+use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\SignatureException;
 use Biscuit\Exception\SnapshotException;
 use Error;
@@ -37,9 +38,12 @@ class UnverifiedBiscuit
      * Deserializes a token from a URL-safe base64 string, without verifying
      * its signatures.
      *
+     * @param DeserializationLimits|null $limits Restrictions on the token. Null allows everything.
+     *
+     * @throws DeserializationLimitException If the token does not respect $limits.
      * @throws Base64Exception If the input is not a valid token.
      */
-    public static function fromBase64(string $data): UnverifiedBiscuit
+    public static function fromBase64(string $data, ?DeserializationLimits $limits = null): UnverifiedBiscuit
     {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::fromBase64() should be implemented by the biscuit_php extension.',
@@ -94,6 +98,10 @@ class UnverifiedBiscuit
 
     /**
      * Returns one hex-encoded revocation identifier per block, in order.
+     *
+     * For each block signed with secp256r1, the alternate form of its
+     * signature follows the block identifiers. The identifier of block `$i`
+     * is always at index `$i`.
      *
      * Revocation identifiers are unique: tokens generated separately with
      * the same contents will have different revocation ids.

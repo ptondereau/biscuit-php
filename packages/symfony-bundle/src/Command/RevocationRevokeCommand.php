@@ -194,7 +194,8 @@ final class RevocationRevokeCommand extends Command
         }
 
         $io->section('Revocation chain');
-        $target = (bool) $input->getOption('all-ids') ? null : $chain[\count($chain) - 1];
+        $blockCount = $token->blockCount();
+        $target = (bool) $input->getOption('all-ids') ? null : $chain[$blockCount - 1];
 
         foreach ($chain as $index => $id) {
             $io->writeln(sprintf(
@@ -202,7 +203,11 @@ final class RevocationRevokeCommand extends Command
                 null === $target || $id === $target ? '>' : ' ',
                 $index,
                 $id,
-                0 === $index ? ' (authority)' : '',
+                match (true) {
+                    0 === $index => ' (authority)',
+                    $index >= $blockCount => ' (alternate signature)',
+                    default => '',
+                },
             ));
         }
 

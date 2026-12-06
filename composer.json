@@ -21,7 +21,7 @@
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5.62",
-        "carthage-software/mago": "1.59.0"
+        "carthage-software/mago": "1.65.1"
     },
     "config": {
         "allow-plugins": {

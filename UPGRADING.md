@@ -1,5 +1,21 @@
 # Upgrading Guide
 
+## Upgrading from v0.8.1 to v0.8.2
+
+`revocationIds()` now returns more identifiers than blocks for a token with secp256r1 signatures. Each of these signatures has an alternate form, and biscuit-auth 7.0.0-rc.1 lists it after the block identifiers. The identifier of block `$i` is still at index `$i`:
+
+```php
+// Before
+$deepest = $ids[count($ids) - 1];
+
+// After
+$deepest = $ids[$token->blockCount() - 1];
+```
+
+Keep checking every identifier of `revocationIds()` against your revocation list, so a token is rejected under both forms of a revoked signature.
+
+Update `ptondereau/biscuit-symfony-bundle` together with the extension. The 0.8.1 bundle revokes the wrong identifier for these tokens.
+
 ## Upgrading from v0.7.x to v0.8.0
 
 Datalog evaluation now stops after 1000 steps, from the step counter of biscuit-auth 7. An authorizer that goes over throws a `RunLimitException` with code `4`. Raise the limit on the builder:

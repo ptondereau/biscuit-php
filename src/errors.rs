@@ -1,4 +1,4 @@
-use biscuit_auth::error::{Logic, RunLimit, Token};
+use biscuit_auth::error::{Format, Logic, RunLimit, Token};
 use biscuit_parser::error::LanguageError;
 use ext_php_rs::class::RegisteredClass;
 use ext_php_rs::convert::IntoZval;
@@ -304,6 +304,11 @@ marker_subclass!(
     "Biscuit\\Exception\\SnapshotException",
     FormatException
 );
+marker_subclass!(
+    DeserializationLimitException,
+    "Biscuit\\Exception\\DeserializationLimitException",
+    FormatException
+);
 
 #[php_class]
 #[php(name = "Biscuit\\Exception\\BuildException")]
@@ -348,7 +353,7 @@ impl From<BiscuitError> for PhpException {
     fn from(err: BiscuitError) -> Self {
         let message = err.to_string();
         if let Some(limit) = find_run_limit(&err) {
-            return build_run_limit_exception(limit, format!("{message}: {limit}"));
+            return build_run_limit_exception(limit, message);
         }
         match err {
             BiscuitError::Key { kind, .. } => match kind {
@@ -357,6 +362,9 @@ impl From<BiscuitError> for PhpException {
             },
             BiscuitError::Datalog { kind, source } => {
                 build_datalog_exception(kind, &*source, message)
+            }
+            BiscuitError::Format { source, .. } if exceeds_deserialization_limits(&*source) => {
+                PhpException::from_class::<DeserializationLimitException>(message)
             }
             BiscuitError::Format { kind, .. } => match kind {
                 FormatKind::Base64 => PhpException::from_class::<Base64Exception>(message),
@@ -475,6 +483,15 @@ fn find_language_error<'a>(
         current = e.source();
     }
     None
+}
+
+fn exceeds_deserialization_limits(err: &(dyn std::error::Error + 'static)) -> bool {
+    matches!(
+        err.downcast_ref::<Token>(),
+        Some(Token::Format(
+            Format::TokenLimit(_) | Format::BlockLimit { .. }
+        ))
+    )
 }
 
 fn find_run_limit<'a>(err: &'a (dyn std::error::Error + 'static)) -> Option<&'a RunLimit> {
