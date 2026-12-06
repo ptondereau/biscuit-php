@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -83,10 +83,10 @@ jobs:
     name: Build Linux x86_64 musl - PHP ${{ matrix.php-version }} (${{ matrix.phpts }})
     runs-on: ubuntu-latest
     container:
-      image: php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || 'cli' }}-alpine
+      image: php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || matrix.php-version < 8.6 && 'cli' || 'nts' }}-alpine
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
     env:
       RUSTFLAGS: "-C target-feature=-crt-static -C linker=gcc"
@@ -147,7 +147,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -205,7 +205,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -218,7 +218,7 @@ jobs:
             -w /workspace \
             -e RUSTFLAGS="-C target-feature=-crt-static -C linker=gcc" \
             -e LIBCLANG_PATH=/usr/lib \
-            php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || 'cli' }}-alpine \
+            php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || matrix.php-version < 8.6 && 'cli' || 'nts' }}-alpine \
             sh -c '
               apk add --no-cache \
                 curl bash build-base openssl-dev pkgconfig git \
@@ -250,7 +250,7 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
         include:
           - { php-version: "8.1", compiler: "vs16" }
@@ -258,6 +258,7 @@ jobs:
           - { php-version: "8.3", compiler: "vs16" }
           - { php-version: "8.4", compiler: "vs17" }
           - { php-version: "8.5", compiler: "vs17" }
+          - { php-version: "8.6", compiler: "vs18" }
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -315,7 +316,7 @@ jobs:
     runs-on: macos-latest
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -374,7 +375,7 @@ jobs:
     needs: build-linux-x86_64
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -402,11 +403,11 @@ jobs:
     name: Verify Linux x86_64 musl - PHP ${{ matrix.php-version }} (${{ matrix.phpts }})
     runs-on: ubuntu-latest
     container:
-      image: php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || 'cli' }}-alpine
+      image: php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || matrix.php-version < 8.6 && 'cli' || 'nts' }}-alpine
     needs: build-linux-x86_64-musl
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -431,7 +432,7 @@ jobs:
     needs: build-linux-arm64
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -461,7 +462,7 @@ jobs:
     needs: build-linux-arm64-musl
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -476,7 +477,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}/dist:/dist" \
             -w /dist \
-            php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || 'cli' }}-alpine \
+            php:${{ matrix.php-version }}-${{ matrix.phpts == 'ts' && 'zts' || matrix.php-version < 8.6 && 'cli' || 'nts' }}-alpine \
             sh -c '
               apk add --no-cache unzip &&
               unzip *.zip &&
@@ -489,7 +490,7 @@ jobs:
     needs: build-macos-arm64
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
 
     steps:
@@ -519,7 +520,7 @@ jobs:
     needs: build-windows
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         phpts: ["ts", "nts"]
         include:
           - { php-version: "8.1", compiler: "vs16" }
@@ -527,6 +528,7 @@ jobs:
           - { php-version: "8.3", compiler: "vs16" }
           - { php-version: "8.4", compiler: "vs17" }
           - { php-version: "8.5", compiler: "vs17" }
+          - { php-version: "8.6", compiler: "vs18" }
 
     steps:
       - name: Install PHP ${{ matrix.php-version }} (${{ matrix.phpts }})

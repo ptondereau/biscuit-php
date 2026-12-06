@@ -45,7 +45,7 @@ impl Rule {
     pub fn __construct(
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut rule: biscuit_auth::builder::Rule =
             biscuit_auth::builder::Rule::try_from(source).datalog(DatalogKind::Rule)?;
@@ -142,7 +142,7 @@ impl Check {
     pub fn __construct(
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut check: biscuit_auth::builder::Check =
             biscuit_auth::builder::Check::try_from(source).datalog(DatalogKind::Check)?;
@@ -190,7 +190,7 @@ impl Policy {
     pub fn __construct(
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut policy: biscuit_auth::builder::Policy =
             biscuit_auth::builder::Policy::try_from(source).datalog(DatalogKind::Policy)?;

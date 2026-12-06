@@ -55,7 +55,7 @@ composer check
 
 This runs `php-cs-fixer`, `phpstan` at level 8 and `phpunit`. Run `composer cs-fix` to fix style issues.
 
-CI runs it against PHP 8.1 to 8.5 and Symfony 6.4, 7.4 and 8.1. To reproduce a specific cell locally, set the relevant Symfony version constraint and run `composer update` before `composer check`.
+CI runs it against PHP 8.1 to 8.6 and Symfony 6.4, 7.4, 8.1 and 8.2. To reproduce a specific cell locally, set the relevant Symfony version constraint and run `composer update` before `composer check`.
 
 ### Laravel package
 
@@ -67,7 +67,7 @@ composer check
 
 This runs `mago` format, lint and analyze, `phpstan` at level max and `pest`. Run `composer format` to fix formatting.
 
-CI runs it against PHP 8.2 to 8.5 and Laravel 12 and 13.
+CI runs it against PHP 8.2 to 8.6 and Laravel 12 and 13. PHP 8.6 runs with Laravel 13 only.
 
 ## Pull request expectations
 
