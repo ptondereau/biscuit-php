@@ -7,7 +7,7 @@ namespace Biscuit\Tests;
 use Biscuit\Auth\Authorizer;
 use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\BiscuitBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\Rule;
 use Biscuit\Exception\AuthorizationException;
 use Exception;
@@ -137,9 +137,9 @@ class AuthorizerStatisticsTest extends TestCase
 
     public function testFactCountDistinguishesOrigins(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $builder = new BiscuitBuilder('a(1);');
-        $token = $builder->build($root->getPrivateKey());
+        $token = $builder->build($root);
         $authBuilder = new AuthorizerBuilder('a(1); allow if true;');
         $authorizer = $authBuilder->build($token);
 

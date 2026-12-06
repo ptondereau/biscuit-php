@@ -11,7 +11,6 @@ use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\BlockBuilder;
 use Biscuit\Auth\Check;
 use Biscuit\Auth\Fact;
-use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\MatchedPolicy;
 use Biscuit\Auth\Policy;
 use Biscuit\Auth\PrivateKey;
@@ -28,29 +27,6 @@ use TypeError;
 
 class BiscuitTest extends TestCase
 {
-    public function testKeyPairGeneration(): void
-    {
-        $kp = new KeyPair();
-        static::assertInstanceOf(KeyPair::class, $kp);
-
-        $publicKey = $kp->getPublicKey();
-        static::assertInstanceOf(PublicKey::class, $publicKey);
-
-        $privateKey = $kp->getPrivateKey();
-        static::assertInstanceOf(PrivateKey::class, $privateKey);
-    }
-
-    public function testKeyPairFromPrivateKey(): void
-    {
-        $privateKeyHex = 'ed25519-private/473b5189232f3f597b5c2f3f9b0d5e28b1ee4e7cce67ec6b7fbf5984157a6b97';
-        $privateKey = new PrivateKey($privateKeyHex);
-
-        $kp = KeyPair::fromPrivateKey($privateKey);
-        static::assertInstanceOf(KeyPair::class, $kp);
-
-        static::assertSame($privateKeyHex, $kp->getPrivateKey()->toHex());
-    }
-
     public function testPublicKeyFromHex(): void
     {
         $publicKeyHex = 'ed25519/acdd6d5b53bfee478bf689f8e012fe7988bf755e3d7c5152947abc149bc20189';
@@ -91,7 +67,7 @@ class BiscuitTest extends TestCase
 
     public function testBiscuitBuilder(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
 
         $builder->addCode('user("alice")');
@@ -99,24 +75,24 @@ class BiscuitTest extends TestCase
         $builder->addRule(new Rule('can_read($user, $res) <- user($user), resource($res)'));
         $builder->addCheck(new Check('check if user($u)'));
 
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         static::assertInstanceOf(Biscuit::class, $biscuit);
     }
 
     public function testBiscuitBuilderWithParameters(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
 
         $builder->addCode('user({username}); resource({res});', ['username' => 'alice', 'res' => 'file1']);
 
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         static::assertInstanceOf(Biscuit::class, $biscuit);
     }
 
     public function testBiscuitBuilderAddCodeWithOptionalParams(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
 
         // Without params (existing behavior)
@@ -125,7 +101,7 @@ class BiscuitTest extends TestCase
         // With params (new unified API)
         $builder->addCode('resource({res})', ['res' => 'file1']);
 
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         static::assertInstanceOf(Biscuit::class, $biscuit);
         static::assertStringContainsString('user("alice")', $biscuit->blockSource(0));
         static::assertStringContainsString('resource("file1")', $biscuit->blockSource(0));
@@ -133,11 +109,11 @@ class BiscuitTest extends TestCase
 
     public function testBiscuitBuilderConstructorWithCode(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
 
         // Constructor with code and params
         $builder = new BiscuitBuilder('user({id})', ['id' => 'alice']);
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
 
         static::assertInstanceOf(Biscuit::class, $biscuit);
         static::assertStringContainsString('user("alice")', $biscuit->blockSource(0));
@@ -169,7 +145,6 @@ class BiscuitTest extends TestCase
     {
         $privateKeyHex = 'ed25519-private/473b5189232f3f597b5c2f3f9b0d5e28b1ee4e7cce67ec6b7fbf5984157a6b97';
         $privateKey = new PrivateKey($privateKeyHex);
-        $kp = KeyPair::fromPrivateKey($privateKey);
 
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
@@ -179,23 +154,23 @@ class BiscuitTest extends TestCase
         $base64 = $biscuit->toBase64();
         static::assertIsString($base64);
 
-        $parsed = Biscuit::fromBase64($base64, $kp->getPublicKey());
+        $parsed = Biscuit::fromBase64($base64, $privateKey->getPublicKey());
         static::assertInstanceOf(Biscuit::class, $parsed);
 
         $bytes = $biscuit->toBytes();
         static::assertIsArray($bytes);
 
-        $parsed2 = Biscuit::fromBytes(pack('C*', ...$bytes), $kp->getPublicKey());
+        $parsed2 = Biscuit::fromBytes(pack('C*', ...$bytes), $privateKey->getPublicKey());
         static::assertInstanceOf(Biscuit::class, $parsed2);
     }
 
     public function testBiscuitAppend(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
 
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         static::assertSame(1, $biscuit->blockCount());
 
         $block = new BlockBuilder();
@@ -226,10 +201,10 @@ class BiscuitTest extends TestCase
 
     public function testAuthorizerBuilder(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user("alice")');
-        $biscuit = $biscuitBuilder->build($kp->getPrivateKey());
+        $biscuit = $biscuitBuilder->build($kp);
 
         $authBuilder = new AuthorizerBuilder();
         $authBuilder->addCode('allow if user("alice")');
@@ -244,10 +219,10 @@ class BiscuitTest extends TestCase
 
     public function testAuthorizerBuilderWithParameters(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user("alice")');
-        $biscuit = $biscuitBuilder->build($kp->getPrivateKey());
+        $biscuit = $biscuitBuilder->build($kp);
 
         $authBuilder = new AuthorizerBuilder();
         $authBuilder->addCode('allow if user({username})', ['username' => 'alice']);
@@ -272,7 +247,6 @@ class BiscuitTest extends TestCase
     {
         $privateKeyHex = 'ed25519-private/473b5189232f3f597b5c2f3f9b0d5e28b1ee4e7cce67ec6b7fbf5984157a6b97';
         $privateKey = new PrivateKey($privateKeyHex);
-        $kp = KeyPair::fromPrivateKey($privateKey);
 
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user({id})', ['id' => '1234']);
@@ -288,7 +262,7 @@ class BiscuitTest extends TestCase
         $biscuit = $biscuit->append($block);
 
         $token = $biscuit->toBase64();
-        $parsedToken = Biscuit::fromBase64($token, $kp->getPublicKey());
+        $parsedToken = Biscuit::fromBase64($token, $privateKey->getPublicKey());
 
         $authBuilder = new AuthorizerBuilder();
         $authBuilder->addCode('allow if user({id})', ['id' => '1234']);
@@ -301,11 +275,11 @@ class BiscuitTest extends TestCase
 
     public function testAuthorizerQuery(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
 
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user({id})', ['id' => '1234']);
-        $biscuit = $biscuitBuilder->build($kp->getPrivateKey());
+        $biscuit = $biscuitBuilder->build($kp);
 
         $authBuilder = new AuthorizerBuilder();
         $authBuilder->addCode('allow if user($u)');
@@ -323,7 +297,6 @@ class BiscuitTest extends TestCase
     {
         $privateKeyHex = 'ed25519-private/473b5189232f3f597b5c2f3f9b0d5e28b1ee4e7cce67ec6b7fbf5984157a6b97';
         $privateKey = new PrivateKey($privateKeyHex);
-        $kp = KeyPair::fromPrivateKey($privateKey);
 
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user({id})', ['id' => '1234']);
@@ -372,19 +345,19 @@ class BiscuitTest extends TestCase
 
     public function testUnverifiedBiscuit(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $pubkey = new PublicKey('ed25519/acdd6d5b53bfee478bf689f8e012fe7988bf755e3d7c5152947abc149bc20189');
 
         $builder1 = new BiscuitBuilder();
         $builder1->addCode('test(true)');
 
-        $token1 = $builder1->build($kp->getPrivateKey());
+        $token1 = $builder1->build($kp);
         $base64_1 = $token1->toBase64();
 
         $builder2 = new BiscuitBuilder();
         $builder2->addCode('test(true)');
         $builder2->setRootKeyId(42);
-        $token2 = $builder2->build($kp->getPrivateKey());
+        $token2 = $builder2->build($kp);
         $block = new BlockBuilder();
         $block->addCode('test(false)');
         $token2 = $token2->append($block);
@@ -404,7 +377,6 @@ class BiscuitTest extends TestCase
     {
         $privateKeyHex = 'ed25519-private/473b5189232f3f597b5c2f3f9b0d5e28b1ee4e7cce67ec6b7fbf5984157a6b97';
         $privateKey = new PrivateKey($privateKeyHex);
-        $kp = KeyPair::fromPrivateKey($privateKey);
 
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
@@ -413,16 +385,16 @@ class BiscuitTest extends TestCase
         $base64 = $biscuit->toBase64();
         $utoken = UnverifiedBiscuit::fromBase64($base64);
 
-        $verified = $utoken->verify($kp->getPublicKey());
+        $verified = $utoken->verify($privateKey->getPublicKey());
         static::assertInstanceOf(Biscuit::class, $verified);
     }
 
     public function testUnverifiedBiscuitAppend(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
 
         $base64 = $biscuit->toBase64();
         $utoken = UnverifiedBiscuit::fromBase64($base64);
@@ -436,10 +408,10 @@ class BiscuitTest extends TestCase
 
     public function testRevocationIds(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
 
         $revocationIds = $biscuit->revocationIds();
         static::assertIsArray($revocationIds);
@@ -455,19 +427,19 @@ class BiscuitTest extends TestCase
 
     public function testThirdPartyBlocks(): void
     {
-        $rootKp = new KeyPair();
+        $rootKp = PrivateKey::generate();
         $biscuitBuilder = new BiscuitBuilder();
         $biscuitBuilder->addCode('user({id})', ['id' => '1234']);
-        $biscuit = $biscuitBuilder->build($rootKp->getPrivateKey());
+        $biscuit = $biscuitBuilder->build($rootKp);
 
-        $thirdPartyKp = new KeyPair();
+        $thirdPartyKp = PrivateKey::generate();
         $newBlock = new BlockBuilder();
         $newBlock->addCode('external_fact({fact})', ['fact' => '56']);
 
         $thirdPartyRequest = $biscuit->thirdPartyRequest();
         static::assertInstanceOf(ThirdPartyRequest::class, $thirdPartyRequest);
 
-        $thirdPartyBlock = $thirdPartyRequest->createBlock($thirdPartyKp->getPrivateKey(), $newBlock);
+        $thirdPartyBlock = $thirdPartyRequest->createBlock($thirdPartyKp, $newBlock);
         static::assertInstanceOf(ThirdPartyBlock::class, $thirdPartyBlock);
 
         $biscuitWithThirdParty = $biscuit->appendThirdParty($thirdPartyKp->getPublicKey(), $thirdPartyBlock);
@@ -487,9 +459,6 @@ class BiscuitTest extends TestCase
 
         $privateKey = PrivateKey::fromPem($privatePem);
         static::assertSame($privateKeyHex, $privateKey->toHex());
-
-        $kp = KeyPair::fromPrivateKey($privateKey);
-        static::assertInstanceOf(KeyPair::class, $kp);
     }
 
     public function testDERKeyImport(): void
@@ -501,19 +470,16 @@ class BiscuitTest extends TestCase
 
         $privateKey = PrivateKey::fromDer($privateDer);
         static::assertSame($privateKeyHex, $privateKey->toHex());
-
-        $kp = KeyPair::fromPrivateKey($privateKey);
-        static::assertInstanceOf(KeyPair::class, $kp);
     }
 
     public function testSetRootKeyId(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
         $builder->setRootKeyId(42);
 
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         $base64 = $biscuit->toBase64();
 
         $utoken = UnverifiedBiscuit::fromBase64($base64);
@@ -522,11 +488,11 @@ class BiscuitTest extends TestCase
 
     public function testFromBase64WithRootKeySetSelectsKeyByRootKeyId(): void
     {
-        $previous = new KeyPair();
-        $current = new KeyPair();
+        $previous = PrivateKey::generate();
+        $current = PrivateKey::generate();
         $builder = new BiscuitBuilder('user("alice")');
         $builder->setRootKeyId(2);
-        $token = $builder->build($current->getPrivateKey());
+        $token = $builder->build($current);
 
         $parsed = Biscuit::fromBase64($token->toBase64(), [
             1 => $previous->getPublicKey(),
@@ -538,10 +504,10 @@ class BiscuitTest extends TestCase
 
     public function testFromBase64WithRootKeySetRejectsUnknownRootKeyId(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder('user("alice")');
         $builder->setRootKeyId(3);
-        $token = $builder->build($kp->getPrivateKey());
+        $token = $builder->build($kp);
 
         $this->expectException(Base64Exception::class);
 
@@ -550,8 +516,8 @@ class BiscuitTest extends TestCase
 
     public function testFromBase64WithRootKeySetRejectsTokenWithoutRootKeyId(): void
     {
-        $kp = new KeyPair();
-        $token = (new BiscuitBuilder('user("alice")'))->build($kp->getPrivateKey());
+        $kp = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice")'))->build($kp);
 
         $this->expectException(Base64Exception::class);
 
@@ -560,10 +526,10 @@ class BiscuitTest extends TestCase
 
     public function testFromBytesWithRootKeySetSelectsKeyByRootKeyId(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder('user("alice")');
         $builder->setRootKeyId(7);
-        $token = $builder->build($kp->getPrivateKey());
+        $token = $builder->build($kp);
 
         $parsed = Biscuit::fromBytes(pack('C*', ...$token->toBytes()), [7 => $kp->getPublicKey()]);
 
@@ -572,10 +538,10 @@ class BiscuitTest extends TestCase
 
     public function testUnverifiedBiscuitVerifyWithRootKeySetSelectsKeyByRootKeyId(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder('user("alice")');
         $builder->setRootKeyId(5);
-        $token = $builder->build($kp->getPrivateKey());
+        $token = $builder->build($kp);
 
         $verified = UnverifiedBiscuit::fromBase64($token->toBase64())->verify([5 => $kp->getPublicKey()]);
 
@@ -584,8 +550,8 @@ class BiscuitTest extends TestCase
 
     public function testFromBase64RejectsRootKeySetWithNonPublicKeyValues(): void
     {
-        $kp = new KeyPair();
-        $token = (new BiscuitBuilder('user("alice")'))->build($kp->getPrivateKey());
+        $kp = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice")'))->build($kp);
 
         $this->expectException(TypeError::class);
 
@@ -683,38 +649,38 @@ class BiscuitTest extends TestCase
 
     public function testBiscuitBuilderReusableAfterBuild(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
 
         // Build the first biscuit
-        $biscuit1 = $builder->build($kp->getPrivateKey());
+        $biscuit1 = $builder->build($kp);
         static::assertInstanceOf(Biscuit::class, $biscuit1);
 
         // Builder should be reusable - can build again (clones internally)
-        $biscuit2 = $builder->build($kp->getPrivateKey());
+        $biscuit2 = $builder->build($kp);
         static::assertInstanceOf(Biscuit::class, $biscuit2);
     }
 
     public function testBiscuitBuilderAddCodeAfterBuild(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $builder->build($kp->getPrivateKey());
+        $builder->build($kp);
 
         // Can still add code after build since build() clones instead of consuming
         $builder->addCode('resource("file1")');
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
         static::assertStringContainsString('resource("file1")', $biscuit->blockSource(0));
     }
 
     public function testBiscuitBuilderToStringAfterBuild(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $builder->build($kp->getPrivateKey());
+        $builder->build($kp);
 
         // Can still convert to string after build
         $str = (string) $builder;
@@ -723,10 +689,10 @@ class BiscuitTest extends TestCase
 
     public function testAuthorizerBuilderReusableAfterBuild(): void
     {
-        $kp = new KeyPair();
+        $kp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $biscuit = $builder->build($kp->getPrivateKey());
+        $biscuit = $builder->build($kp);
 
         $authBuilder = new AuthorizerBuilder();
         $authBuilder->addCode('allow if user("alice")');

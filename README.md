@@ -111,14 +111,14 @@ The stubs ship with full docblocks (usage examples, precise types, and `@throws`
 ```php
 <?php
 
-use Biscuit\Auth\{Biscuit, BiscuitBuilder, KeyPair, AuthorizerBuilder};
+use Biscuit\Auth\{Biscuit, BiscuitBuilder, PrivateKey, AuthorizerBuilder};
 
-// Generate a keypair
-$root = new KeyPair();
+// Generate a root key
+$root = PrivateKey::generate();
 
 // Create a biscuit token (can pass code directly to constructor)
 $builder = new BiscuitBuilder('user("alice"); resource("file1")');
-$biscuit = $builder->build($root->getPrivateKey());
+$biscuit = $builder->build($root);
 
 // Serialize to base64
 $token = $biscuit->toBase64();
@@ -145,12 +145,12 @@ echo "Authorized by policy #{$policy->getPolicyId()} ({$policy->getKind()})";
 $biscuit = $builder->build($rootKey);
 
 // Third-party attestation
-$thirdPartyKey = new KeyPair();
+$thirdPartyKey = PrivateKey::generate();
 $request = $biscuit->thirdPartyRequest();
 
 $externalBlock = new BlockBuilder();
 $externalBlock->addCode('external_fact("verified");');
-$signedBlock = $request->createBlock($thirdPartyKey->getPrivateKey(), $externalBlock);
+$signedBlock = $request->createBlock($thirdPartyKey, $externalBlock);
 
 $biscuitWithAttestation = $biscuit->appendThirdParty(
     $thirdPartyKey->getPublicKey(),
@@ -344,10 +344,9 @@ $policy = $restored->authorize();
 ```php
 $pem = "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----";
 $privateKey = PrivateKey::fromPem($pem);
-$keyPair = KeyPair::fromPrivateKey($privateKey);
 ```
 
-### Direct Private Key Generation
+### Private Key Generation
 
 ```php
 use Biscuit\Auth\{PrivateKey, Algorithm};
@@ -368,10 +367,10 @@ $publicKey = $privateKey->getPublicKey();
 use Biscuit\Auth\Algorithm;
 
 // Ed25519 is the default algorithm (recommended)
-$keypair1 = new KeyPair(); // Uses Ed25519
+$privateKey1 = PrivateKey::generate(); // Uses Ed25519
 
 // Explicitly use Secp256r1
-$keypair2 = new KeyPair(Algorithm::Secp256r1);
+$privateKey2 = PrivateKey::generate(Algorithm::Secp256r1);
 
 // Key import defaults to Ed25519
 $publicKey = PublicKey::fromBytes($bytes); // Defaults to Ed25519

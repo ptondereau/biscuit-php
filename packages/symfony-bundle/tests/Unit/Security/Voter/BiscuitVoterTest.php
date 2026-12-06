@@ -8,7 +8,7 @@ use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\Check;
 use Biscuit\Auth\Fact;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
@@ -472,7 +472,7 @@ final class BiscuitVoterTest extends TestCase
 
     private function buildAgentToken(?string $expiry = null): Biscuit
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addFact(new Fact('role("agent")'));
 
@@ -480,7 +480,7 @@ final class BiscuitVoterTest extends TestCase
             $builder->addCheck(new Check('check if time($t), $t < ' . $expiry));
         }
 
-        return $builder->build($keyPair->getPrivateKey());
+        return $builder->build($keyPair);
     }
 
     /**

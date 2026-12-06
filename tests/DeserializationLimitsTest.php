@@ -12,8 +12,8 @@ use Biscuit\Auth\BlockBuilder;
 use Biscuit\Auth\BlockLimits;
 use Biscuit\Auth\CheckKind;
 use Biscuit\Auth\DeserializationLimits;
-use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\MapKeyType;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\ScopeKind;
 use Biscuit\Auth\TermType;
 use Biscuit\Auth\UnaryOpKind;
@@ -45,7 +45,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function tokenWithinTheLimitsIsDeserialized(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(
             maxBlocks: 3,
@@ -63,7 +63,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function defaultLimitsAllowEverything(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
 
         static::assertSame(
@@ -76,7 +76,7 @@ class DeserializationLimitsTest extends TestCase
     #[DataProvider('tokenLimits')]
     public function tokenOverALimitThrowsDeserializationLimitException(array $limits, string $message): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
 
         $this->expectException(DeserializationLimitException::class);
@@ -120,7 +120,7 @@ class DeserializationLimitsTest extends TestCase
     #[DataProvider('blockLimits')]
     public function authorityBlockOverALimitThrowsDeserializationLimitException(string $limit, string $message): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(authority: new BlockLimits(...[$limit => 0]));
 
@@ -163,7 +163,7 @@ class DeserializationLimitsTest extends TestCase
         array $limits,
         string $message,
     ): void {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(authority: new BlockLimits(...$limits));
 
@@ -201,7 +201,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function tokenUsingOnlyAllowedFeaturesIsDeserialized(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(authority: new BlockLimits(
             allowedCheckKinds: [CheckKind::One],
@@ -226,7 +226,7 @@ class DeserializationLimitsTest extends TestCase
     #[DataProvider('externalFunctionLimits')]
     public function forbiddenExternalFunctionThrowsDeserializationLimitException(string $limit): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::tokenWithExternalFunctions($root);
         $limits = new DeserializationLimits(authority: new BlockLimits(...[$limit => ['other']]));
 
@@ -245,7 +245,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function allowedExternalFunctionsAreDeserialized(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::tokenWithExternalFunctions($root);
         $limits = new DeserializationLimits(authority: new BlockLimits(allowedUnaryExternalFunctions: [
             'first',
@@ -257,8 +257,8 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function allowNothingRejectsEveryToken(): void
     {
-        $root = new KeyPair();
-        $token = (new BiscuitBuilder('user("alice");'))->build($root->getPrivateKey());
+        $root = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice");'))->build($root);
 
         $this->expectException(DeserializationLimitException::class);
 
@@ -268,8 +268,8 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function allowNothingAcceptsATokenWhenEveryFeatureItUsesIsEnabled(): void
     {
-        $root = new KeyPair();
-        $token = (new BiscuitBuilder('user("alice");'))->build($root->getPrivateKey());
+        $root = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice");'))->build($root);
         $limits = self::minimalLimits(['allowedTermTypes' => [TermType::StringTerm]]);
 
         static::assertSame(1, Biscuit::fromBase64($token->toBase64(), $root->getPublicKey(), $limits)->blockCount());
@@ -278,8 +278,8 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function allowNothingForbidsTheFeaturesThatAreNotEnabled(): void
     {
-        $root = new KeyPair();
-        $token = (new BiscuitBuilder('user("alice");'))->build($root->getPrivateKey());
+        $root = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice");'))->build($root);
 
         $this->expectException(DeserializationLimitException::class);
         $this->expectExceptionMessage('block 0 exceeds the deserialization limits: a term type is not allowed');
@@ -290,7 +290,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function attenuationsCanAllowNothing(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(attenuations: BlockLimits::allowNothing());
 
@@ -303,7 +303,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function attenuationLimitsDoNotApplyToTheAuthorityBlock(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(attenuations: new BlockLimits(maxChecks: 0));
 
@@ -316,7 +316,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function closuresCanBeForbidden(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
         $limits = new DeserializationLimits(attenuations: new BlockLimits(allowClosures: false));
 
@@ -329,7 +329,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function rawTokenOverALimitThrowsDeserializationLimitException(): void
     {
-        $root = new KeyPair();
+        $root = PrivateKey::generate();
         $token = self::token($root);
 
         $this->expectException(DeserializationLimitException::class);
@@ -341,7 +341,7 @@ class DeserializationLimitsTest extends TestCase
     #[Test]
     public function unverifiedTokenOverALimitThrowsDeserializationLimitException(): void
     {
-        $token = self::token(new KeyPair());
+        $token = self::token(PrivateKey::generate());
 
         $this->expectException(DeserializationLimitException::class);
         $this->expectExceptionMessage('the token contains too many blocks');
@@ -387,11 +387,9 @@ class DeserializationLimitsTest extends TestCase
         );
     }
 
-    private static function tokenWithExternalFunctions(KeyPair $root): Biscuit
+    private static function tokenWithExternalFunctions(PrivateKey $root): Biscuit
     {
-        return (new BiscuitBuilder('check if "a".extern::first(), "a".extern::second("b");'))->build(
-            $root->getPrivateKey(),
-        );
+        return (new BiscuitBuilder('check if "a".extern::first(), "a".extern::second("b");'))->build($root);
     }
 
     private static function bytes(Biscuit $token): string
@@ -399,15 +397,15 @@ class DeserializationLimitsTest extends TestCase
         return pack('C*', ...$token->toBytes());
     }
 
-    private static function token(KeyPair $root): Biscuit
+    private static function token(PrivateKey $root): Biscuit
     {
-        $thirdParty = new KeyPair();
+        $thirdParty = PrivateKey::generate();
         $token = (new BiscuitBuilder(self::AUTHORITY, [], ['issuer' => $root->getPublicKey()]))
-            ->build($root->getPrivateKey())
+            ->build($root)
             ->append(new BlockBuilder('check if [1, 2].any($n -> $n > 1);'));
 
         return $token->appendThirdParty($thirdParty->getPublicKey(), $token->thirdPartyRequest()->createBlock(
-            $thirdParty->getPrivateKey(),
+            $thirdParty,
             new BlockBuilder('external(true);'),
         ));
     }

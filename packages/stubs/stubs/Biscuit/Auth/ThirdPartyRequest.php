@@ -17,9 +17,9 @@ use Error;
  *
  * $block = new BlockBuilder();
  * $block->addCode('external_fact({fact})', ['fact' => '56']);
- * $thirdPartyBlock = $request->createBlock($thirdPartyKeyPair->getPrivateKey(), $block);
+ * $thirdPartyBlock = $request->createBlock($thirdPartyKey, $block);
  *
- * $token = $token->appendThirdParty($thirdPartyKeyPair->getPublicKey(), $thirdPartyBlock);
+ * $token = $token->appendThirdParty($thirdPartyKey->getPublicKey(), $thirdPartyBlock);
  * ```
  */
 class ThirdPartyRequest

@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Deprecated
+
+- `KeyPair`. `new KeyPair()` and `KeyPair::fromPrivateKey()` trigger an `E_DEPRECATED` notice. Use `PrivateKey::generate()` and `PrivateKey::getPublicKey()` instead. biscuit-auth 7 has no `KeyPair` type anymore.
+
+### Stubs
+
+#### Deprecated
+
+- `KeyPair`.
+
+### Symfony bundle
+
+#### Deprecated
+
+- `BiscuitTestTrait::getTestKeyPair()`. Use `getTestPrivateKey()` and `getTestPublicKey()` instead. It returns a new `KeyPair` object on each call, for the same keys.
+
+#### Changed
+
+- `biscuit:keys:generate` and `BiscuitTestTrait` use `PrivateKey` instead of `KeyPair`.
+
 ## [0.8.2] - 2026-12-06
 
 ### Extension

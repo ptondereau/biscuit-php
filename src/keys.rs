@@ -2,6 +2,8 @@ use std::str::FromStr;
 
 use biscuit_auth::builder::Algorithm as BiscuitAlgorithm;
 use ext_php_rs::binary_slice::BinarySlice;
+use ext_php_rs::error::php_error;
+use ext_php_rs::flags::ErrorType;
 use ext_php_rs::prelude::*;
 
 use crate::errors::{KeyKind, ResultExt};
@@ -24,6 +26,8 @@ impl From<Algorithm> for BiscuitAlgorithm {
     }
 }
 
+const KEY_PAIR_DEPRECATION: &str = "KeyPair is deprecated, use Biscuit\\Auth\\PrivateKey instead";
+
 #[php_class]
 #[php(name = "Biscuit\\Auth\\KeyPair")]
 #[derive(Debug)]
@@ -32,11 +36,13 @@ pub struct KeyPair(biscuit_auth::PrivateKey);
 #[php_impl]
 impl KeyPair {
     pub fn __construct(alg: Option<Algorithm>) -> Self {
+        php_error(&ErrorType::Deprecated, KEY_PAIR_DEPRECATION);
         let algorithm = alg.unwrap_or(Algorithm::Ed25519).into();
         Self(biscuit_auth::PrivateKey::new_with_algorithm(algorithm))
     }
 
     pub fn from_private_key(private_key: &PrivateKey) -> Self {
+        php_error(&ErrorType::Deprecated, KEY_PAIR_DEPRECATION);
         Self(private_key.0.clone())
     }
 
