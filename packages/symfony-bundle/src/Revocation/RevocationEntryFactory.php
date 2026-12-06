@@ -32,7 +32,7 @@ final class RevocationEntryFactory
             throw new LogicException('Cannot revoke a token that carries no revocation identifiers.');
         }
 
-        return $this->build($revocationIds[\count($revocationIds) - 1], $token, $reason, $now);
+        return $this->build($revocationIds[$token->blockCount() - 1], $token, $reason, $now);
     }
 
     /**

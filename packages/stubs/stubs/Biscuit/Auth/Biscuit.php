@@ -8,6 +8,7 @@ use Biscuit\Exception\Base64Exception;
 use Biscuit\Exception\BlockAppendException;
 use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\BytesException;
+use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\SnapshotException;
 use Biscuit\Exception\ThirdPartyBlockAppendException;
 use Biscuit\Exception\ThirdPartyException;
@@ -61,12 +62,17 @@ class Biscuit
      * {@see UnverifiedBiscuit::rootKeyId()}.
      *
      * @param PublicKey|array<int, PublicKey> $root
+     * @param DeserializationLimits|null $limits Restrictions on the token. Null allows everything.
      *
+     * @throws DeserializationLimitException If the token does not respect $limits.
      * @throws BytesException If the token is not valid, the key set has no key for its root key ID, or the signature is not correct.
      * @throws TypeError If $root is not a PublicKey and not an array of PublicKey.
      */
-    public static function fromBytes(string $data, PublicKey|array $root): Biscuit
-    {
+    public static function fromBytes(
+        string $data,
+        PublicKey|array $root,
+        ?DeserializationLimits $limits = null,
+    ): Biscuit {
         throw new Error('Biscuit\Auth\Biscuit::fromBytes() should be implemented by the biscuit_php extension.');
     }
 
@@ -79,12 +85,17 @@ class Biscuit
      * {@see UnverifiedBiscuit::rootKeyId()}.
      *
      * @param PublicKey|array<int, PublicKey> $root
+     * @param DeserializationLimits|null $limits Restrictions on the token. Null allows everything.
      *
+     * @throws DeserializationLimitException If the token does not respect $limits.
      * @throws Base64Exception If the token is not valid, the key set has no key for its root key ID, or the signature is not correct.
      * @throws TypeError If $root is not a PublicKey and not an array of PublicKey.
      */
-    public static function fromBase64(string $data, PublicKey|array $root): Biscuit
-    {
+    public static function fromBase64(
+        string $data,
+        PublicKey|array $root,
+        ?DeserializationLimits $limits = null,
+    ): Biscuit {
         throw new Error('Biscuit\Auth\Biscuit::fromBase64() should be implemented by the biscuit_php extension.');
     }
 
@@ -168,6 +179,10 @@ class Biscuit
 
     /**
      * Returns one hex-encoded revocation identifier per block, in order.
+     *
+     * For each block signed with secp256r1, the alternate form of its
+     * signature follows the block identifiers. The identifier of block `$i`
+     * is always at index `$i`.
      *
      * Revocation identifiers are unique: tokens generated separately with
      * the same contents will have different revocation ids.

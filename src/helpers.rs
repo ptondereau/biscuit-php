@@ -7,7 +7,7 @@ use ext_php_rs::convert::{FromZval, IntoZval};
 use ext_php_rs::flags::DataType;
 use ext_php_rs::prelude::*;
 use ext_php_rs::types::Zval;
-use ext_php_rs::zend::ClassEntry;
+use ext_php_rs::zend::{ClassEntry, ce};
 
 use crate::errors::{BiscuitError, DatalogKind, ResultExt, StaticError};
 use crate::keys::PublicKey;
@@ -118,6 +118,14 @@ pub fn term_to_mixed_value(term: &Term) -> PhpResult<MixedValue> {
             Err::<_, StaticError>(StaticError("unsupported term")).datalog(DatalogKind::Term)?
         }
     }
+}
+
+pub(crate) fn value_error(message: &str) -> PhpException {
+    PhpException::new(message.to_owned(), 0, ce::value_error())
+}
+
+pub(crate) fn non_negative<T: TryFrom<i64>>(value: i64, name: &str) -> PhpResult<T> {
+    T::try_from(value).map_err(|_| value_error(&format!("{name} must be non-negative")))
 }
 
 pub fn take_builder<T>(opt: &mut Option<T>) -> PhpResult<T> {

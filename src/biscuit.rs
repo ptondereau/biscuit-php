@@ -13,6 +13,7 @@ use crate::builders::{BiscuitBuilder, BlockBuilder};
 use crate::errors::{BuildKind, FormatKind, ResultExt};
 use crate::helpers::get_builder;
 use crate::keys::PublicKey;
+use crate::limits::DeserializationLimits;
 use crate::third_party::{ThirdPartyBlock, ThirdPartyRequest};
 
 pub enum RootKeys<'a> {
@@ -62,17 +63,29 @@ impl Biscuit {
         BiscuitBuilder(Some(biscuit_auth::builder::BiscuitBuilder::new()))
     }
 
-    pub fn from_bytes(data: BinarySlice<u8>, root: &Zval) -> PhpResult<Self> {
+    pub fn from_bytes(
+        data: BinarySlice<u8>,
+        root: &Zval,
+        limits: Option<&DeserializationLimits>,
+    ) -> PhpResult<Self> {
         let root = RootKeys::try_from(root)?;
+        let limits = DeserializationLimits::or_allow_everything(limits);
         Ok(Self(
-            biscuit_auth::Biscuit::from(data.as_ref(), root).format(FormatKind::Bytes)?,
+            biscuit_auth::Biscuit::from_with_limits(data.as_ref(), root, &limits)
+                .format(FormatKind::Bytes)?,
         ))
     }
 
-    pub fn from_base64(data: &str, root: &Zval) -> PhpResult<Self> {
+    pub fn from_base64(
+        data: &str,
+        root: &Zval,
+        limits: Option<&DeserializationLimits>,
+    ) -> PhpResult<Self> {
         let root = RootKeys::try_from(root)?;
+        let limits = DeserializationLimits::or_allow_everything(limits);
         Ok(Self(
-            biscuit_auth::Biscuit::from_base64(data, root).format(FormatKind::Base64)?,
+            biscuit_auth::Biscuit::from_base64_with_limits(data, root, &limits)
+                .format(FormatKind::Base64)?,
         ))
     }
 
@@ -148,9 +161,11 @@ pub struct UnverifiedBiscuit(biscuit_auth::UnverifiedBiscuit);
 
 #[php_impl]
 impl UnverifiedBiscuit {
-    pub fn from_base64(data: &str) -> PhpResult<Self> {
+    pub fn from_base64(data: &str, limits: Option<&DeserializationLimits>) -> PhpResult<Self> {
+        let limits = DeserializationLimits::or_allow_everything(limits);
         Ok(Self(
-            biscuit_auth::UnverifiedBiscuit::from_base64(data).format(FormatKind::Base64)?,
+            biscuit_auth::UnverifiedBiscuit::from_base64_with_limits(data, &limits)
+                .format(FormatKind::Base64)?,
         ))
     }
 

@@ -4,7 +4,9 @@
 //! Builders avoid the wall-clock-dependent values of a live authorization.
 //! Explicit limits make failure cases reproducible without changing the PHP API.
 
+use biscuit_auth::format::schema::AuthorizerSnapshot;
 use biscuit_auth::{Authorizer, AuthorizerBuilder, datalog::RunLimits};
+use prost::Message;
 use std::{error::Error, fs, path::Path, time::Duration};
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -57,16 +59,19 @@ fn main() -> Result<(), Box<dyn Error>> {
         fixtures.push(format!("    '{name}' => '{snapshot}'"));
     }
 
-    let mut snapshot = AuthorizerBuilder::new()
+    let raw = AuthorizerBuilder::new()
         .code(source)?
         .set_limits(limits)
         .build_unauthenticated()?
-        .snapshot()?;
+        .to_raw_snapshot()?;
+    let mut snapshot = AuthorizerSnapshot::decode(raw.as_slice())?;
     snapshot.execution_time = 1_234_567_890;
-    let known_time = Authorizer::from_snapshot(snapshot.clone())?.to_base64_snapshot()?;
+    let known_time =
+        Authorizer::from_raw_snapshot(&snapshot.encode_to_vec())?.to_base64_snapshot()?;
     fixtures.push(format!("    'known_time' => '{known_time}'"));
     snapshot.world.iterations = u64::MAX;
-    let overflow = Authorizer::from_snapshot(snapshot)?.to_base64_snapshot()?;
+    let overflow =
+        Authorizer::from_raw_snapshot(&snapshot.encode_to_vec())?.to_base64_snapshot()?;
     fixtures.push(format!("    'iterations_overflow' => '{overflow}'"));
 
     let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");

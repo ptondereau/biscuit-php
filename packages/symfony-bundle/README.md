@@ -454,6 +454,10 @@ invalidating every share link the user ever minted.
 Identifiers come from the token structure, so you never add a `jti` yourself, and the list holds
 no secrets. You can hand it to every service that verifies tokens.
 
+A token with secp256r1 signatures carries more identifiers than blocks: each of these signatures
+has an alternate form, listed after the block identifiers. The deepest identifier is always the
+one of the last block.
+
 ### Turning It On
 
 Two settings are required. There is no default for `on_unavailable` because the right answer

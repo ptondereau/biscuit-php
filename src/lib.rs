@@ -8,6 +8,7 @@ mod datalog;
 mod errors;
 mod helpers;
 mod keys;
+mod limits;
 mod third_party;
 
 pub use authorization::*;
@@ -18,6 +19,7 @@ pub use datalog::*;
 pub use errors::*;
 pub use helpers::*;
 pub use keys::*;
+pub use limits::*;
 pub use third_party::*;
 
 use ext_php_rs::zend::ModuleEntry;
@@ -27,7 +29,7 @@ pub extern "C" fn php_module_info(_module: *mut ModuleEntry) {
     info_table_start!();
     info_table_row!("ext-biscuit_php", "enabled");
     info_table_row!("version", env!("CARGO_PKG_VERSION"));
-    info_table_row!("biscuit-auth version", "6.0.0");
+    info_table_row!("biscuit-auth version", "7.0.0-rc.1");
     info_table_end!();
 }
 
@@ -36,8 +38,16 @@ pub fn get_module(module: ModuleBuilder) -> ModuleBuilder {
     module
         .info_function(php_module_info)
         .enumeration::<Algorithm>()
+        .enumeration::<CheckKind>()
+        .enumeration::<TermType>()
+        .enumeration::<MapKeyType>()
+        .enumeration::<UnaryOpKind>()
+        .enumeration::<BinaryOpKind>()
+        .enumeration::<ScopeKind>()
         .class::<Biscuit>()
         .class::<UnverifiedBiscuit>()
+        .class::<BlockLimits>()
+        .class::<DeserializationLimits>()
         .class::<Authorizer>()
         .class::<AuthorizerBuilder>()
         .class::<BiscuitBuilder>()
@@ -69,6 +79,7 @@ pub fn get_module(module: ModuleBuilder) -> ModuleBuilder {
         .class::<BytesException>()
         .class::<SignatureException>()
         .class::<SnapshotException>()
+        .class::<DeserializationLimitException>()
         .class::<BuildException>()
         .class::<BiscuitBuildException>()
         .class::<BlockAppendException>()

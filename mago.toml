@@ -18,6 +18,8 @@ integrations = ["phpunit"]
 
 [linter.rules]
 ambiguous-function-call = { enabled = false }
+excessive-parameter-list = { exclude = ["packages/stubs/"] }
+too-many-enum-cases = { exclude = ["packages/stubs/"] }
 literal-named-argument = { enabled = false }
 halstead = { effort-threshold = 7000 }
 strict-types = { enabled = false }

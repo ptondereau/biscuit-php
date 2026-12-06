@@ -6,11 +6,13 @@ namespace Biscuit\Tests;
 
 use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\Biscuit;
+use Biscuit\Auth\DeserializationLimits;
 use Biscuit\Auth\FailedCheck;
 use Biscuit\Auth\PublicKey;
 use Biscuit\Exception\AuthorizationException;
 use Biscuit\Exception\AuthorizerBuildException;
 use Biscuit\Exception\BiscuitException;
+use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\FormatException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -35,7 +37,7 @@ class SamplesTest extends TestCase
     {
         foreach (self::samples()['testcases'] as $case) {
             $validation = reset($case['validations']);
-            if (!array_key_exists('Format', $validation['result']['Err'] ?? [])) {
+            if (($validation['result']['value']['type'] ?? null) !== 'format') {
                 yield $case['filename'] => [$case, $validation['revocation_ids']];
             }
         }
@@ -71,17 +73,30 @@ class SamplesTest extends TestCase
         static::assertSame($revocationIds, $token->revocationIds());
     }
 
+    #[Test]
+    public function sealedTokenIsRejectedWhenSealedTokensAreNotAllowed(): void
+    {
+        $this->expectException(DeserializationLimitException::class);
+        $this->expectExceptionMessage('sealed tokens are not allowed');
+
+        Biscuit::fromBytes(
+            file_get_contents(self::samplesDir() . 'test020_sealed.bc'),
+            PublicKey::fromBytes(hex2bin(self::samples()['root_public_key'])),
+            new DeserializationLimits(allowSealedTokens: false),
+        );
+    }
+
     private static function expectedOutcome(array $result): array
     {
-        $error = $result['Err'] ?? [];
-        $logic = $error['FailedLogic'] ?? [];
+        $error = $result['value'];
+        $logic = $error['value'] ?? [];
 
         return match (true) {
-            array_key_exists('Ok', $result) => ['Ok' => $result['Ok']],
-            array_key_exists('Unauthorized', $logic) => ['Unauthorized' => $logic['Unauthorized']],
-            array_key_exists('InvalidBlockRule', $logic) => ['Error' => AuthorizerBuildException::class],
-            array_key_exists('Execution', $error) => ['Error' => AuthorizationException::class],
-            array_key_exists('Format', $error) => ['Error' => FormatException::class],
+            $result['type'] === 'ok' => ['Ok' => $result['value']],
+            $error['type'] === 'execution' => ['Error' => AuthorizationException::class],
+            $error['type'] === 'format' => ['Error' => FormatException::class],
+            $logic['type'] === 'unauthorized' => ['Unauthorized' => $logic['value']],
+            $logic['type'] === 'invalid_block_rule' => ['Error' => AuthorizerBuildException::class],
         };
     }
 
@@ -108,7 +123,7 @@ class SamplesTest extends TestCase
 
             return [
                 'Unauthorized' => [
-                    'policy' => [ucfirst($policy->getKind()) => $policy->getPolicyId()],
+                    'policy' => ['type' => $policy->getKind(), 'value' => $policy->getPolicyId()],
                     'checks' => array_map(self::failedCheck(...), $e->getFailedChecks()),
                 ],
             ];
@@ -119,21 +134,22 @@ class SamplesTest extends TestCase
 
     private static function failedCheck(FailedCheck $check): array
     {
-        return match ($check->getOrigin()) {
-            'block' => [
-                'Block' => [
+        $origin = $check->getOrigin();
+
+        return [
+            'type' => $origin,
+            'value' => match ($origin) {
+                'block' => [
                     'block_id' => $check->getBlockId(),
                     'check_id' => $check->getCheckId(),
                     'rule' => $check->getRule(),
                 ],
-            ],
-            'authorizer' => [
-                'Authorizer' => [
+                'authorizer' => [
                     'check_id' => $check->getCheckId(),
                     'rule' => $check->getRule(),
                 ],
-            ],
-        };
+            },
+        ];
     }
 
     private static function token(string $filename): Biscuit

@@ -6,6 +6,57 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Added
+
+- `DeserializationLimits` and `BlockLimits` restrict the tokens that `Biscuit::fromBase64()`, `Biscuit::fromBytes()` and `UnverifiedBiscuit::fromBase64()` accept, through a new `limits` parameter. A token over a limit throws a `DeserializationLimitException`, a subclass of `FormatException`.
+- `BlockLimits` takes allow-lists of Datalog features, with the `CheckKind`, `TermType`, `MapKeyType`, `UnaryOpKind`, `BinaryOpKind` and `ScopeKind` enums.
+- `DeserializationLimits::allowNothing()` and `BlockLimits::allowNothing()` create limits that allow only what their arguments enable.
+
+#### Changed
+
+- Built on biscuit-auth 7.0.0-rc.1.
+- `FormatException` messages give the cause of the failure.
+- `revocationIds()` on a token with secp256r1 signatures also lists the alternate form of each of these signatures, after the block identifiers.
+- A token with a block that references an unknown symbol is rejected when parsed.
+- `Biscuit::__toString()` prints third-party blocks with their own symbols.
+
+#### Fixed
+
+- `reject if` checks with several queries.
+- `phpinfo()` reports the biscuit-auth version in use.
+
+### Stubs
+
+#### Added
+
+- `DeserializationLimits`, `BlockLimits` and `DeserializationLimitException`.
+- `CheckKind`, `TermType`, `MapKeyType`, `UnaryOpKind`, `BinaryOpKind` and `ScopeKind` enums.
+- `limits` parameter on `Biscuit::fromBase64()`, `Biscuit::fromBytes()` and `UnverifiedBiscuit::fromBase64()`.
+
+#### Fixed
+
+- `RunLimitException` documents code `4`.
+- `revocationIds()` documents the alternate signature identifiers.
+
+### Symfony bundle
+
+#### Fixed
+
+- `RevocationEntryFactory::fromToken()` and `biscuit:revocation:revoke` revoke the last block of a token with secp256r1 signatures. With an extension built on biscuit-auth 7.0.0-rc.1, they revoked the alternate signature of an earlier block, which also revoked the parent token.
+
+#### Changed
+
+- `biscuit:revocation:revoke` labels the alternate signature identifiers in the revocation chain.
+
+### Tooling
+
+#### Changed
+
+- Mago 1.65.1. The `excessive-parameter-list` and `too-many-enum-cases` rules skip the stubs.
+- CI lints the Rust examples. The fixtures example works with biscuit-auth 7.0.0-rc.1 again.
+
 ## [0.8.1] - 2026-11-11
 
 ### Symfony bundle

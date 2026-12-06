@@ -36,7 +36,7 @@ class RunLimitExceptionTest extends TestCase
             static::assertSame(1, $e->getCode());
             static::assertNull($e->getMatchedPolicy());
             static::assertSame([], $e->getFailedChecks());
-            static::assertStringContainsString('too many facts', $e->getMessage());
+            static::assertSame('Reached Datalog execution limits: too many facts generated', $e->getMessage());
         }
     }
 

@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Unit\Revocation;
 
+use Biscuit\Auth\Algorithm;
 use Biscuit\Auth\Biscuit;
+use Biscuit\Auth\BiscuitBuilder;
+use Biscuit\Auth\BlockBuilder;
+use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\BiscuitBundle\Revocation\RevocationEntry;
 use Biscuit\BiscuitBundle\Revocation\RevocationEntryFactory;
@@ -33,6 +37,21 @@ final class RevocationEntryFactoryTest extends TestCase
         $token = $this->token(['authority', 'first-attenuation', 'second-attenuation']);
 
         self::assertSame('second-attenuation', $this->factory->fromToken($token)->revocationId);
+    }
+
+    #[Test]
+    public function itRevokesTheDeepestBlockOfASecp256r1TokenSoAncestorsKeepWorking(): void
+    {
+        $root = new KeyPair(Algorithm::Secp256r1);
+        $parent = (new BiscuitBuilder(self::AUTHORITY_SOURCE))
+            ->build($root->getPrivateKey())
+            ->append(new BlockBuilder('check if resource("report")'));
+        $token = $parent->append(new BlockBuilder('check if operation("read")'));
+
+        $revocationId = $this->factory->fromToken($token)->revocationId;
+
+        self::assertSame($token->revocationIds()[2], $revocationId);
+        self::assertNotContains($revocationId, $parent->revocationIds());
     }
 
     #[Test]
@@ -134,6 +153,7 @@ final class RevocationEntryFactoryTest extends TestCase
     {
         $token = $this->createMock(UnverifiedBiscuit::class);
         $token->method('revocationIds')->willReturn(['authority', 'child']);
+        $token->method('blockCount')->willReturn(2);
         $token->method('blockSource')->with(0)->willReturn(self::AUTHORITY_SOURCE);
 
         self::assertSame('child', $this->factory->fromToken($token)->revocationId);
@@ -146,6 +166,7 @@ final class RevocationEntryFactoryTest extends TestCase
     {
         $token = $this->createMock(Biscuit::class);
         $token->method('revocationIds')->willReturn($revocationIds);
+        $token->method('blockCount')->willReturn(\count($revocationIds));
         $token->method('blockSource')->with(0)->willReturn($authoritySource);
 
         return $token;

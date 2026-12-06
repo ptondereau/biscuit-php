@@ -5,7 +5,6 @@ use std::time::Duration;
 
 use ext_php_rs::binary_slice::BinarySlice;
 use ext_php_rs::prelude::*;
-use ext_php_rs::zend::ce;
 
 use crate::authorization::MatchedPolicy;
 use crate::biscuit::Biscuit;
@@ -13,7 +12,8 @@ use crate::builders::BlockBuilder;
 use crate::datalog::{Check, Fact, Policy, Rule};
 use crate::errors::{BiscuitError, BuildKind, DatalogKind, FormatKind, ResultExt};
 use crate::helpers::{
-    MixedValue, collect_scope_params, collect_term_params, get_builder, take_builder,
+    MixedValue, collect_scope_params, collect_term_params, get_builder, non_negative, take_builder,
+    value_error,
 };
 use crate::keys::PublicKey;
 
@@ -86,14 +86,6 @@ impl Authorizer {
     pub fn __to_string(&self) -> String {
         self.0.to_string()
     }
-}
-
-fn non_negative(value: i64, name: &str) -> PhpResult<u64> {
-    u64::try_from(value).map_err(|_| value_error(&format!("{name} must be non-negative")))
-}
-
-fn value_error(message: &str) -> PhpException {
-    PhpException::new(message.to_owned(), 0, ce::value_error())
 }
 
 #[php_class]
