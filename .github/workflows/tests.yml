@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
 
     name: Build extension and run tests
     steps:
@@ -64,13 +64,13 @@ jobs:
           composer validate --strict packages/stubs/composer.json
 
       - name: Setup Mago
-        if: ${{ matrix.php-version == '8.5' }}
+        if: ${{ matrix.php-version == '8.6' }}
         uses: nhedger/setup-mago@473d3a2bfe0b32a62c8b910059d7f03a16519f2e # v2.0.0
         with:
           version: 1.65.1
 
       - name: Run Mago
-        if: ${{ matrix.php-version == '8.5' }}
+        if: ${{ matrix.php-version == '8.6' }}
         run: |
           mago format --dry-run
           mago lint --reporting-format=github
@@ -109,7 +109,7 @@ jobs:
       - name: "Install PHP (debug build)"
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: "8.5"
+          php-version: "8.6"
           coverage: "none"
           ini-values: "memory_limit=-1"
           extensions: mbstring
@@ -146,12 +146,18 @@ jobs:
           - { php: '8.3', symfony: '6.4.*' }
           - { php: '8.4', symfony: '6.4.*' }
           - { php: '8.5', symfony: '6.4.*' }
+          - { php: '8.6', symfony: '6.4.*' }
           - { php: '8.2', symfony: '7.4.*' }
           - { php: '8.3', symfony: '7.4.*' }
           - { php: '8.4', symfony: '7.4.*' }
           - { php: '8.5', symfony: '7.4.*' }
+          - { php: '8.6', symfony: '7.4.*' }
           - { php: '8.4', symfony: '8.1.*' }
           - { php: '8.5', symfony: '8.1.*' }
+          - { php: '8.6', symfony: '8.1.*' }
+          - { php: '8.4', symfony: '8.2.*' }
+          - { php: '8.5', symfony: '8.2.*' }
+          - { php: '8.6', symfony: '8.2.*' }
           - { php: '8.1', symfony: '6.4.*', deps: 'lowest' }
           - { php: '8.2', symfony: '7.4.*', deps: 'lowest' }
           - { php: '8.4', symfony: '8.1.*', deps: 'lowest' }
@@ -367,6 +373,7 @@ jobs:
           - { php: '8.4', laravel: '13' }
           - { php: '8.5', laravel: '12' }
           - { php: '8.5', laravel: '13' }
+          - { php: '8.6', laravel: '13' }
           - { php: '8.2', laravel: '12', deps: 'lowest' }
           - { php: '8.3', laravel: '13', deps: 'lowest' }
 

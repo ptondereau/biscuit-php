@@ -20,7 +20,7 @@ impl BiscuitBuilder {
     pub fn __construct(
         source: Option<String>,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut builder = Self(Some(biscuit_auth::builder::BiscuitBuilder::new()));
         if let Some(src) = source {
@@ -41,7 +41,7 @@ impl BiscuitBuilder {
         &mut self,
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<()> {
         let term_params = collect_term_params(params)?;
         let scope = collect_scope_params(scope_params);
@@ -102,7 +102,7 @@ impl BlockBuilder {
     pub fn __construct(
         source: Option<String>,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut builder = Self(Some(biscuit_auth::builder::BlockBuilder::default()));
         if let Some(src) = source {
@@ -139,7 +139,7 @@ impl BlockBuilder {
         &mut self,
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<()> {
         let term_params = collect_term_params(params)?;
         let scope = collect_scope_params(scope_params);

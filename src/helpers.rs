@@ -43,7 +43,7 @@ impl FromZval<'_> for Bytes {
     const TYPE: DataType = DataType::object(Self::CLASS_NAME);
 
     fn from_zval(zval: &Zval) -> Option<Self> {
-        <&Self>::from_zval(zval).cloned()
+        ClassRef::<Self>::from_zval(zval).map(|bytes| bytes.clone())
     }
 }
 
@@ -151,7 +151,7 @@ pub(crate) fn collect_term_params(
 }
 
 pub(crate) fn collect_scope_params(
-    scope_params: Option<HashMap<String, &PublicKey>>,
+    scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
 ) -> HashMap<String, biscuit_auth::public_keys::PublicKeyData> {
     match scope_params {
         Some(sp) => sp.iter().map(|(k, v)| (k.clone(), v.0.into())).collect(),

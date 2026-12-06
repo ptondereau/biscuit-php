@@ -98,7 +98,7 @@ impl AuthorizerBuilder {
     pub fn __construct(
         source: Option<String>,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<Self> {
         let mut builder = Self(Some(biscuit_auth::AuthorizerBuilder::new()));
         if let Some(src) = source {
@@ -111,7 +111,7 @@ impl AuthorizerBuilder {
         &mut self,
         source: &str,
         params: Option<HashMap<String, MixedValue>>,
-        scope_params: Option<HashMap<String, &PublicKey>>,
+        scope_params: Option<HashMap<String, ClassRef<PublicKey>>>,
     ) -> PhpResult<()> {
         let term_params = collect_term_params(params)?;
         let scope = collect_scope_params(scope_params);

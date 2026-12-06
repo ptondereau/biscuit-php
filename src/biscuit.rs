@@ -17,15 +17,15 @@ use crate::limits::DeserializationLimits;
 use crate::third_party::{ThirdPartyBlock, ThirdPartyRequest};
 
 pub enum RootKeys<'a> {
-    Single(&'a PublicKey),
-    Set(HashMap<i64, &'a PublicKey>),
+    Single(ClassRef<'a, PublicKey>),
+    Set(HashMap<i64, ClassRef<'a, PublicKey>>),
 }
 
 impl<'a> TryFrom<&'a Zval> for RootKeys<'a> {
     type Error = PhpException;
 
     fn try_from(zval: &'a Zval) -> Result<Self, Self::Error> {
-        <&PublicKey>::from_zval(zval)
+        ClassRef::from_zval(zval)
             .map(Self::Single)
             .or_else(|| HashMap::from_zval(zval).map(Self::Set))
             .ok_or_else(|| {
