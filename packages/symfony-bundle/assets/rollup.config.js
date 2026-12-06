@@ -1,6 +1,5 @@
+import { cpSync } from 'node:fs';
 import nodeResolve from '@rollup/plugin-node-resolve';
-import commonjs from '@rollup/plugin-commonjs';
-import copy from 'rollup-plugin-copy';
 import { importMetaAssets } from '@web/rollup-plugin-import-meta-assets';
 
 export default {
@@ -11,15 +10,12 @@ export default {
     },
     plugins: [
         nodeResolve({ browser: true }),
-        commonjs({
-            include: 'node_modules/**'
-        }),
-        copy({
-            targets: [
-                // All assets including WASM files go to dist/assets
-                { src: 'node_modules/@biscuit-auth/web-components/dist/assets/*', dest: 'dist/assets' }
-            ],
-        }),
-        importMetaAssets()
+        importMetaAssets(),
+        {
+            name: 'copy-web-components-assets',
+            writeBundle() {
+                cpSync('node_modules/@biscuit-auth/web-components/dist/assets', 'dist/assets', { recursive: true });
+            }
+        }
     ]
 };
