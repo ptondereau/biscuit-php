@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Unit\Command;
 
+use Biscuit\Auth\Algorithm;
+use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Command\AttenuateTokenCommand;
 use Biscuit\BiscuitBundle\Key\KeyManager;
@@ -116,6 +118,22 @@ final class AttenuateTokenCommandTest extends TestCase
 
         self::assertSame(Command::SUCCESS, $tester->getStatusCode());
         self::assertStringContainsString('operation("read")', $tester->getDisplay());
+    }
+
+    #[Test]
+    public function itLabelsAlternateSignatureIds(): void
+    {
+        $parent = (new BiscuitBuilder('user("alice")'))->build(PrivateKey::generate(Algorithm::Secp256r1));
+        $tester = $this->createCommandTester($this->createRealTokenManager(), []);
+
+        $tester->execute([
+            'token' => $parent->toBase64(),
+            '--code' => 'check if operation("read")',
+            '--unverified' => true,
+        ]);
+
+        self::assertSame(Command::SUCCESS, $tester->getStatusCode());
+        self::assertSame(2, substr_count($tester->getDisplay(), ' (alternate signature)'));
     }
 
     #[Test]

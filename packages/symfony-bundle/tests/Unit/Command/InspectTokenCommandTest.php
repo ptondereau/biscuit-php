@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Unit\Command;
 
+use Biscuit\Auth\Algorithm;
+use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Command\InspectTokenCommand;
 use Biscuit\BiscuitBundle\Key\KeyManager;
@@ -105,6 +107,20 @@ final class InspectTokenCommandTest extends TestCase
 
         $output = $commandTester->getDisplay();
         self::assertStringContainsString('Failed to parse/verify token', $output);
+    }
+
+    #[Test]
+    public function itLabelsAlternateSignatureIds(): void
+    {
+        $token = (new BiscuitBuilder('user("alice")'))->build(PrivateKey::generate(Algorithm::Secp256r1));
+        $commandTester = $this->createCommandTesterWithManager($this->createTokenManager());
+
+        $commandTester->execute(['token' => $token->toBase64()]);
+
+        [$blockId, $alternateId] = $token->revocationIds();
+        $output = $commandTester->getDisplay();
+        self::assertStringContainsString('- ' . $blockId . \PHP_EOL, $output);
+        self::assertStringContainsString('- ' . $alternateId . ' (alternate signature)', $output);
     }
 
     #[Test]

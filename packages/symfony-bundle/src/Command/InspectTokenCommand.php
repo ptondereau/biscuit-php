@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Command;
 
+use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\BiscuitBundle\Token\BiscuitTokenManager;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -80,15 +81,7 @@ final class InspectTokenCommand extends Command
             $io->writeln($biscuit->blockSource($i));
         }
 
-        $io->section('Revocation IDs');
-        $revocationIds = $biscuit->revocationIds();
-        if ([] === $revocationIds) {
-            $io->writeln('<comment>No revocation IDs</comment>');
-        } else {
-            foreach ($revocationIds as $id) {
-                $io->writeln(sprintf('- %s', $id));
-            }
-        }
+        $this->writeRevocationIds($io, $biscuit);
 
         return Command::SUCCESS;
     }
@@ -117,16 +110,26 @@ final class InspectTokenCommand extends Command
             $io->writeln($unverified->blockSource($i));
         }
 
-        $io->section('Revocation IDs');
-        $revocationIds = $unverified->revocationIds();
-        if ([] === $revocationIds) {
-            $io->writeln('<comment>No revocation IDs</comment>');
-        } else {
-            foreach ($revocationIds as $id) {
-                $io->writeln(sprintf('- %s', $id));
-            }
-        }
+        $this->writeRevocationIds($io, $unverified);
 
         return Command::SUCCESS;
+    }
+
+    private function writeRevocationIds(SymfonyStyle $io, Biscuit|UnverifiedBiscuit $token): void
+    {
+        $io->section('Revocation IDs');
+        $revocationIds = $token->revocationIds();
+
+        if ([] === $revocationIds) {
+            $io->writeln('<comment>No revocation IDs</comment>');
+
+            return;
+        }
+
+        $blockCount = $token->blockCount();
+
+        foreach ($revocationIds as $index => $id) {
+            $io->writeln(sprintf('- %s%s', $id, $index >= $blockCount ? ' (alternate signature)' : ''));
+        }
     }
 }

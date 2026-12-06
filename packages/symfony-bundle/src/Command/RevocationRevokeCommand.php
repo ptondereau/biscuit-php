@@ -51,7 +51,7 @@ final class RevocationRevokeCommand extends Command
                 'all-ids',
                 null,
                 InputOption::VALUE_NONE,
-                'Revoke every identifier in the chain, which also invalidates tokens derived from any shared ancestor',
+                'Revoke the identifier of every block, which also invalidates tokens derived from any shared ancestor',
             )
             ->addOption(
                 'verify',
@@ -195,12 +195,12 @@ final class RevocationRevokeCommand extends Command
 
         $io->section('Revocation chain');
         $blockCount = $token->blockCount();
-        $target = (bool) $input->getOption('all-ids') ? null : $chain[$blockCount - 1];
+        $allIds = (bool) $input->getOption('all-ids');
 
         foreach ($chain as $index => $id) {
             $io->writeln(sprintf(
                 '%s %d: %s%s',
-                null === $target || $id === $target ? '>' : ' ',
+                ($allIds ? $index < $blockCount : $index === $blockCount - 1) ? '>' : ' ',
                 $index,
                 $id,
                 match (true) {
@@ -213,7 +213,7 @@ final class RevocationRevokeCommand extends Command
 
         assert(null !== $this->entryFactory);
 
-        return (bool) $input->getOption('all-ids')
+        return $allIds
             ? $this->entryFactory->allFromToken($token, $reason)
             : [$this->entryFactory->fromToken($token, $reason)];
     }

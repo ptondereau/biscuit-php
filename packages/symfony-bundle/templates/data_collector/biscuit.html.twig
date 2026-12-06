@@ -152,7 +152,7 @@
                                 {% for id in collector.revocationIds %}
                                     <tr>
                                         <td>{{ loop.index }}</td>
-                                        <td><code>{{ id }}</code></td>
+                                        <td><code>{{ id }}</code>{{ loop.index > collector.blockCount ? ' (alternate signature)' }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>

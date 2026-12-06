@@ -35,6 +35,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Changed
 
 - `biscuit:keys:generate` and `BiscuitTestTrait` use `PrivateKey` instead of `KeyPair`.
+- `RevocationEntryFactory::allFromToken()` and `biscuit:revocation:revoke --all-ids` revoke one identifier per block. For a token with secp256r1 signatures, they also revoked the alternate signature identifiers, which the revocation check already rejects.
+- `biscuit:token:inspect`, `biscuit:token:attenuate` and the profiler panel label the alternate signature identifiers.
 
 ## [0.8.2] - 2026-12-06
 

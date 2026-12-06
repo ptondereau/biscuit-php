@@ -92,6 +92,27 @@ final class RevocationCommandTest extends KernelTestCase
     }
 
     #[Test]
+    public function itRevokesOneIdPerBlockOfASecp256r1TokenWithAllIds(): void
+    {
+        $token = (new BiscuitBuilder('user("alice")'))
+            ->build(PrivateKey::generate(Algorithm::Secp256r1))
+            ->append(new BlockBuilder('check if resource("report")'));
+        $ids = $token->revocationIds();
+
+        $this->bootWithInMemoryStore();
+
+        $tester = $this->tester('biscuit:revocation:revoke');
+        $exit = $tester->execute(['token' => $token->toBase64(), '--all-ids' => true, '--dry-run' => true]);
+
+        self::assertSame(Command::SUCCESS, $exit);
+        $display = $tester->getDisplay();
+        self::assertStringContainsString('> 0: ' . $ids[0] . ' (authority)', $display);
+        self::assertStringContainsString('> 1: ' . $ids[1], $display);
+        self::assertStringContainsString('  2: ' . $ids[2] . ' (alternate signature)', $display);
+        self::assertStringContainsString('Would revoke 2 identifier(s)', $display);
+    }
+
+    #[Test]
     public function itWritesNothingOnADryRun(): void
     {
         $token = $this->createTestToken('user("alice")');
