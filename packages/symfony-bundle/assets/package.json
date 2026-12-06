@@ -10,13 +10,12 @@
     "@biscuit-auth/web-components": "^0.7.0"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^21.0.1",
     "@rollup/plugin-node-resolve": "^13.0.6",
     "@web/rollup-plugin-import-meta-assets": "^1.0.7",
-    "rollup": "^2.80.0",
-    "rollup-plugin-copy": "^3.4.0"
+    "rollup": "^2.80.0"
   },
   "overrides": {
+    "flat-cache": "^4.0.1",
     "lit-analyzer": "^2.0.3"
   }
 }
