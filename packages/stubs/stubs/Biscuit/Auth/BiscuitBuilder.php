@@ -12,6 +12,7 @@ use Biscuit\Exception\RuleException;
 use Biscuit\Exception\TermException;
 use DateTimeInterface;
 use Error;
+use SensitiveParameter;
 
 /**
  * Builds the authority (first) block of a new Biscuit token.
@@ -52,7 +53,7 @@ class BiscuitBuilder
      * @throws BiscuitBuildException If the token cannot be built.
      * @throws BuilderStateException If the builder has already been consumed.
      */
-    public function build(PrivateKey $root): Biscuit
+    public function build(#[SensitiveParameter] PrivateKey $root): Biscuit
     {
         throw new Error('Biscuit\Auth\BiscuitBuilder::build() should be implemented by the biscuit_php extension.');
     }

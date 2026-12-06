@@ -7,6 +7,7 @@ namespace Biscuit\Auth;
 use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\ThirdPartyException;
 use Error;
+use SensitiveParameter;
 
 /**
  * A request sent to a third party so it can add a signed block to a token
@@ -39,7 +40,7 @@ class ThirdPartyRequest
      * @throws BuilderStateException If the request or $block has already been consumed.
      * @throws ThirdPartyException If the block cannot be created.
      */
-    public function createBlock(PrivateKey $private_key, BlockBuilder $block): ThirdPartyBlock
+    public function createBlock(#[SensitiveParameter] PrivateKey $private_key, BlockBuilder $block): ThirdPartyBlock
     {
         throw new Error(
             'Biscuit\Auth\ThirdPartyRequest::createBlock() should be implemented by the biscuit_php extension.',

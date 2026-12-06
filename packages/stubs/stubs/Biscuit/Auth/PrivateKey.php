@@ -6,6 +6,7 @@ namespace Biscuit\Auth;
 
 use Biscuit\Exception\PrivateKeyException;
 use Error;
+use SensitiveParameter;
 
 /**
  * A private key used to sign Biscuit tokens.
@@ -28,7 +29,7 @@ class PrivateKey
      *
      * @throws PrivateKeyException If the input is not a valid private key.
      */
-    public function __construct(string $data)
+    public function __construct(#[SensitiveParameter] string $data)
     {
         throw new Error('Biscuit\Auth\PrivateKey::__construct() should be implemented by the biscuit_php extension.');
     }
@@ -40,7 +41,7 @@ class PrivateKey
      *
      * @throws PrivateKeyException If the bytes do not form a valid private key.
      */
-    public static function fromBytes(string $data, ?Algorithm $alg = null): PrivateKey
+    public static function fromBytes(#[SensitiveParameter] string $data, ?Algorithm $alg = null): PrivateKey
     {
         throw new Error('Biscuit\Auth\PrivateKey::fromBytes() should be implemented by the biscuit_php extension.');
     }
@@ -50,7 +51,7 @@ class PrivateKey
      *
      * @throws PrivateKeyException If the PEM input is invalid.
      */
-    public static function fromPem(string $pem): PrivateKey
+    public static function fromPem(#[SensitiveParameter] string $pem): PrivateKey
     {
         throw new Error('Biscuit\Auth\PrivateKey::fromPem() should be implemented by the biscuit_php extension.');
     }
@@ -60,7 +61,7 @@ class PrivateKey
      *
      * @throws PrivateKeyException If the DER input is invalid.
      */
-    public static function fromDer(string $der): PrivateKey
+    public static function fromDer(#[SensitiveParameter] string $der): PrivateKey
     {
         throw new Error('Biscuit\Auth\PrivateKey::fromDer() should be implemented by the biscuit_php extension.');
     }

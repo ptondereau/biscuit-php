@@ -36,6 +36,7 @@ impl KeyPair {
         Self(biscuit_auth::PrivateKey::new_with_algorithm(algorithm))
     }
 
+    #[php(sensitive(private_key))]
     pub fn from_private_key(private_key: &PrivateKey) -> Self {
         Self(private_key.0.clone())
     }
@@ -102,12 +103,14 @@ pub struct PrivateKey(pub(crate) biscuit_auth::PrivateKey);
 
 #[php_impl]
 impl PrivateKey {
+    #[php(sensitive(data))]
     pub fn __construct(data: &str) -> PhpResult<Self> {
         Ok(Self(
             biscuit_auth::PrivateKey::from_str(data).key(KeyKind::PrivateKey)?,
         ))
     }
 
+    #[php(sensitive(data))]
     pub fn from_bytes(data: BinarySlice<u8>, alg: Option<Algorithm>) -> PhpResult<Self> {
         let algorithm = alg.unwrap_or(Algorithm::Ed25519).into();
         Ok(Self(
@@ -116,12 +119,14 @@ impl PrivateKey {
         ))
     }
 
+    #[php(sensitive(pem))]
     pub fn from_pem(pem: &str) -> PhpResult<Self> {
         Ok(Self(
             biscuit_auth::PrivateKey::from_pem(pem).key(KeyKind::PrivateKey)?,
         ))
     }
 
+    #[php(sensitive(der))]
     pub fn from_der(der: BinarySlice<u8>) -> PhpResult<Self> {
         Ok(Self(
             biscuit_auth::PrivateKey::from_der(der.as_ref()).key(KeyKind::PrivateKey)?,

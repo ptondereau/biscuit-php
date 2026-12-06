@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Biscuit\Auth;
 
 use Error;
+use SensitiveParameter;
 
 /**
  * A cryptographic key pair used to sign Biscuit tokens.
@@ -31,7 +32,7 @@ class KeyPair
     /**
      * Rebuilds the key pair corresponding to an existing private key.
      */
-    public static function fromPrivateKey(PrivateKey $private_key): KeyPair
+    public static function fromPrivateKey(#[SensitiveParameter] PrivateKey $private_key): KeyPair
     {
         throw new Error('Biscuit\Auth\KeyPair::fromPrivateKey() should be implemented by the biscuit_php extension.');
     }

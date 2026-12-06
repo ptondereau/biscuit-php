@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Changed
+
+- Private key parameters are marked `#[\SensitiveParameter]`. From PHP 8.2, exception traces show a `SensitiveParameterValue` instead of the key. This covers the `PrivateKey` constructor, `PrivateKey::fromBytes()`, `PrivateKey::fromPem()`, `PrivateKey::fromDer()`, `KeyPair::fromPrivateKey()`, `BiscuitBuilder::build()` and `ThirdPartyRequest::createBlock()`.
+
+### Stubs
+
+#### Changed
+
+- The same parameters carry `#[SensitiveParameter]`.
+
 ## [0.8.2] - 2026-12-06
 
 ### Extension
