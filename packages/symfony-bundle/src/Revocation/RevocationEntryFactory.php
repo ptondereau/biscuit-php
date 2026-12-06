@@ -45,7 +45,7 @@ final class RevocationEntryFactory
     ): array {
         $entries = [];
 
-        foreach ($token->revocationIds() as $revocationId) {
+        foreach (\array_slice($token->revocationIds(), 0, $token->blockCount()) as $revocationId) {
             $entries[] = $this->build($revocationId, $token, $reason, $now);
         }
 

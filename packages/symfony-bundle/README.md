@@ -456,7 +456,8 @@ no secrets. You can hand it to every service that verifies tokens.
 
 A token with secp256r1 signatures carries more identifiers than blocks: each of these signatures
 has an alternate form, listed after the block identifiers. The deepest identifier is always the
-one of the last block.
+one of the last block. Revoke block identifiers only: the check compares every identifier of a
+token with the list, so it also rejects the alternate form of a revoked signature.
 
 ### Turning It On
 
@@ -633,7 +634,8 @@ public function logout(RevocationEntryFactory $factory, RevocationWriterInterfac
 ```
 
 `fromToken()` targets the deepest identifier and reads the expiration and subject from the
-authority block. Use `allFromToken()` only when you mean to invalidate sibling tokens too.
+authority block. Use `allFromToken()` only when you mean to invalidate sibling tokens too. It
+returns one entry per block.
 
 Give every token an expiration date. Entries with no expiration can never be purged, so the
 list grows forever, and `biscuit:revocation:list` will nag you about them.

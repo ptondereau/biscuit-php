@@ -123,6 +123,21 @@ final class RevocationEntryFactoryTest extends TestCase
     }
 
     #[Test]
+    public function itBuildsOneEntryPerBlockOfASecp256r1Token(): void
+    {
+        $token = (new BiscuitBuilder(self::AUTHORITY_SOURCE))
+            ->build(PrivateKey::generate(Algorithm::Secp256r1))
+            ->append(new BlockBuilder('check if resource("report")'));
+
+        $ids = array_map(
+            static fn (RevocationEntry $entry): string => $entry->revocationId,
+            $this->factory->allFromToken($token),
+        );
+
+        self::assertSame(\array_slice($token->revocationIds(), 0, 2), $ids);
+    }
+
+    #[Test]
     public function itSharesTheAuthorityMetadataAcrossEveryEntry(): void
     {
         $entries = $this->factory->allFromToken($this->token(['authority', 'child']), 'leaked');

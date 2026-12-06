@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Functional;
 
+use Biscuit\Auth\Algorithm;
+use Biscuit\Auth\BiscuitBuilder;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
 use Biscuit\BiscuitBundle\Tests\TestKernel;
 use PHPUnit\Framework\Attributes\Test;
@@ -55,6 +58,24 @@ final class ProfilerPanelTest extends WebTestCase
         $html = $this->renderPanel($client, $this->createTestTokenBase64('user("alice")'));
 
         self::assertStringContainsString('Revocation checking is disabled', $html);
+    }
+
+    #[Test]
+    public function itLabelsAlternateSignatureIds(): void
+    {
+        $root = PrivateKey::generate(Algorithm::Secp256r1);
+        TestKernel::configure(
+            ['keys' => ['public_key' => $root->getPublicKey()->toHex()]],
+            withFirewall: true,
+        );
+        $client = self::createClient();
+        $token = (new BiscuitBuilder('user("alice")'))->build($root);
+        [$blockId, $alternateId] = $token->revocationIds();
+
+        $html = $this->renderPanel($client, $token->toBase64());
+
+        self::assertStringContainsString($blockId . '</code></td>', $html);
+        self::assertStringContainsString($alternateId . '</code> (alternate signature)</td>', $html);
     }
 
     private function renderPanel(KernelBrowser $client, string $token): string

@@ -146,8 +146,10 @@ final class AttenuateTokenCommand extends Command
         }
 
         $io->section('Revocation IDs');
-        foreach ($child->revocationIds() as $id) {
-            $io->writeln('- ' . $id);
+        $blockCount = $child->blockCount();
+
+        foreach ($child->revocationIds() as $index => $id) {
+            $io->writeln('- ' . $id . ($index >= $blockCount ? ' (alternate signature)' : ''));
         }
 
         $io->success('Token attenuated successfully.');
