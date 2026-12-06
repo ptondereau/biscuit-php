@@ -8,11 +8,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Extension
 
+#### Changed
+
+- Private key parameters are marked `#[\SensitiveParameter]`. From PHP 8.2, exception traces show a `SensitiveParameterValue` instead of the key. This covers the `PrivateKey` constructor, `PrivateKey::fromBytes()`, `PrivateKey::fromPem()`, `PrivateKey::fromDer()`, `KeyPair::fromPrivateKey()`, `BiscuitBuilder::build()` and `ThirdPartyRequest::createBlock()`.
+
 #### Deprecated
 
 - `KeyPair`. `new KeyPair()` and `KeyPair::fromPrivateKey()` trigger an `E_DEPRECATED` notice. Use `PrivateKey::generate()` and `PrivateKey::getPublicKey()` instead. biscuit-auth 7 has no `KeyPair` type anymore.
 
 ### Stubs
+
+#### Changed
+
+- The same parameters carry `#[SensitiveParameter]`.
 
 #### Deprecated
 

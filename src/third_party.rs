@@ -12,6 +12,7 @@ pub struct ThirdPartyRequest(pub(crate) Option<biscuit_auth::ThirdPartyRequest>)
 
 #[php_impl]
 impl ThirdPartyRequest {
+    #[php(sensitive(private_key))]
     pub fn create_block(
         &mut self,
         private_key: &PrivateKey,

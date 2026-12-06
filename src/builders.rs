@@ -29,6 +29,7 @@ impl BiscuitBuilder {
         Ok(builder)
     }
 
+    #[php(sensitive(root))]
     pub fn build(&self, root: &PrivateKey) -> PhpResult<Biscuit> {
         let token = get_builder(&self.0)?
             .clone()
