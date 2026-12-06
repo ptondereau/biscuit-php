@@ -6,8 +6,8 @@ namespace Biscuit\Tests;
 
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\Fact;
-use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\ParseError;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\Rule;
 use Biscuit\Exception\DatalogException;
 use Biscuit\Exception\FactException;
@@ -101,7 +101,7 @@ class DatalogExceptionTest extends TestCase
     #[Test]
     public function unusedScopeParameterThrowsScopeException(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
         $key = $keyPair->getPublicKey();
 
         try {

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Biscuit\BiscuitBundle\Tests\Functional;
 
 use Biscuit\Auth\BiscuitBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
 use Biscuit\BiscuitBundle\Tests\TestKernel;
 use PHPUnit\Framework\Attributes\Test;
@@ -37,8 +37,8 @@ final class FirewallTest extends WebTestCase
     #[Test]
     public function itChallengesWithAnInvalidTokenErrorForAForgedToken(): void
     {
-        $attacker = new KeyPair();
-        $forged = (new BiscuitBuilder('user("alice")'))->build($attacker->getPrivateKey())->toBase64();
+        $attacker = PrivateKey::generate();
+        $forged = (new BiscuitBuilder('user("alice")'))->build($attacker)->toBase64();
 
         $client = $this->createSecuredClient();
         $client->request('GET', '/protected', [], [], [
@@ -68,8 +68,8 @@ final class FirewallTest extends WebTestCase
     #[Test]
     public function itRejectsATokenSignedByAnotherKey(): void
     {
-        $attacker = new KeyPair();
-        $forged = (new BiscuitBuilder('user("alice")'))->build($attacker->getPrivateKey())->toBase64();
+        $attacker = PrivateKey::generate();
+        $forged = (new BiscuitBuilder('user("alice")'))->build($attacker)->toBase64();
 
         $client = $this->createSecuredClient();
         $client->request('GET', '/protected', [], [], [

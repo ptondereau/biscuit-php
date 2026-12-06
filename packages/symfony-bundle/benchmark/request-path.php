@@ -19,7 +19,7 @@ declare(strict_types=1);
  * ACCESS_GRANTED on every iteration; the script aborts if it diverges.
  */
 
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\Key\KeyManager;
 use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
@@ -45,8 +45,8 @@ if (!extension_loaded('biscuit_php')) {
 
 $iterations = (int) ($argv[1] ?? 2000);
 
-$keyPair = new KeyPair();
-$keyManager = new KeyManager($keyPair->getPublicKey()->toHex(), $keyPair->getPrivateKey()->toHex(), null, null);
+$privateKey = PrivateKey::generate();
+$keyManager = new KeyManager($privateKey->getPublicKey()->toHex(), $privateKey->toHex(), null, null);
 $tokenManager = new BiscuitTokenManager($keyManager);
 
 $builder = $tokenManager->createBuilder('user("alice"); role("admin"); check if time($t), $t < 2033-01-01T00:00:00Z');

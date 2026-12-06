@@ -9,17 +9,13 @@ use Error;
 /**
  * A cryptographic key pair used to sign Biscuit tokens.
  *
- * ```php
- * $root = new KeyPair();
- *
- * $token = (new BiscuitBuilder('user("alice")'))->build($root->getPrivateKey());
- * $parsed = Biscuit::fromBase64($token->toBase64(), $root->getPublicKey());
- * ```
+ * @deprecated Use {@see PrivateKey} instead: {@see PrivateKey::generate()} creates a key
+ *             and {@see PrivateKey::getPublicKey()} gives its public key.
  */
 class KeyPair
 {
     /**
-     * Generates a new random key pair.
+     * Generates a new random key pair. Triggers an `E_DEPRECATED` notice.
      *
      * @param Algorithm|null $alg Defaults to {@see Algorithm::Ed25519} when null.
      */
@@ -29,7 +25,7 @@ class KeyPair
     }
 
     /**
-     * Rebuilds the key pair corresponding to an existing private key.
+     * Rebuilds the key pair corresponding to an existing private key. Triggers an `E_DEPRECATED` notice.
      */
     public static function fromPrivateKey(PrivateKey $private_key): KeyPair
     {

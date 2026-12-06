@@ -24,11 +24,11 @@ use TypeError;
  * public key.
  *
  * ```php
- * $root = new KeyPair();
+ * $root = PrivateKey::generate();
  *
  * $builder = new BiscuitBuilder();
  * $builder->addCode('user({id})', ['id' => '1234']);
- * $token = $builder->build($root->getPrivateKey());
+ * $token = $builder->build($root);
  *
  * $parsed = Biscuit::fromBase64($token->toBase64(), $root->getPublicKey());
  *

@@ -17,11 +17,11 @@ use Error;
  * Builds the authority (first) block of a new Biscuit token.
  *
  * ```php
- * $root = new KeyPair();
+ * $root = PrivateKey::generate();
  *
  * $builder = new BiscuitBuilder();
  * $builder->addCode('user({id})', ['id' => 'alice']);
- * $token = $builder->build($root->getPrivateKey());
+ * $token = $builder->build($root);
  * ```
  *
  * {@see BiscuitBuilder::build()} clones the builder internally, so the same

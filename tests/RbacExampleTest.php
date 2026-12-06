@@ -8,8 +8,8 @@ use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\FailedCheck;
-use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\MatchedPolicy;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Exception\AuthorizationException;
 use PHPUnit\Framework\TestCase;
 
@@ -39,7 +39,7 @@ class RbacExampleTest extends TestCase
 {
     public function testAdminServiceCanPerformCriticalOperations(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
 
         // 1. CREATE TOKEN: payment-api has service-admin role for critical priority
         $tokenBuilder = new BiscuitBuilder();
@@ -50,7 +50,7 @@ class RbacExampleTest extends TestCase
             'roles' => ['service-admin'],
         ]);
 
-        $token = $tokenBuilder->build($keyPair->getPrivateKey());
+        $token = $tokenBuilder->build($keyPair);
 
         // 2. VERIFY TOKEN: Check if payment-api can perform api:delete at critical priority
         $authBuilder = new AuthorizerBuilder();
@@ -90,7 +90,7 @@ class RbacExampleTest extends TestCase
 
     public function testWriterServiceCannotPerformCriticalOperations(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
 
         // 1. CREATE TOKEN: notification-api has service-writer role for normal priority only
         $tokenBuilder = new BiscuitBuilder();
@@ -101,7 +101,7 @@ class RbacExampleTest extends TestCase
             'roles' => ['service-writer'],
         ]);
 
-        $token = $tokenBuilder->build($keyPair->getPrivateKey());
+        $token = $tokenBuilder->build($keyPair);
 
         // 2. VERIFY TOKEN: Check if notification-api can perform api:delete at critical priority
         $authBuilder = new AuthorizerBuilder();
@@ -140,7 +140,7 @@ class RbacExampleTest extends TestCase
 
     public function testPriorityScopedRoles(): void
     {
-        $keyPair = new KeyPair();
+        $keyPair = PrivateKey::generate();
 
         // CREATE TOKEN: payment-api is admin for critical, writer for normal
         $tokenBuilder = new BiscuitBuilder();
@@ -160,7 +160,7 @@ class RbacExampleTest extends TestCase
             'roles' => ['service-writer'],
         ]);
 
-        $token = $tokenBuilder->build($keyPair->getPrivateKey());
+        $token = $tokenBuilder->build($keyPair);
 
         // TEST 1: payment-api CAN perform api:delete at critical priority (admin role)
         $authBuilder1 = new AuthorizerBuilder();
@@ -203,10 +203,10 @@ class RbacExampleTest extends TestCase
 
     public function testAuthorizationExceptionCarriesStructuredPayload(): void
     {
-        $rootKp = new KeyPair();
+        $rootKp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $token = $builder->build($rootKp->getPrivateKey());
+        $token = $builder->build($rootKp);
 
         $authBuilder = new AuthorizerBuilder('check if admin($u); deny if true;');
         $authorizer = $authBuilder->build($token);
@@ -235,10 +235,10 @@ class RbacExampleTest extends TestCase
 
     public function testAuthorizeSuccessReturnsMatchedPolicy(): void
     {
-        $rootKp = new KeyPair();
+        $rootKp = PrivateKey::generate();
         $builder = new BiscuitBuilder();
         $builder->addCode('user("alice")');
-        $token = $builder->build($rootKp->getPrivateKey());
+        $token = $builder->build($rootKp);
 
         $authBuilder = new AuthorizerBuilder('allow if user("alice")');
         $matched = $authBuilder->build($token)->authorize();

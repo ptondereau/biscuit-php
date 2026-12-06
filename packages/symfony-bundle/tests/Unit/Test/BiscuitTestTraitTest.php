@@ -10,6 +10,7 @@ use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\PublicKey;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -24,20 +25,19 @@ final class BiscuitTestTraitTest extends TestCase
     }
 
     #[Test]
+    #[IgnoreDeprecations]
     public function itProvidesTestKeyPair(): void
     {
         $keyPair = self::getTestKeyPair();
 
         self::assertInstanceOf(KeyPair::class, $keyPair);
+        self::assertSame(self::getTestPrivateKey()->toHex(), $keyPair->getPrivateKey()->toHex());
     }
 
     #[Test]
-    public function itReturnsSameKeyPairOnMultipleCalls(): void
+    public function itReturnsSamePrivateKeyOnMultipleCalls(): void
     {
-        $keyPair1 = self::getTestKeyPair();
-        $keyPair2 = self::getTestKeyPair();
-
-        self::assertSame($keyPair1, $keyPair2);
+        self::assertSame(self::getTestPrivateKey(), self::getTestPrivateKey());
     }
 
     #[Test]
@@ -110,11 +110,11 @@ final class BiscuitTestTraitTest extends TestCase
     #[Test]
     public function itResetsTestKeyPair(): void
     {
-        $keyPair1 = self::getTestKeyPair();
+        $privateKey1 = self::getTestPrivateKey();
         self::resetTestKeyPair();
-        $keyPair2 = self::getTestKeyPair();
+        $privateKey2 = self::getTestPrivateKey();
 
-        self::assertNotSame($keyPair1, $keyPair2);
+        self::assertNotSame($privateKey1->toHex(), $privateKey2->toHex());
     }
 
     #[Test]

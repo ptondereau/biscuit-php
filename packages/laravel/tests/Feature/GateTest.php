@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Biscuit\Auth\BiscuitBuilder;
-use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\PublicKey;
 use Illuminate\Auth\GenericUser;
@@ -16,7 +15,7 @@ it('denies a request without token', function (): void {
 
 it('denies a token signed by another key', function (): void {
     $token = (new BiscuitBuilder('right("posts", "read");'))
-        ->build((new KeyPair())->getPrivateKey())
+        ->build(PrivateKey::generate())
         ->toBase64();
 
     testCase()->getJson('/posts', ['Authorization' => "Bearer {$token}"])->assertForbidden();
@@ -75,7 +74,7 @@ it('evaluates inline policies and leaves other abilities to the app', function (
 });
 
 it('resolves the private key for minting', function (): void {
-    expect(app(PrivateKey::class)->toHex())->toBe(testCase()->keys()->getPrivateKey()->toHex());
+    expect(app(PrivateKey::class)->toHex())->toBe(testCase()->privateKey()->toHex());
 });
 
 it('fails loudly without public key', function (): void {
@@ -102,7 +101,7 @@ it('denies a Biscuit policy without token even when the app defines it', functio
 });
 
 it('loads the public key from a PEM file', function (): void {
-    $key = testCase()->keys()->getPublicKey();
+    $key = testCase()->privateKey()->getPublicKey();
     $der = hex2bin('302a300506032b6570032100' . substr($key->toHex(), \strlen('ed25519/')));
     $file = sys_get_temp_dir() . '/' . uniqid('biscuit-', more_entropy: true) . '.pem';
     file_put_contents(

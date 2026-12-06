@@ -8,7 +8,7 @@ use Biscuit\Auth\Algorithm;
 use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\BlockBuilder;
-use Biscuit\Auth\KeyPair;
+use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\BiscuitBundle\Revocation\RevocationEntry;
 use Biscuit\BiscuitBundle\Revocation\RevocationEntryFactory;
@@ -42,9 +42,9 @@ final class RevocationEntryFactoryTest extends TestCase
     #[Test]
     public function itRevokesTheDeepestBlockOfASecp256r1TokenSoAncestorsKeepWorking(): void
     {
-        $root = new KeyPair(Algorithm::Secp256r1);
+        $root = PrivateKey::generate(Algorithm::Secp256r1);
         $parent = (new BiscuitBuilder(self::AUTHORITY_SOURCE))
-            ->build($root->getPrivateKey())
+            ->build($root)
             ->append(new BlockBuilder('check if resource("report")'));
         $token = $parent->append(new BlockBuilder('check if operation("read")'));
 
