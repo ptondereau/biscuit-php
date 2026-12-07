@@ -88,4 +88,21 @@ class FormatExceptionTest extends TestCase
 
         Authorizer::fromBase64Snapshot('not-a-real-snapshot-payload');
     }
+
+    #[Test]
+    public function exceptionPointsAtTheCallingLine(): void
+    {
+        $line = __LINE__ + 2;
+        try {
+            Authorizer::fromBase64Snapshot('not-a-real-snapshot-payload');
+        } catch (SnapshotException $e) {
+            static::assertSame(__FILE__, $e->getFile());
+            static::assertSame($line, $e->getLine());
+            static::assertSame('fromBase64Snapshot', $e->getTrace()[0]['function'] ?? null);
+
+            return;
+        }
+
+        static::fail('SnapshotException was not thrown');
+    }
 }
