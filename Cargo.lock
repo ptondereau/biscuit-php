@@ -584,9 +584,9 @@ dependencies = [
 
 [[package]]
 name = "ext-php-rs"
-version = "0.17.1"
+version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b919843e7331266cdfd3cb226c4bb34b926877d2b3188f49074e1ec9d37ff195"
+checksum = "2ef415c1f69f0eb8b9596556eed57f127bdf70fa650fb457ddb8e7a249eabee6"
 dependencies = [
  "anyhow",
  "bindgen",
