@@ -128,7 +128,7 @@ dependencies = [
 
 [[package]]
 name = "biscuit_php"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "biscuit-auth",
  "biscuit-parser",

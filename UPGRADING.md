@@ -1,5 +1,22 @@
 # Upgrading Guide
 
+## Upgrading from v0.8.2 to v0.8.3
+
+`KeyPair` is deprecated: `new KeyPair()` and `KeyPair::fromPrivateKey()` trigger an `E_DEPRECATED` notice. Use `PrivateKey` instead:
+
+```php
+// Before
+$keyPair = new KeyPair();
+$privateKey = $keyPair->getPrivateKey();
+$publicKey = $keyPair->getPublicKey();
+
+// After
+$privateKey = PrivateKey::generate();
+$publicKey = $privateKey->getPublicKey();
+```
+
+In Symfony bundle tests, replace `BiscuitTestTrait::getTestKeyPair()` with `getTestPrivateKey()` and `getTestPublicKey()`.
+
 ## Upgrading from v0.8.1 to v0.8.2
 
 `revocationIds()` now returns more identifiers than blocks for a token with secp256r1 signatures. Each of these signatures has an alternate form, and biscuit-auth 7.0.0-rc.1 lists it after the block identifiers. The identifier of block `$i` is still at index `$i`:
