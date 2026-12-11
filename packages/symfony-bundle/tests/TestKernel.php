@@ -20,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 final class TestKernel extends Kernel
 {
@@ -39,6 +41,8 @@ final class TestKernel extends Kernel
 
     public static bool $withDoctrineConnection = false;
 
+    public static bool $statefulFirewall = false;
+
     /**
      * @param array<string, mixed> $biscuitConfig
      * @param array<string, mixed> $frameworkConfig
@@ -48,11 +52,13 @@ final class TestKernel extends Kernel
         bool $withFirewall = false,
         array $frameworkConfig = [],
         bool $withDoctrineConnection = false,
+        bool $statefulFirewall = false,
     ): void {
         self::$biscuitConfig = $biscuitConfig;
         self::$withFirewall = $withFirewall;
         self::$frameworkConfig = $frameworkConfig;
         self::$withDoctrineConnection = $withDoctrineConnection;
+        self::$statefulFirewall = $statefulFirewall;
     }
 
     public static function reset(): void
@@ -92,6 +98,23 @@ final class TestKernel extends Kernel
         return new JsonResponse(['status' => 'authenticated']);
     }
 
+    public function whoamiAction(): Response
+    {
+        $container = $this->getContainer();
+        $tokenStorage = $container->get('test.token_storage');
+        $authorizationChecker = $container->get('test.authorization_checker');
+        \assert($tokenStorage instanceof TokenStorageInterface);
+        \assert($authorizationChecker instanceof AuthorizationCheckerInterface);
+
+        $user = $tokenStorage->getToken()?->getUser();
+
+        return new JsonResponse([
+            'user' => $user?->getUserIdentifier(),
+            'roles' => $user?->getRoles() ?? [],
+            'admin' => $authorizationChecker->isGranted('allow if role("admin")'),
+        ]);
+    }
+
     protected function configureContainer(ContainerConfigurator $container): void
     {
         $container->extension('framework', [
@@ -99,6 +122,7 @@ final class TestKernel extends Kernel
             'test' => true,
             'php_errors' => ['log' => false, 'throw' => false],
             'profiler' => ['enabled' => true, 'collect' => true, 'only_exceptions' => false],
+            'session' => ['enabled' => self::$statefulFirewall, 'storage_factory_id' => 'session.storage.factory.mock_file'],
             ...self::$frameworkConfig,
         ]);
 
@@ -111,6 +135,8 @@ final class TestKernel extends Kernel
         $container->extension('biscuit', self::$biscuitConfig);
 
         $container->services()->set('logger', NullLogger::class);
+        $container->services()->alias('test.authorization_checker', 'security.authorization_checker')->public();
+        $container->services()->alias('test.token_storage', 'security.token_storage')->public();
 
         if (self::$withDoctrineConnection) {
             $container->services()
@@ -126,6 +152,7 @@ final class TestKernel extends Kernel
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
         $routes->add('protected', '/protected')->controller('kernel::protectedAction');
+        $routes->add('whoami', '/whoami')->controller('kernel::whoamiAction');
 
         $routes->import($this->profilerRoutingFile())->prefix('/_profiler');
     }
@@ -145,13 +172,14 @@ final class TestKernel extends Kernel
     {
         $firewall = [
             'pattern' => '^/',
-            'stateless' => true,
+            'stateless' => !self::$statefulFirewall,
             'security' => self::$withFirewall,
         ];
 
         $config = [
             'providers' => [
-                'biscuit_users' => ['memory' => ['users' => []]],
+                'biscuit_users' => ['memory' => ['users' => ['alice' => ['roles' => ['ROLE_MEMBER']]]]],
+                'biscuit' => ['id' => 'biscuit.user_provider'],
             ],
             'firewalls' => ['main' => $firewall],
         ];
@@ -177,6 +205,7 @@ final class TestKernel extends Kernel
             self::$withFirewall,
             self::$frameworkConfig,
             self::$withDoctrineConnection,
+            self::$statefulFirewall,
         ])), 0, 16);
 
         return sys_get_temp_dir() . '/biscuit-bundle-tests/' . $fingerprint;

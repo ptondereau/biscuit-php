@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Tests\Functional;
 
+use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Key\KeyManager;
 use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
 use Biscuit\BiscuitBundle\Security\Authenticator\BiscuitAuthenticator;
+use Biscuit\BiscuitBundle\Security\Http\AuthenticationFailureResponseFactory;
 use Biscuit\BiscuitBundle\Tests\TestKernel;
 use Biscuit\BiscuitBundle\Token\BiscuitTokenManager;
 use Biscuit\BiscuitBundle\Token\Extractor\TokenExtractorInterface;
@@ -40,6 +42,8 @@ final class BundleBootTest extends KernelTestCase
             TokenExtractorInterface::class,
             BiscuitAuthenticator::class,
             BiscuitDataCollector::class,
+            AuthenticationFailureResponseFactory::class,
+            AuthorizerBuilderFactory::class,
         ] as $id) {
             self::assertTrue($container->has($id), sprintf('Service "%s" should be public.', $id));
         }

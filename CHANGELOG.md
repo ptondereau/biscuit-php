@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Symfony bundle
+
+#### Added
+
+- `biscuit.security.load_user_from_provider` loads the user from the firewall user provider by the `user` fact, so the authenticated user is your own entity with its own roles instead of a `BiscuitUser`.
+- `biscuit.security.validate_checks` runs the token checks with the `time()` fact during authentication, so an expired token gets a 401 instead of passing role checks. Every check in your tokens must pass with `time()` alone.
+- `BiscuitAuthenticator` and `TestBiscuitAuthenticator` return a `BiscuitPostAuthenticationToken`, whose `getBiscuit()` holds the verified token. `BiscuitVoter` reads it from there, so policies work with your own user class.
+- Autowiring aliases for `AuthenticationFailureResponseFactory` and `AuthorizerBuilderFactory`.
+- `biscuit.user_provider` lets a stateful firewall use `BiscuitUser`. Declare it under `security.providers`: the session drops the `BiscuitUser`, so every request must carry its token. `BiscuitUser` used to fail the first response, because the Biscuit cannot be serialized into the session.
+
+#### Fixed
+
+- `TestBiscuitAuthenticator` works in a firewall. Its `createToken()` threw a `LogicException`, but Symfony calls it on every successful authentication, so no request could authenticate with it.
+
 ## [0.8.4] - 2026-12-11
 
 ### Extension

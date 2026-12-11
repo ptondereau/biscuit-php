@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Security\Voter;
 
+use Biscuit\Auth\Biscuit;
 use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
+use Biscuit\BiscuitBundle\Security\Authenticator\Token\BiscuitPostAuthenticationToken;
 use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -34,12 +36,10 @@ final class BiscuitVoter extends Voter
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
-        $user = $token->getUser();
-        if (!$user instanceof BiscuitUser) {
+        $biscuit = $this->biscuitFrom($token);
+        if (null === $biscuit) {
             return false;
         }
-
-        $biscuit = $user->getBiscuit();
 
         $params = $this->extractParams($subject);
 
@@ -75,6 +75,17 @@ final class BiscuitVoter extends Voter
 
             return false;
         }
+    }
+
+    private function biscuitFrom(TokenInterface $token): ?Biscuit
+    {
+        if ($token instanceof BiscuitPostAuthenticationToken) {
+            return $token->getBiscuit();
+        }
+
+        $user = $token->getUser();
+
+        return $user instanceof BiscuitUser ? $user->getBiscuit() : null;
     }
 
     /**

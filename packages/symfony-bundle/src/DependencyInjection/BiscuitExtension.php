@@ -228,6 +228,8 @@ final class BiscuitExtension extends Extension
             'biscuit.security.token_extractor.header' => $config['security']['token_extractor']['header'],
             'biscuit.security.token_extractor.cookie' => $config['security']['token_extractor']['cookie'],
             'biscuit.security.user_identifier_fact' => $config['security']['user_identifier_fact'],
+            'biscuit.security.load_user_from_provider' => $config['security']['load_user_from_provider'],
+            'biscuit.security.validate_checks' => $config['security']['validate_checks'],
             'biscuit.security.www_authenticate' => $config['security']['www_authenticate'],
             'biscuit.security.realm' => $config['security']['realm'],
             'biscuit.revocation.enabled' => $config['revocation']['enabled'],

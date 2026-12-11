@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Security\Authenticator;
 
+use Biscuit\BiscuitBundle\Security\Authenticator\Token\BiscuitPostAuthenticationToken;
 use Biscuit\BiscuitBundle\Security\Badge\BiscuitBadge;
 use Biscuit\BiscuitBundle\Security\Exception\RevokedTokenException;
 use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
-use LogicException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -86,7 +86,14 @@ final class TestBiscuitAuthenticator implements AuthenticatorInterface
 
     public function createToken(Passport $passport, string $firewallName): TokenInterface
     {
-        throw new LogicException('createToken() should not be called directly. The security system handles token creation.');
+        $user = $passport->getUser();
+
+        return new BiscuitPostAuthenticationToken(
+            $user,
+            $firewallName,
+            $user->getRoles(),
+            $passport->getBadge(BiscuitBadge::class)?->getBiscuit(),
+        );
     }
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
