@@ -218,7 +218,7 @@ The chain stops at the first extractor that returns a non-null value. To add a c
 
 ## Authentication
 
-The bundle ships a single authenticator: `BiscuitAuthenticator`. Add it as a `custom_authenticators` entry on any stateless firewall that should accept Biscuit tokens.
+The bundle ships a single authenticator: `BiscuitAuthenticator`. Add it as a `custom_authenticators` entry on any firewall that should accept Biscuit tokens.
 
 A successful authentication produces a `BiscuitUser` whose `getBiscuit()` method returns the verified token, which is then available throughout the request.
 
@@ -273,9 +273,21 @@ A token naming a user the provider does not know gets a 401. Policies keep worki
 authenticator returns a `BiscuitPostAuthenticationToken`, and `BiscuitVoter` reads the verified
 token from its `getBiscuit()`. Your own code can do the same.
 
-`BiscuitUser` needs a stateless firewall, but your own user class also works on a stateful one.
-The Biscuit is not stored in the session, so `getBiscuit()` returns null on a request that
-authenticates from the session alone, and every policy denies it.
+### Stateful Firewalls
+
+The Biscuit is never stored in the session. Your own user class is restored from the session as
+usual, but `getBiscuit()` returns null there, so every policy denies a request that does not
+carry the token again.
+
+A `BiscuitUser` is not restored at all: declare the bundle's provider so the session drops it,
+and every request must carry its token:
+
+```yaml
+security:
+    providers:
+        biscuit:
+            id: biscuit.user_provider
+```
 
 ### Enforcing Token Checks at Authentication
 

@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `biscuit.security.validate_checks` runs the token checks with the `time()` fact during authentication, so an expired token gets a 401 instead of passing role checks. Every check in your tokens must pass with `time()` alone.
 - `BiscuitAuthenticator` and `TestBiscuitAuthenticator` return a `BiscuitPostAuthenticationToken`, whose `getBiscuit()` holds the verified token. `BiscuitVoter` reads it from there, so policies work with your own user class.
 - Autowiring aliases for `AuthenticationFailureResponseFactory` and `AuthorizerBuilderFactory`.
+- `biscuit.user_provider` lets a stateful firewall use `BiscuitUser`. Declare it under `security.providers`: the session drops the `BiscuitUser`, so every request must carry its token. `BiscuitUser` used to fail the first response, because the Biscuit cannot be serialized into the session.
 
 #### Fixed
 

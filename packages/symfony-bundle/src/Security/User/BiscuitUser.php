@@ -39,4 +39,20 @@ final class BiscuitUser implements UserInterface
     public function eraseCredentials(): void
     {
     }
+
+    /**
+     * @return array{identifier: non-empty-string}
+     */
+    public function __serialize(): array
+    {
+        return ['identifier' => $this->identifier];
+    }
+
+    /**
+     * @param array{identifier: non-empty-string} $data
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->identifier = $data['identifier'];
+    }
 }

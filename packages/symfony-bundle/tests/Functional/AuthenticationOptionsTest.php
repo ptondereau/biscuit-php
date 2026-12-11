@@ -66,10 +66,42 @@ final class AuthenticationOptionsTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    #[Test]
+    public function itAuthenticatesABiscuitUserOnAStatefulFirewall(): void
+    {
+        $client = $this->createSecuredClient([], statefulFirewall: true);
+        $client->request('GET', '/whoami', [], [], $this->bearer('user("alice")'));
+
+        self::assertResponseIsSuccessful();
+        self::assertSame('alice', $this->body($client)['user']);
+    }
+
+    #[Test]
+    public function itDoesNotRestoreABiscuitUserFromTheSession(): void
+    {
+        $client = $this->createSecuredClient([], statefulFirewall: true);
+        $client->request('GET', '/whoami', [], [], $this->bearer('user("alice")'));
+        $client->request('GET', '/whoami');
+
+        self::assertResponseIsSuccessful();
+        self::assertNull($this->body($client)['user']);
+    }
+
+    #[Test]
+    public function itDeniesPoliciesToAUserRestoredFromTheSession(): void
+    {
+        $client = $this->createSecuredClient(['load_user_from_provider' => true], statefulFirewall: true);
+        $client->request('GET', '/whoami', [], [], $this->bearer('user("alice"); role("admin");'));
+        $client->request('GET', '/whoami');
+
+        self::assertSame('alice', $this->body($client)['user']);
+        self::assertFalse($this->body($client)['admin']);
+    }
+
     /**
      * @param array<string, mixed> $security
      */
-    private function createSecuredClient(array $security): KernelBrowser
+    private function createSecuredClient(array $security, bool $statefulFirewall = false): KernelBrowser
     {
         TestKernel::configure(
             [
@@ -77,6 +109,7 @@ final class AuthenticationOptionsTest extends WebTestCase
                 'security' => $security,
             ],
             withFirewall: true,
+            statefulFirewall: $statefulFirewall,
         );
 
         return self::createClient();
