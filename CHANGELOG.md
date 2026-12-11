@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-11
+
 ### Extension
 
 #### Added
@@ -30,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Changed
 
+- Requires the extension 0.8.4 or later, for `--algorithm=secp384r1`.
 - The profiler uses `@biscuit-auth/web-components` 0.8.0, built on biscuit-auth 7.0.0. It shows tokens with secp384r1 signatures.
 
 #### Fixed
@@ -263,7 +266,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Extension releases up to 0.5.6 are described in the [GitHub releases](https://github.com/ptondereau/biscuit-php/releases).
 
-[Unreleased]: https://github.com/ptondereau/biscuit-php/compare/v0.8.3...HEAD
+[Unreleased]: https://github.com/ptondereau/biscuit-php/compare/v0.8.4...HEAD
+[0.8.4]: https://github.com/ptondereau/biscuit-php/compare/v0.8.3...v0.8.4
 [0.8.3]: https://github.com/ptondereau/biscuit-php/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/ptondereau/biscuit-php/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/ptondereau/biscuit-php/compare/v0.8.0...v0.8.1
