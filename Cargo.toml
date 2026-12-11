@@ -8,13 +8,13 @@ authors = ["Pierre Tondereau <pierre.tondereau@protonmail.com>"]
 
 [dependencies]
 ext-php-rs = "0.17.2"
-biscuit-auth = { version = "7.0.0-rc.1", features = ["pem"] }
-biscuit-parser = "0.3.0-alpha.2"
+biscuit-auth = { version = "7.0.0", features = ["pem"] }
+biscuit-parser = "0.3.0"
 hex = "0.4"
 thiserror = "2"
 
 [dev-dependencies]
-biscuit-auth = { version = "7.0.0-rc.1", features = ["unsafe-protobuf-access"] }
+biscuit-auth = { version = "7.0.0", features = ["unsafe-protobuf-access"] }
 prost = "0.14.3"
 
 [lib]

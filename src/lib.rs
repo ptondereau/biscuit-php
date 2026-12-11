@@ -29,7 +29,7 @@ pub extern "C" fn php_module_info(_module: *mut ModuleEntry) {
     info_table_start!();
     info_table_row!("ext-biscuit_php", "enabled");
     info_table_row!("version", env!("CARGO_PKG_VERSION"));
-    info_table_row!("biscuit-auth version", "7.0.0-rc.1");
+    info_table_row!("biscuit-auth version", "7.0.0");
     info_table_end!();
 }
 

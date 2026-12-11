@@ -134,6 +134,8 @@ pub enum ScopeKind {
     Ed25519PublicKey,
     #[php(name = "Secp256r1PublicKey")]
     Secp256r1PublicKey,
+    #[php(name = "Secp384r1PublicKey")]
+    Secp384r1PublicKey,
 }
 
 impl From<ScopeKind> for limits::ScopeKind {
@@ -143,6 +145,7 @@ impl From<ScopeKind> for limits::ScopeKind {
             ScopeKind::Previous => Self::Previous,
             ScopeKind::Ed25519PublicKey => Self::PublicKey(limits::Algorithm::Ed25519),
             ScopeKind::Secp256r1PublicKey => Self::PublicKey(limits::Algorithm::Secp256r1),
+            ScopeKind::Secp384r1PublicKey => Self::PublicKey(limits::Algorithm::Secp384r1),
         }
     }
 }

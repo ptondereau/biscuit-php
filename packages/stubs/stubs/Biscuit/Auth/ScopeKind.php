@@ -20,4 +20,7 @@ enum ScopeKind
 
     /** `trusting secp256r1/<key>`. `PublicKey(Secp256r1)` in biscuit-auth. */
     case Secp256r1PublicKey;
+
+    /** `trusting secp384r1/<key>`. `PublicKey(Secp384r1)` in biscuit-auth. */
+    case Secp384r1PublicKey;
 }

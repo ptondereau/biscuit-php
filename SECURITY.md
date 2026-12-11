@@ -32,7 +32,7 @@ We aim to release a patch for confirmed vulnerabilities as quickly as possible.
 Since biscuit-php provides PHP bindings for [Biscuit](https://www.biscuitsec.org) authorization tokens, the following areas are particularly relevant:
 
 - Token creation, parsing, and validation
-- Cryptographic key handling (Ed25519, Secp256r1)
+- Cryptographic key handling (Ed25519, Secp256r1, Secp384r1)
 - Memory safety in the Rust/PHP FFI boundary
 - Authorization policy evaluation
 - Token extraction and authorization in the Symfony bundle and the Laravel package

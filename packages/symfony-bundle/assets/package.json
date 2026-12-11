@@ -7,7 +7,7 @@
     "build": "rollup -c"
   },
   "dependencies": {
-    "@biscuit-auth/web-components": "^0.7.0"
+    "@biscuit-auth/web-components": "^0.8.0"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^13.0.6",

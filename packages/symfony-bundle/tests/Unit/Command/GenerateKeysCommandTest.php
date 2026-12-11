@@ -66,6 +66,17 @@ final class GenerateKeysCommandTest extends TestCase
     }
 
     #[Test]
+    public function itGeneratesSecp384r1KeyPair(): void
+    {
+        $commandTester = $this->createCommandTester();
+
+        $commandTester->execute(['--algorithm' => 'secp384r1']);
+
+        self::assertSame(Command::SUCCESS, $commandTester->getStatusCode());
+        self::assertStringContainsString('BISCUIT_PRIVATE_KEY=secp384r1-private/', $commandTester->getDisplay());
+    }
+
+    #[Test]
     public function itGeneratesShortAlgorithmOption(): void
     {
         $commandTester = $this->createCommandTester();

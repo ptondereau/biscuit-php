@@ -15,6 +15,8 @@ pub enum Algorithm {
     Ed25519,
     #[php(name = "Secp256r1", value = 1)]
     Secp256r1,
+    #[php(name = "Secp384r1", value = 2)]
+    Secp384r1,
 }
 
 impl From<Algorithm> for BiscuitAlgorithm {
@@ -22,6 +24,7 @@ impl From<Algorithm> for BiscuitAlgorithm {
         match alg {
             Algorithm::Ed25519 => BiscuitAlgorithm::Ed25519,
             Algorithm::Secp256r1 => BiscuitAlgorithm::Secp256r1,
+            Algorithm::Secp384r1 => BiscuitAlgorithm::Secp384r1,
         }
     }
 }

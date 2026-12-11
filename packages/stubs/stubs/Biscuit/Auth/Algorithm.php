@@ -14,4 +14,5 @@ enum Algorithm: int
 {
     case Ed25519 = 0;
     case Secp256r1 = 1;
+    case Secp384r1 = 2;
 }

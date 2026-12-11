@@ -369,8 +369,9 @@ use Biscuit\Auth\Algorithm;
 // Ed25519 is the default algorithm (recommended)
 $privateKey1 = PrivateKey::generate(); // Uses Ed25519
 
-// Explicitly use Secp256r1
+// Explicitly use Secp256r1 or Secp384r1
 $privateKey2 = PrivateKey::generate(Algorithm::Secp256r1);
+$privateKey3 = PrivateKey::generate(Algorithm::Secp384r1);
 
 // Key import defaults to Ed25519
 $publicKey = PublicKey::fromBytes($bytes); // Defaults to Ed25519

@@ -193,7 +193,14 @@ class DeserializationLimitsTest extends TestCase
             'a binary operation is not allowed',
         ];
         yield 'trusting scopes' => [
-            ['allowedTrustingScopes' => [ScopeKind::Authority, ScopeKind::Previous, ScopeKind::Secp256r1PublicKey]],
+            [
+                'allowedTrustingScopes' => [
+                    ScopeKind::Authority,
+                    ScopeKind::Previous,
+                    ScopeKind::Secp256r1PublicKey,
+                    ScopeKind::Secp384r1PublicKey,
+                ],
+            ],
             'a trusted scope is not allowed',
         ];
     }
