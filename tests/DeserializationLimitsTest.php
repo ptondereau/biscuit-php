@@ -61,6 +61,35 @@ class DeserializationLimitsTest extends TestCase
     }
 
     #[Test]
+    public function secp384r1TokenIsDeserializedWhenOnlySecp384r1IsAllowed(): void
+    {
+        $root = PrivateKey::generate(Algorithm::Secp384r1);
+        $token = (new BiscuitBuilder('user("alice");'))->build($root);
+        $limits = new DeserializationLimits(allowedInternalSigningAlgorithms: [Algorithm::Secp384r1]);
+
+        static::assertSame(1, Biscuit::fromBase64($token->toBase64(), $root->getPublicKey(), $limits)->blockCount());
+    }
+
+    #[Test]
+    public function secp384r1ThirdPartyBlockIsDeserializedWhenOnlySecp384r1IsAllowed(): void
+    {
+        $root = PrivateKey::generate();
+        $thirdParty = PrivateKey::generate(Algorithm::Secp384r1);
+        $scope = ['issuer' => $thirdParty->getPublicKey()];
+        $token = (new BiscuitBuilder('check if external(true) trusting {issuer};', [], $scope))->build($root);
+        $token = $token->appendThirdParty($thirdParty->getPublicKey(), $token->thirdPartyRequest()->createBlock(
+            $thirdParty,
+            new BlockBuilder('external(true);'),
+        ));
+        $limits = new DeserializationLimits(
+            allowedExternalSigningAlgorithms: [Algorithm::Secp384r1],
+            authority: new BlockLimits(allowedTrustingScopes: [ScopeKind::Secp384r1PublicKey]),
+        );
+
+        static::assertSame(2, Biscuit::fromBase64($token->toBase64(), $root->getPublicKey(), $limits)->blockCount());
+    }
+
+    #[Test]
     public function defaultLimitsAllowEverything(): void
     {
         $root = PrivateKey::generate();
