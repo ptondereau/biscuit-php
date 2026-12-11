@@ -20,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
 final class TestKernel extends Kernel
 {
@@ -92,6 +94,23 @@ final class TestKernel extends Kernel
         return new JsonResponse(['status' => 'authenticated']);
     }
 
+    public function whoamiAction(): Response
+    {
+        $container = $this->getContainer();
+        $tokenStorage = $container->get('security.token_storage');
+        $authorizationChecker = $container->get('test.authorization_checker');
+        \assert($tokenStorage instanceof TokenStorageInterface);
+        \assert($authorizationChecker instanceof AuthorizationCheckerInterface);
+
+        $user = $tokenStorage->getToken()?->getUser();
+
+        return new JsonResponse([
+            'user' => $user?->getUserIdentifier(),
+            'roles' => $user?->getRoles() ?? [],
+            'admin' => $authorizationChecker->isGranted('allow if role("admin")'),
+        ]);
+    }
+
     protected function configureContainer(ContainerConfigurator $container): void
     {
         $container->extension('framework', [
@@ -111,6 +130,7 @@ final class TestKernel extends Kernel
         $container->extension('biscuit', self::$biscuitConfig);
 
         $container->services()->set('logger', NullLogger::class);
+        $container->services()->alias('test.authorization_checker', 'security.authorization_checker')->public();
 
         if (self::$withDoctrineConnection) {
             $container->services()
@@ -126,6 +146,7 @@ final class TestKernel extends Kernel
     protected function configureRoutes(RoutingConfigurator $routes): void
     {
         $routes->add('protected', '/protected')->controller('kernel::protectedAction');
+        $routes->add('whoami', '/whoami')->controller('kernel::whoamiAction');
 
         $routes->import($this->profilerRoutingFile())->prefix('/_profiler');
     }
@@ -151,7 +172,7 @@ final class TestKernel extends Kernel
 
         $config = [
             'providers' => [
-                'biscuit_users' => ['memory' => ['users' => []]],
+                'biscuit_users' => ['memory' => ['users' => ['alice' => ['roles' => ['ROLE_MEMBER']]]]],
             ],
             'firewalls' => ['main' => $firewall],
         ];

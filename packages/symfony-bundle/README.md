@@ -121,6 +121,8 @@ biscuit:
 
     security:
         user_identifier_fact: user  # Authority block fact holding the user identifier
+        load_user_from_provider: false  # Load the user from the firewall provider instead of a BiscuitUser
+        validate_checks:      false # Run token checks with time() during authentication
         www_authenticate:     true  # Send an RFC 6750 challenge on failure
         realm:                api   # Realm advertised in that challenge
         token_extractor:
@@ -243,6 +245,53 @@ security:
 
 Setting `entry_point` lets the bundle answer anonymous requests too, so they get the same JSON
 body and `WWW-Authenticate` challenge as a rejected token.
+
+### Using Your Own User Class
+
+Set `load_user_from_provider` to load the user from the firewall's user provider, keyed by the
+`user` fact. The authenticated user is then your own entity, with its own roles:
+
+```yaml
+biscuit:
+    security:
+        load_user_from_provider: true
+
+security:
+    providers:
+        app_users:
+            entity: { class: App\Entity\User, property: id }
+    firewalls:
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_users
+            custom_authenticators:
+                - biscuit.authenticator
+```
+
+A token naming a user the provider does not know gets a 401. Policies keep working: the
+authenticator returns a `BiscuitPostAuthenticationToken`, and `BiscuitVoter` reads the verified
+token from its `getBiscuit()`. Your own code can do the same.
+
+`BiscuitUser` needs a stateless firewall, but your own user class also works on a stateful one.
+The Biscuit is not stored in the session, so `getBiscuit()` returns null on a request that
+authenticates from the session alone, and every policy denies it.
+
+### Enforcing Token Checks at Authentication
+
+The authenticator verifies the signature only. The token checks, such as its expiry, run when a
+policy is evaluated, so a route guarded by roles alone accepts an expired token. Set
+`validate_checks` to run them during authentication, so an expired token gets a 401:
+
+```yaml
+biscuit:
+    security:
+        validate_checks: true
+```
+
+The checks run against the `time()` fact and nothing else. A check that needs a request fact,
+such as `check if operation("read")` in an attenuated block, fails and rejects the token. Leave the
+option off if your tokens carry such checks.
 
 ### Failure Responses
 

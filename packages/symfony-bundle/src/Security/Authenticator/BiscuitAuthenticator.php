@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Security\Authenticator;
 
+use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\Biscuit;
 use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Key\KeyManager;
 use Biscuit\BiscuitBundle\Revocation\RevocationChecker;
+use Biscuit\BiscuitBundle\Security\Authenticator\Token\BiscuitPostAuthenticationToken;
 use Biscuit\BiscuitBundle\Security\Badge\BiscuitBadge;
 use Biscuit\BiscuitBundle\Security\Exception\InvalidTokenException;
 use Biscuit\BiscuitBundle\Security\Exception\MissingTokenException;
@@ -17,6 +19,7 @@ use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
 use Biscuit\BiscuitBundle\Token\BiscuitTokenManager;
 use Biscuit\BiscuitBundle\Token\Datalog\AuthorityBlockReader;
 use Biscuit\BiscuitBundle\Token\Extractor\TokenExtractorInterface;
+use Biscuit\Exception\BiscuitException;
 use Exception;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -38,6 +41,8 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
         private readonly ?BiscuitDataCollector $dataCollector = null,
         private readonly ?KeyManager $keyManager = null,
         private readonly ?AuthenticationFailureResponseFactory $failureResponseFactory = null,
+        private readonly bool $loadUserFromProvider = false,
+        private readonly bool $validateChecks = false,
     ) {
     }
 
@@ -66,6 +71,10 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
             $this->dataCollector?->setPublicKey((string) $this->keyManager->getPublicKey());
         }
 
+        if ($this->validateChecks) {
+            $this->authorizeChecks($biscuit);
+        }
+
         if (null !== $this->revocationChecker) {
             $result = $this->revocationChecker->check($biscuit);
             $this->dataCollector?->setRevocationResult($result);
@@ -76,10 +85,25 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
         }
 
         $identifier = $this->extractUserIdentifier($biscuit);
+        $userLoader = $this->loadUserFromProvider
+            ? null
+            : fn (): BiscuitUser => new BiscuitUser($biscuit, $identifier);
 
         return new SelfValidatingPassport(
-            new UserBadge($identifier, fn (): BiscuitUser => new BiscuitUser($biscuit, $identifier)),
+            new UserBadge($identifier, $userLoader),
             [new BiscuitBadge($biscuit)],
+        );
+    }
+
+    public function createToken(Passport $passport, string $firewallName): TokenInterface
+    {
+        $user = $passport->getUser();
+
+        return new BiscuitPostAuthenticationToken(
+            $user,
+            $firewallName,
+            $user->getRoles(),
+            $passport->getBadge(BiscuitBadge::class)?->getBiscuit(),
         );
     }
 
@@ -107,6 +131,18 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
         $factory = $this->failureResponseFactory ?? new AuthenticationFailureResponseFactory();
 
         return $factory->create($exception);
+    }
+
+    private function authorizeChecks(Biscuit $biscuit): void
+    {
+        $builder = new AuthorizerBuilder('allow if true');
+        $builder->setTime();
+
+        try {
+            $builder->build($biscuit)->authorize();
+        } catch (BiscuitException $e) {
+            throw new InvalidTokenException('Biscuit token checks failed.', 0, $e);
+        }
     }
 
     /**

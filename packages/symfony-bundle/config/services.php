@@ -112,7 +112,9 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$userIdentifierFact', '%biscuit.security.user_identifier_fact%')
         ->arg('$dataCollector', service('biscuit.data_collector')->nullOnInvalid())
         ->arg('$keyManager', service('biscuit.key_manager'))
-        ->arg('$failureResponseFactory', service('biscuit.authentication_failure_response_factory'));
+        ->arg('$failureResponseFactory', service('biscuit.authentication_failure_response_factory'))
+        ->arg('$loadUserFromProvider', '%biscuit.security.load_user_from_provider%')
+        ->arg('$validateChecks', '%biscuit.security.validate_checks%');
 
     $services->set('biscuit.voter', BiscuitVoter::class)
         ->args([
@@ -207,5 +209,11 @@ return static function (ContainerConfigurator $container): void {
         ->public();
 
     $services->alias(BiscuitDataCollector::class, 'biscuit.data_collector')
+        ->public();
+
+    $services->alias(AuthenticationFailureResponseFactory::class, 'biscuit.authentication_failure_response_factory')
+        ->public();
+
+    $services->alias(AuthorizerBuilderFactory::class, 'biscuit.authorizer_builder_factory')
         ->public();
 };

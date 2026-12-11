@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Biscuit\BiscuitBundle\Tests\Unit\Security\Authenticator;
 
 use Biscuit\BiscuitBundle\Security\Authenticator\TestBiscuitAuthenticator;
+use Biscuit\BiscuitBundle\Security\Authenticator\Token\BiscuitPostAuthenticationToken;
 use Biscuit\BiscuitBundle\Security\Badge\BiscuitBadge;
 use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
 use Biscuit\BiscuitBundle\Test\BiscuitTestTrait;
-use LogicException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -111,15 +111,17 @@ final class TestBiscuitAuthenticatorTest extends TestCase
     }
 
     #[Test]
-    public function itThrowsLogicExceptionOnCreateToken(): void
+    public function itCreatesATokenCarryingTheTestBiscuit(): void
     {
         $authenticator = new TestBiscuitAuthenticator();
-        $passport = $this->createMock(SelfValidatingPassport::class);
+        $request = Request::create('/api/test');
+        $request->headers->set('X-Test-Biscuit', '1');
 
-        $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('createToken() should not be called directly');
+        $token = $authenticator->createToken($authenticator->authenticate($request), 'main');
 
-        $authenticator->createToken($passport, 'main');
+        self::assertInstanceOf(BiscuitPostAuthenticationToken::class, $token);
+        self::assertSame('test_user', $token->getUserIdentifier());
+        self::assertNotNull($token->getBiscuit());
     }
 
     #[Test]
