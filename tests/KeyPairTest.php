@@ -302,6 +302,14 @@ class KeyPairTest extends TestCase
         static::assertStringStartsWith('secp256r1-private/', $privateKey->toHex());
     }
 
+    public function testPrivateKeyGenerateWithSecp384r1(): void
+    {
+        $privateKey = PrivateKey::generate(Algorithm::Secp384r1);
+
+        static::assertStringStartsWith('secp384r1-private/', $privateKey->toHex());
+        static::assertStringStartsWith('secp384r1/', $privateKey->getPublicKey()->toHex());
+    }
+
     public function testPrivateKeyGenerateIsUnique(): void
     {
         $privateKey1 = PrivateKey::generate();

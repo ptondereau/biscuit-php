@@ -16,7 +16,7 @@ const t$3=window,e$6=t$3.ShadowRoot&&(void 0===t$3.ShadyCSS||t$3.ShadyCSS.native
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-var t$2;const i$2=window,s$1=i$2.trustedTypes,e$4=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,o$2="$lit$",n$3=`lit$${(Math.random()+"").slice(9)}$`,l$2="?"+n$3,h=`<${l$2}>`,r=document,u=()=>r.createComment(""),d=t=>null===t||"object"!=typeof t&&"function"!=typeof t,c=Array.isArray,v=t=>c(t)||"function"==typeof(null==t?void 0:t[Symbol.iterator]),a="[ \t\n\f\r]",f=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p=RegExp(`>|${a}(?:([^\\s"'>=/]+)(${a}*=${a}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,w=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),x=w(1),T=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),E=new WeakMap,C=r.createTreeWalker(r,129,null,!1);function P(t,i){if(!Array.isArray(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$4?e$4.createHTML(i):i}const V=(t,i)=>{const s=t.length-1,e=[];let l,r=2===i?"<svg>":"",u=f;for(let i=0;i<s;i++){const s=t[i];let d,c,v=-1,a=0;for(;a<s.length&&(u.lastIndex=a,c=u.exec(s),null!==c);)a=u.lastIndex,u===f?"!--"===c[1]?u=_:void 0!==c[1]?u=m:void 0!==c[2]?(y.test(c[2])&&(l=RegExp("</"+c[2],"g")),u=p):void 0!==c[3]&&(u=p):u===p?">"===c[0]?(u=null!=l?l:f,v=-1):void 0===c[1]?v=-2:(v=u.lastIndex-c[2].length,d=c[1],u=void 0===c[3]?p:'"'===c[3]?$:g):u===$||u===g?u=p:u===_||u===m?u=f:(u=p,l=void 0);const w=u===p&&t[i+1].startsWith("/>")?" ":"";r+=u===f?s+h:v>=0?(e.push(d),s.slice(0,v)+o$2+s.slice(v)+n$3+w):s+n$3+(-2===v?(e.push(void 0),i):w);}return [P(t,r+(t[s]||"<?>")+(2===i?"</svg>":"")),e]};class N{constructor({strings:t,_$litType$:i},e){let h;this.parts=[];let r=0,d=0;const c=t.length-1,v=this.parts,[a,f]=V(t,i);if(this.el=N.createElement(a,e),C.currentNode=this.el.content,2===i){const t=this.el.content,i=t.firstChild;i.remove(),t.append(...i.childNodes);}for(;null!==(h=C.nextNode())&&v.length<c;){if(1===h.nodeType){if(h.hasAttributes()){const t=[];for(const i of h.getAttributeNames())if(i.endsWith(o$2)||i.startsWith(n$3)){const s=f[d++];if(t.push(i),void 0!==s){const t=h.getAttribute(s.toLowerCase()+o$2).split(n$3),i=/([.?@])?(.*)/.exec(s);v.push({type:1,index:r,name:i[2],strings:t,ctor:"."===i[1]?H:"?"===i[1]?L:"@"===i[1]?z:k});}else v.push({type:6,index:r});}for(const i of t)h.removeAttribute(i);}if(y.test(h.tagName)){const t=h.textContent.split(n$3),i=t.length-1;if(i>0){h.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)h.append(t[s],u()),C.nextNode(),v.push({type:2,index:++r});h.append(t[i],u());}}}else if(8===h.nodeType)if(h.data===l$2)v.push({type:2,index:r});else {let t=-1;for(;-1!==(t=h.data.indexOf(n$3,t+1));)v.push({type:7,index:r}),t+=n$3.length-1;}r++;}}static createElement(t,i){const s=r.createElement("template");return s.innerHTML=t,s}}function S(t,i,s=t,e){var o,n,l,h;if(i===T)return i;let r=void 0!==e?null===(o=s._$Co)||void 0===o?void 0:o[e]:s._$Cl;const u=d(i)?void 0:i._$litDirective$;return (null==r?void 0:r.constructor)!==u&&(null===(n=null==r?void 0:r._$AO)||void 0===n||n.call(r,!1),void 0===u?r=void 0:(r=new u(t),r._$AT(t,s,e)),void 0!==e?(null!==(l=(h=s)._$Co)&&void 0!==l?l:h._$Co=[])[e]=r:s._$Cl=r),void 0!==r&&(i=S(t,r._$AS(t,i.values),r,e)),i}class M{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){var i;const{el:{content:s},parts:e}=this._$AD,o=(null!==(i=null==t?void 0:t.creationScope)&&void 0!==i?i:r).importNode(s,!0);C.currentNode=o;let n=C.nextNode(),l=0,h=0,u=e[0];for(;void 0!==u;){if(l===u.index){let i;2===u.type?i=new R(n,n.nextSibling,this,t):1===u.type?i=new u.ctor(n,u.name,u.strings,this,t):6===u.type&&(i=new Z(n,this,t)),this._$AV.push(i),u=e[++h];}l!==(null==u?void 0:u.index)&&(n=C.nextNode(),l++);}return C.currentNode=r,o}v(t){let i=0;for(const s of this._$AV)void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class R{constructor(t,i,s,e){var o;this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cp=null===(o=null==e?void 0:e.isConnected)||void 0===o||o;}get _$AU(){var t,i;return null!==(i=null===(t=this._$AM)||void 0===t?void 0:t._$AU)&&void 0!==i?i:this._$Cp}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===(null==t?void 0:t.nodeType)&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=S(this,t,i),d(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==T&&this._(t):void 0!==t._$litType$?this.g(t):void 0!==t.nodeType?this.$(t):v(t)?this.T(t):this._(t);}k(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}$(t){this._$AH!==t&&(this._$AR(),this._$AH=this.k(t));}_(t){this._$AH!==A&&d(this._$AH)?this._$AA.nextSibling.data=t:this.$(r.createTextNode(t)),this._$AH=t;}g(t){var i;const{values:s,_$litType$:e}=t,o="number"==typeof e?this._$AC(t):(void 0===e.el&&(e.el=N.createElement(P(e.h,e.h[0]),this.options)),e);if((null===(i=this._$AH)||void 0===i?void 0:i._$AD)===o)this._$AH.v(s);else {const t=new M(o,this),i=t.u(this.options);t.v(s),this.$(i),this._$AH=t;}}_$AC(t){let i=E.get(t.strings);return void 0===i&&E.set(t.strings,i=new N(t)),i}T(t){c(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const o of t)e===i.length?i.push(s=new R(this.k(u()),this.k(u()),this,this.options)):s=i[e],s._$AI(o),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,i){var s;for(null===(s=this._$AP)||void 0===s||s.call(this,!1,!0,i);t&&t!==this._$AB;){const i=t.nextSibling;t.remove(),t=i;}}setConnected(t){var i;void 0===this._$AM&&(this._$Cp=t,null===(i=this._$AP)||void 0===i||i.call(this,t));}}class k{constructor(t,i,s,e,o){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=o,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}_$AI(t,i=this,s,e){const o=this.strings;let n=!1;if(void 0===o)t=S(this,t,i,0),n=!d(t)||t!==this._$AH&&t!==T,n&&(this._$AH=t);else {const e=t;let l,h;for(t=o[0],l=0;l<o.length-1;l++)h=S(this,e[s+l],i,l),h===T&&(h=this._$AH[l]),n||(n=!d(h)||h!==this._$AH[l]),h===A?t=A:t!==A&&(t+=(null!=h?h:"")+o[l+1]),this._$AH[l]=h;}n&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,null!=t?t:"");}}class H extends k{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}const I=s$1?s$1.emptyScript:"";class L extends k{constructor(){super(...arguments),this.type=4;}j(t){t&&t!==A?this.element.setAttribute(this.name,I):this.element.removeAttribute(this.name);}}class z extends k{constructor(t,i,s,e,o){super(t,i,s,e,o),this.type=5;}_$AI(t,i=this){var s;if((t=null!==(s=S(this,t,i,0))&&void 0!==s?s:A)===T)return;const e=this._$AH,o=t===A&&e!==A||t.capture!==e.capture||t.once!==e.once||t.passive!==e.passive,n=t!==A&&(e===A||o);o&&this.element.removeEventListener(this.name,this,e),n&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){var i,s;"function"==typeof this._$AH?this._$AH.call(null!==(s=null===(i=this.options)||void 0===i?void 0:i.host)&&void 0!==s?s:this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t);}}const B=i$2.litHtmlPolyfillSupport;null==B||B(N,R),(null!==(t$2=i$2.litHtmlVersions)&&void 0!==t$2?t$2:i$2.litHtmlVersions=[]).push("2.8.0");const D=(t,i,s)=>{var e,o;const n=null!==(e=null==s?void 0:s.renderBefore)&&void 0!==e?e:i;let l=n._$litPart$;if(void 0===l){const t=null!==(o=null==s?void 0:s.renderBefore)&&void 0!==o?o:null;n._$litPart$=l=new R(i.insertBefore(u(),t),t,void 0,null!=s?s:{});}return l._$AI(t),l};
+var t$2;const i$2=window,s$1=i$2.trustedTypes,e$4=s$1?s$1.createPolicy("lit-html",{createHTML:t=>t}):void 0,o$2="$lit$",n$3=`lit$${(Math.random()+"").slice(9)}$`,l$2="?"+n$3,h=`<${l$2}>`,r=document,u=()=>r.createComment(""),d=t=>null===t||"object"!=typeof t&&"function"!=typeof t,c=Array.isArray,v=t=>c(t)||"function"==typeof(null==t?void 0:t[Symbol.iterator]),a="[ \t\n\f\r]",f=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,_=/-->/g,m=/>/g,p=RegExp(`>|${a}(?:([^\\s"'>=/]+)(${a}*=${a}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),g=/'/g,$=/"/g,y=/^(?:script|style|textarea|title)$/i,w=t=>(i,...s)=>({_$litType$:t,strings:i,values:s}),x=w(1),T=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),E=new WeakMap,C$1=r.createTreeWalker(r,129,null,!1);function P(t,i){if(!Array.isArray(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==e$4?e$4.createHTML(i):i}const V=(t,i)=>{const s=t.length-1,e=[];let l,r=2===i?"<svg>":"",u=f;for(let i=0;i<s;i++){const s=t[i];let d,c,v=-1,a=0;for(;a<s.length&&(u.lastIndex=a,c=u.exec(s),null!==c);)a=u.lastIndex,u===f?"!--"===c[1]?u=_:void 0!==c[1]?u=m:void 0!==c[2]?(y.test(c[2])&&(l=RegExp("</"+c[2],"g")),u=p):void 0!==c[3]&&(u=p):u===p?">"===c[0]?(u=null!=l?l:f,v=-1):void 0===c[1]?v=-2:(v=u.lastIndex-c[2].length,d=c[1],u=void 0===c[3]?p:'"'===c[3]?$:g):u===$||u===g?u=p:u===_||u===m?u=f:(u=p,l=void 0);const w=u===p&&t[i+1].startsWith("/>")?" ":"";r+=u===f?s+h:v>=0?(e.push(d),s.slice(0,v)+o$2+s.slice(v)+n$3+w):s+n$3+(-2===v?(e.push(void 0),i):w);}return [P(t,r+(t[s]||"<?>")+(2===i?"</svg>":"")),e]};class N{constructor({strings:t,_$litType$:i},e){let h;this.parts=[];let r=0,d=0;const c=t.length-1,v=this.parts,[a,f]=V(t,i);if(this.el=N.createElement(a,e),C$1.currentNode=this.el.content,2===i){const t=this.el.content,i=t.firstChild;i.remove(),t.append(...i.childNodes);}for(;null!==(h=C$1.nextNode())&&v.length<c;){if(1===h.nodeType){if(h.hasAttributes()){const t=[];for(const i of h.getAttributeNames())if(i.endsWith(o$2)||i.startsWith(n$3)){const s=f[d++];if(t.push(i),void 0!==s){const t=h.getAttribute(s.toLowerCase()+o$2).split(n$3),i=/([.?@])?(.*)/.exec(s);v.push({type:1,index:r,name:i[2],strings:t,ctor:"."===i[1]?H:"?"===i[1]?L:"@"===i[1]?z:k});}else v.push({type:6,index:r});}for(const i of t)h.removeAttribute(i);}if(y.test(h.tagName)){const t=h.textContent.split(n$3),i=t.length-1;if(i>0){h.textContent=s$1?s$1.emptyScript:"";for(let s=0;s<i;s++)h.append(t[s],u()),C$1.nextNode(),v.push({type:2,index:++r});h.append(t[i],u());}}}else if(8===h.nodeType)if(h.data===l$2)v.push({type:2,index:r});else {let t=-1;for(;-1!==(t=h.data.indexOf(n$3,t+1));)v.push({type:7,index:r}),t+=n$3.length-1;}r++;}}static createElement(t,i){const s=r.createElement("template");return s.innerHTML=t,s}}function S(t,i,s=t,e){var o,n,l,h;if(i===T)return i;let r=void 0!==e?null===(o=s._$Co)||void 0===o?void 0:o[e]:s._$Cl;const u=d(i)?void 0:i._$litDirective$;return (null==r?void 0:r.constructor)!==u&&(null===(n=null==r?void 0:r._$AO)||void 0===n||n.call(r,!1),void 0===u?r=void 0:(r=new u(t),r._$AT(t,s,e)),void 0!==e?(null!==(l=(h=s)._$Co)&&void 0!==l?l:h._$Co=[])[e]=r:s._$Cl=r),void 0!==r&&(i=S(t,r._$AS(t,i.values),r,e)),i}class M{constructor(t,i){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=i;}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){var i;const{el:{content:s},parts:e}=this._$AD,o=(null!==(i=null==t?void 0:t.creationScope)&&void 0!==i?i:r).importNode(s,!0);C$1.currentNode=o;let n=C$1.nextNode(),l=0,h=0,u=e[0];for(;void 0!==u;){if(l===u.index){let i;2===u.type?i=new R(n,n.nextSibling,this,t):1===u.type?i=new u.ctor(n,u.name,u.strings,this,t):6===u.type&&(i=new Z(n,this,t)),this._$AV.push(i),u=e[++h];}l!==(null==u?void 0:u.index)&&(n=C$1.nextNode(),l++);}return C$1.currentNode=r,o}v(t){let i=0;for(const s of this._$AV)void 0!==s&&(void 0!==s.strings?(s._$AI(t,s,i),i+=s.strings.length-2):s._$AI(t[i])),i++;}}class R{constructor(t,i,s,e){var o;this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=t,this._$AB=i,this._$AM=s,this.options=e,this._$Cp=null===(o=null==e?void 0:e.isConnected)||void 0===o||o;}get _$AU(){var t,i;return null!==(i=null===(t=this._$AM)||void 0===t?void 0:t._$AU)&&void 0!==i?i:this._$Cp}get parentNode(){let t=this._$AA.parentNode;const i=this._$AM;return void 0!==i&&11===(null==t?void 0:t.nodeType)&&(t=i.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,i=this){t=S(this,t,i),d(t)?t===A||null==t||""===t?(this._$AH!==A&&this._$AR(),this._$AH=A):t!==this._$AH&&t!==T&&this._(t):void 0!==t._$litType$?this.g(t):void 0!==t.nodeType?this.$(t):v(t)?this.T(t):this._(t);}k(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}$(t){this._$AH!==t&&(this._$AR(),this._$AH=this.k(t));}_(t){this._$AH!==A&&d(this._$AH)?this._$AA.nextSibling.data=t:this.$(r.createTextNode(t)),this._$AH=t;}g(t){var i;const{values:s,_$litType$:e}=t,o="number"==typeof e?this._$AC(t):(void 0===e.el&&(e.el=N.createElement(P(e.h,e.h[0]),this.options)),e);if((null===(i=this._$AH)||void 0===i?void 0:i._$AD)===o)this._$AH.v(s);else {const t=new M(o,this),i=t.u(this.options);t.v(s),this.$(i),this._$AH=t;}}_$AC(t){let i=E.get(t.strings);return void 0===i&&E.set(t.strings,i=new N(t)),i}T(t){c(this._$AH)||(this._$AH=[],this._$AR());const i=this._$AH;let s,e=0;for(const o of t)e===i.length?i.push(s=new R(this.k(u()),this.k(u()),this,this.options)):s=i[e],s._$AI(o),e++;e<i.length&&(this._$AR(s&&s._$AB.nextSibling,e),i.length=e);}_$AR(t=this._$AA.nextSibling,i){var s;for(null===(s=this._$AP)||void 0===s||s.call(this,!1,!0,i);t&&t!==this._$AB;){const i=t.nextSibling;t.remove(),t=i;}}setConnected(t){var i;void 0===this._$AM&&(this._$Cp=t,null===(i=this._$AP)||void 0===i||i.call(this,t));}}class k{constructor(t,i,s,e,o){this.type=1,this._$AH=A,this._$AN=void 0,this.element=t,this.name=i,this._$AM=e,this.options=o,s.length>2||""!==s[0]||""!==s[1]?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=A;}get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}_$AI(t,i=this,s,e){const o=this.strings;let n=!1;if(void 0===o)t=S(this,t,i,0),n=!d(t)||t!==this._$AH&&t!==T,n&&(this._$AH=t);else {const e=t;let l,h;for(t=o[0],l=0;l<o.length-1;l++)h=S(this,e[s+l],i,l),h===T&&(h=this._$AH[l]),n||(n=!d(h)||h!==this._$AH[l]),h===A?t=A:t!==A&&(t+=(null!=h?h:"")+o[l+1]),this._$AH[l]=h;}n&&!e&&this.j(t);}j(t){t===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,null!=t?t:"");}}class H extends k{constructor(){super(...arguments),this.type=3;}j(t){this.element[this.name]=t===A?void 0:t;}}const I=s$1?s$1.emptyScript:"";class L extends k{constructor(){super(...arguments),this.type=4;}j(t){t&&t!==A?this.element.setAttribute(this.name,I):this.element.removeAttribute(this.name);}}class z extends k{constructor(t,i,s,e,o){super(t,i,s,e,o),this.type=5;}_$AI(t,i=this){var s;if((t=null!==(s=S(this,t,i,0))&&void 0!==s?s:A)===T)return;const e=this._$AH,o=t===A&&e!==A||t.capture!==e.capture||t.once!==e.once||t.passive!==e.passive,n=t!==A&&(e===A||o);o&&this.element.removeEventListener(this.name,this,e),n&&this.element.addEventListener(this.name,this,t),this._$AH=t;}handleEvent(t){var i,s;"function"==typeof this._$AH?this._$AH.call(null!==(s=null===(i=this.options)||void 0===i?void 0:i.host)&&void 0!==s?s:this.element,t):this._$AH.handleEvent(t);}}class Z{constructor(t,i,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=i,this.options=s;}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t);}}const B=i$2.litHtmlPolyfillSupport;null==B||B(N,R),(null!==(t$2=i$2.litHtmlVersions)&&void 0!==t$2?t$2:i$2.litHtmlVersions=[]).push("2.8.0");const D=(t,i,s)=>{var e,o;const n=null!==(e=null==s?void 0:s.renderBefore)&&void 0!==e?e:i;let l=n._$litPart$;if(void 0===l){const t=null!==(o=null==s?void 0:s.renderBefore)&&void 0!==o?o:null;n._$litPart$=l=new R(i.insertBefore(u(),t),t,void 0,null!=s?s:{});}return l._$AI(t),l};
 
 /**
  * @license
@@ -91,3273 +91,3987 @@ const t={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},e
  * SPDX-License-Identifier: BSD-3-Clause
  */const l=l=>null!=l?l:A;
 
-// include: shell.js
-// The Module object: Our interface to the outside world. We import
-// and export values on it. There are various ways Module can be used:
-// 1. Not defined. We create it here
-// 2. A function parameter, function(moduleArg) => Promise<Module>
-// 3. pre-run appended it, var Module = {}; ..generated code..
-// 4. External script tag defines var Module.
-// We need to check if Module already exists (e.g. case 3 above).
-// Substitution will be replaced with actual code on later stage of the build,
-// this way Closure Compiler will not mangle it (e.g. case 4. above).
-// Note that if you want to run closure, and also to use Module
-// after the generated code, you will need to define   var Module = {};
-// before the code. Then that object will be used in the code, and you
-// can continue to use Module afterwards as well.
-var Module = typeof Module != "undefined" ? Module : {};
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-// Determine the runtime environment we are in. You can customize this by
-// setting the ENVIRONMENT setting at compile time (see settings.js).
-// Attempt to auto-detect the environment
-var ENVIRONMENT_IS_WEB = typeof window == "object";
-
-var ENVIRONMENT_IS_WORKER = typeof importScripts == "function";
-
-// N.b. Electron.js environment is simultaneously a NODE-environment, but
-// also a web environment.
-var ENVIRONMENT_IS_NODE = typeof process == "object" && typeof process.versions == "object" && typeof process.versions.node == "string";
-
-// --pre-jses are emitted after the Module integration code, so that they can
-// refer to Module (if they choose; they can also define Module)
-// include: /src/lib/binding_web/prefix.js
-var TreeSitter = function() {
-  var initPromise;
-  var document = typeof window == "object" ? {
-    currentScript: window.document.currentScript
-  } : null;
-  class Parser {
-    constructor() {
-      this.initialize();
+// src/edit.ts
+(class {
+  static {
+    __name(this, "Edit");
+  }
+  /** The start position of the change. */
+  startPosition;
+  /** The end position of the change before the edit. */
+  oldEndPosition;
+  /** The end position of the change after the edit. */
+  newEndPosition;
+  /** The start index of the change. */
+  startIndex;
+  /** The end index of the change before the edit. */
+  oldEndIndex;
+  /** The end index of the change after the edit. */
+  newEndIndex;
+  constructor({
+    startIndex,
+    oldEndIndex,
+    newEndIndex,
+    startPosition,
+    oldEndPosition,
+    newEndPosition
+  }) {
+    this.startIndex = startIndex >>> 0;
+    this.oldEndIndex = oldEndIndex >>> 0;
+    this.newEndIndex = newEndIndex >>> 0;
+    this.startPosition = startPosition;
+    this.oldEndPosition = oldEndPosition;
+    this.newEndPosition = newEndPosition;
+  }
+  /**
+   * Edit a point and index to keep it in-sync with source code that has been edited.
+   *
+   * This function updates a single point's byte offset and row/column position
+   * based on an edit operation. This is useful for editing points without
+   * requiring a tree or node instance.
+   */
+  editPoint(point, index) {
+    let newIndex = index;
+    const newPoint = { ...point };
+    if (index >= this.oldEndIndex) {
+      newIndex = this.newEndIndex + (index - this.oldEndIndex);
+      const originalRow = point.row;
+      newPoint.row = this.newEndPosition.row + (point.row - this.oldEndPosition.row);
+      newPoint.column = originalRow === this.oldEndPosition.row ? this.newEndPosition.column + (point.column - this.oldEndPosition.column) : point.column;
+    } else if (index > this.startIndex) {
+      newIndex = this.newEndIndex;
+      newPoint.row = this.newEndPosition.row;
+      newPoint.column = this.newEndPosition.column;
     }
-    initialize() {
-      throw new Error("cannot construct a Parser before calling `init()`");
-    }
-    static init(moduleOptions) {
-      if (initPromise) return initPromise;
-      Module = Object.assign({}, Module, moduleOptions);
-      return initPromise = new Promise(resolveInitPromise => {
-        // end include: /src/lib/binding_web/prefix.js
-        // Sometimes an existing Module object exists with properties
-        // meant to overwrite the default module functionality. Here
-        // we collect those properties and reapply _after_ we configure
-        // the current environment's defaults to avoid having to be so
-        // defensive during initialization.
-        var moduleOverrides = Object.assign({}, Module);
-        var arguments_ = [];
-        var thisProgram = "./this.program";
-        var quit_ = (status, toThrow) => {
-          throw toThrow;
+    return { point: newPoint, index: newIndex };
+  }
+  /**
+   * Edit a range to keep it in-sync with source code that has been edited.
+   *
+   * This function updates a range's start and end positions based on an edit
+   * operation. This is useful for editing ranges without requiring a tree
+   * or node instance.
+   */
+  editRange(range) {
+    const newRange = {
+      startIndex: range.startIndex,
+      startPosition: { ...range.startPosition },
+      endIndex: range.endIndex,
+      endPosition: { ...range.endPosition }
+    };
+    if (range.endIndex >= this.oldEndIndex) {
+      if (range.endIndex !== Number.MAX_SAFE_INTEGER) {
+        newRange.endIndex = this.newEndIndex + (range.endIndex - this.oldEndIndex);
+        newRange.endPosition = {
+          row: this.newEndPosition.row + (range.endPosition.row - this.oldEndPosition.row),
+          column: range.endPosition.row === this.oldEndPosition.row ? this.newEndPosition.column + (range.endPosition.column - this.oldEndPosition.column) : range.endPosition.column
         };
-        // `/` should be present at the end if `scriptDirectory` is not empty
-        var scriptDirectory = "";
-        function locateFile(path) {
-          if (Module["locateFile"]) {
-            return Module["locateFile"](path, scriptDirectory);
-          }
-          return scriptDirectory + path;
+        if (newRange.endIndex < this.newEndIndex) {
+          newRange.endIndex = Number.MAX_SAFE_INTEGER;
+          newRange.endPosition = { row: Number.MAX_SAFE_INTEGER, column: Number.MAX_SAFE_INTEGER };
         }
-        // Hooks that are implemented differently in different runtime environments.
-        var readAsync, readBinary;
-        if (ENVIRONMENT_IS_NODE) {
-          // These modules will usually be used on Node.js. Load them eagerly to avoid
-          // the complexity of lazy-loading.
-          var fs = require("fs");
-          var nodePath = require("path");
-          scriptDirectory = __dirname + "/";
-          // include: node_shell_read.js
-          readBinary = filename => {
-            // We need to re-wrap `file://` strings to URLs. Normalizing isn't
-            // necessary in that case, the path should already be absolute.
-            filename = isFileURI(filename) ? new URL(filename) : nodePath.normalize(filename);
-            var ret = fs.readFileSync(filename);
-            return ret;
-          };
-          readAsync = (filename, binary = true) => {
-            // See the comment in the `readBinary` function.
-            filename = isFileURI(filename) ? new URL(filename) : nodePath.normalize(filename);
-            return new Promise((resolve, reject) => {
-              fs.readFile(filename, binary ? undefined : "utf8", (err, data) => {
-                if (err) reject(err); else resolve(binary ? data.buffer : data);
-              });
-            });
-          };
-          // end include: node_shell_read.js
-          if (!Module["thisProgram"] && process.argv.length > 1) {
-            thisProgram = process.argv[1].replace(/\\/g, "/");
-          }
-          arguments_ = process.argv.slice(2);
-          if (typeof module != "undefined") {
-            module["exports"] = Module;
-          }
-          quit_ = (status, toThrow) => {
-            process.exitCode = status;
-            throw toThrow;
-          };
-        } else // Note that this includes Node.js workers when relevant (pthreads is enabled).
-        // Node.js workers are detected as a combination of ENVIRONMENT_IS_WORKER and
-        // ENVIRONMENT_IS_NODE.
-        if (ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER) {
-          if (ENVIRONMENT_IS_WORKER) {
-            // Check worker, not web, since window could be polyfilled
-            scriptDirectory = self.location.href;
-          } else if (typeof document != "undefined" && document.currentScript) {
-            // web
-            scriptDirectory = document.currentScript.src;
-          }
-          // blob urls look like blob:http://site.com/etc/etc and we cannot infer anything from them.
-          // otherwise, slice off the final part of the url to find the script directory.
-          // if scriptDirectory does not contain a slash, lastIndexOf will return -1,
-          // and scriptDirectory will correctly be replaced with an empty string.
-          // If scriptDirectory contains a query (starting with ?) or a fragment (starting with #),
-          // they are removed because they could contain a slash.
-          if (scriptDirectory.startsWith("blob:")) {
-            scriptDirectory = "";
-          } else {
-            scriptDirectory = scriptDirectory.substr(0, scriptDirectory.replace(/[?#].*/, "").lastIndexOf("/") + 1);
-          }
-          {
-            // include: web_or_worker_shell_read.js
-            if (ENVIRONMENT_IS_WORKER) {
-              readBinary = url => {
-                var xhr = new XMLHttpRequest;
-                xhr.open("GET", url, false);
-                xhr.responseType = "arraybuffer";
-                xhr.send(null);
-                return new Uint8Array(/** @type{!ArrayBuffer} */ (xhr.response));
-              };
-            }
-            readAsync = url => {
-              // Fetch has some additional restrictions over XHR, like it can't be used on a file:// url.
-              // See https://github.com/github/fetch/pull/92#issuecomment-140665932
-              // Cordova or Electron apps are typically loaded from a file:// url.
-              // So use XHR on webview if URL is a file URL.
-              if (isFileURI(url)) {
-                return new Promise((reject, resolve) => {
-                  var xhr = new XMLHttpRequest;
-                  xhr.open("GET", url, true);
-                  xhr.responseType = "arraybuffer";
-                  xhr.onload = () => {
-                    if (xhr.status == 200 || (xhr.status == 0 && xhr.response)) {
-                      // file URLs can return 0
-                      resolve(xhr.response);
-                    }
-                    reject(xhr.status);
-                  };
-                  xhr.onerror = reject;
-                  xhr.send(null);
-                });
+      }
+    } else if (range.endIndex > this.startIndex) {
+      newRange.endIndex = this.startIndex;
+      newRange.endPosition = { ...this.startPosition };
+    }
+    if (range.startIndex >= this.oldEndIndex) {
+      newRange.startIndex = this.newEndIndex + (range.startIndex - this.oldEndIndex);
+      newRange.startPosition = {
+        row: this.newEndPosition.row + (range.startPosition.row - this.oldEndPosition.row),
+        column: range.startPosition.row === this.oldEndPosition.row ? this.newEndPosition.column + (range.startPosition.column - this.oldEndPosition.column) : range.startPosition.column
+      };
+      if (newRange.startIndex < this.newEndIndex) {
+        newRange.startIndex = Number.MAX_SAFE_INTEGER;
+        newRange.startPosition = { row: Number.MAX_SAFE_INTEGER, column: Number.MAX_SAFE_INTEGER };
+      }
+    } else if (range.startIndex > this.startIndex) {
+      newRange.startIndex = this.startIndex;
+      newRange.startPosition = { ...this.startPosition };
+    }
+    return newRange;
+  }
+});
+
+// src/constants.ts
+var SIZE_OF_SHORT = 2;
+var SIZE_OF_INT = 4;
+var SIZE_OF_CURSOR = 4 * SIZE_OF_INT;
+var SIZE_OF_NODE = 5 * SIZE_OF_INT;
+var SIZE_OF_POINT = 2 * SIZE_OF_INT;
+var SIZE_OF_RANGE = 2 * SIZE_OF_INT + 2 * SIZE_OF_POINT;
+var ZERO_POINT = { row: 0, column: 0 };
+var INTERNAL = /* @__PURE__ */ Symbol("INTERNAL");
+function assertInternal(x) {
+  if (x !== INTERNAL) throw new Error("Illegal constructor");
+}
+__name(assertInternal, "assertInternal");
+function isPoint(point) {
+  return !!point && typeof point.row === "number" && typeof point.column === "number";
+}
+__name(isPoint, "isPoint");
+function setModule(module2) {
+  C = module2;
+}
+__name(setModule, "setModule");
+var C;
+
+// src/lookahead_iterator.ts
+var LookaheadIterator = class {
+  static {
+    __name(this, "LookaheadIterator");
+  }
+  /** @internal */
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  language;
+  /** @internal */
+  constructor(internal, address, language) {
+    assertInternal(internal);
+    this[0] = address;
+    this.language = language;
+  }
+  /** Get the current symbol of the lookahead iterator. */
+  get currentTypeId() {
+    return C._ts_lookahead_iterator_current_symbol(this[0]);
+  }
+  /** Get the current symbol name of the lookahead iterator. */
+  get currentType() {
+    return this.language.types[this.currentTypeId] || "ERROR";
+  }
+  /** Delete the lookahead iterator, freeing its resources. */
+  delete() {
+    C._ts_lookahead_iterator_delete(this[0]);
+    this[0] = 0;
+  }
+  /**
+   * Reset the lookahead iterator.
+   *
+   * This returns `true` if the language was set successfully and `false`
+   * otherwise.
+   */
+  reset(language, stateId) {
+    if (C._ts_lookahead_iterator_reset(this[0], language[0], stateId)) {
+      this.language = language;
+      return true;
+    }
+    return false;
+  }
+  /**
+   * Reset the lookahead iterator to another state.
+   *
+   * This returns `true` if the iterator was reset to the given state and
+   * `false` otherwise.
+   */
+  resetState(stateId) {
+    return Boolean(C._ts_lookahead_iterator_reset_state(this[0], stateId));
+  }
+  /**
+   * Returns an iterator that iterates over the symbols of the lookahead iterator.
+   *
+   * The iterator will yield the current symbol name as a string for each step
+   * until there are no more symbols to iterate over.
+   */
+  [Symbol.iterator]() {
+    return {
+      next: /* @__PURE__ */ __name(() => {
+        if (C._ts_lookahead_iterator_next(this[0])) {
+          return { done: false, value: this.currentType };
+        }
+        return { done: true, value: "" };
+      }, "next")
+    };
+  }
+};
+
+// src/tree.ts
+function getText(tree, startIndex, endIndex, startPosition) {
+  const length = endIndex - startIndex;
+  let result = tree.textCallback(startIndex, startPosition);
+  if (result) {
+    startIndex += result.length;
+    while (startIndex < endIndex) {
+      const string = tree.textCallback(startIndex, startPosition);
+      if (string && string.length > 0) {
+        startIndex += string.length;
+        result += string;
+      } else {
+        break;
+      }
+    }
+    if (startIndex > endIndex) {
+      result = result.slice(0, length);
+    }
+  }
+  return result ?? "";
+}
+__name(getText, "getText");
+var Tree = class _Tree {
+  static {
+    __name(this, "Tree");
+  }
+  /** @internal */
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  textCallback;
+  /** The language that was used to parse the syntax tree. */
+  language;
+  /** @internal */
+  constructor(internal, address, language, textCallback) {
+    assertInternal(internal);
+    this[0] = address;
+    this.language = language;
+    this.textCallback = textCallback;
+  }
+  /** Create a shallow copy of the syntax tree. This is very fast. */
+  copy() {
+    const address = C._ts_tree_copy(this[0]);
+    return new _Tree(INTERNAL, address, this.language, this.textCallback);
+  }
+  /** Delete the syntax tree, freeing its resources. */
+  delete() {
+    C._ts_tree_delete(this[0]);
+    this[0] = 0;
+  }
+  /** Get the root node of the syntax tree. */
+  get rootNode() {
+    C._ts_tree_root_node_wasm(this[0]);
+    return unmarshalNode(this);
+  }
+  /**
+   * Get the root node of the syntax tree, but with its position shifted
+   * forward by the given offset.
+   */
+  rootNodeWithOffset(offsetBytes, offsetExtent) {
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    C.setValue(address, offsetBytes, "i32");
+    marshalPoint(address + SIZE_OF_INT, offsetExtent);
+    C._ts_tree_root_node_with_offset_wasm(this[0]);
+    return unmarshalNode(this);
+  }
+  /**
+   * Edit the syntax tree to keep it in sync with source code that has been
+   * edited.
+   *
+   * You must describe the edit both in terms of byte offsets and in terms of
+   * row/column coordinates.
+   */
+  edit(edit) {
+    marshalEdit(edit);
+    C._ts_tree_edit_wasm(this[0]);
+  }
+  /** Create a new {@link TreeCursor} starting from the root of the tree. */
+  walk() {
+    return this.rootNode.walk();
+  }
+  /**
+   * Compare this old edited syntax tree to a new syntax tree representing
+   * the same document, returning a sequence of ranges whose syntactic
+   * structure has changed.
+   *
+   * For this to work correctly, this syntax tree must have been edited such
+   * that its ranges match up to the new tree. Generally, you'll want to
+   * call this method right after calling one of the [`Parser::parse`]
+   * functions. Call it on the old tree that was passed to parse, and
+   * pass the new tree that was returned from `parse`.
+   */
+  getChangedRanges(other) {
+    if (!(other instanceof _Tree)) {
+      throw new TypeError("Argument must be a Tree");
+    }
+    C._ts_tree_get_changed_ranges_wasm(this[0], other[0]);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = unmarshalRange(address);
+        address += SIZE_OF_RANGE;
+      }
+      C._free(buffer);
+    }
+    return result;
+  }
+  /** Get the included ranges that were used to parse the syntax tree. */
+  getIncludedRanges() {
+    C._ts_tree_included_ranges_wasm(this[0]);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = unmarshalRange(address);
+        address += SIZE_OF_RANGE;
+      }
+      C._free(buffer);
+    }
+    return result;
+  }
+};
+
+// src/tree_cursor.ts
+var TreeCursor = class _TreeCursor {
+  static {
+    __name(this, "TreeCursor");
+  }
+  /** @internal */
+  // @ts-expect-error: never read
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  // @ts-expect-error: never read
+  [1] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  // @ts-expect-error: never read
+  [2] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  // @ts-expect-error: never read
+  [3] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  tree;
+  /** @internal */
+  constructor(internal, tree) {
+    assertInternal(internal);
+    this.tree = tree;
+    unmarshalTreeCursor(this);
+  }
+  /** Creates a deep copy of the tree cursor. This allocates new memory. */
+  copy() {
+    const copy = new _TreeCursor(INTERNAL, this.tree);
+    C._ts_tree_cursor_copy_wasm(this.tree[0]);
+    unmarshalTreeCursor(copy);
+    return copy;
+  }
+  /** Delete the tree cursor, freeing its resources. */
+  delete() {
+    marshalTreeCursor(this);
+    C._ts_tree_cursor_delete_wasm(this.tree[0]);
+    this[0] = this[1] = this[2] = 0;
+  }
+  /** Get the tree cursor's current {@link Node}. */
+  get currentNode() {
+    marshalTreeCursor(this);
+    C._ts_tree_cursor_current_node_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get the numerical field id of this tree cursor's current node.
+   *
+   * See also {@link TreeCursor#currentFieldName}.
+   */
+  get currentFieldId() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_field_id_wasm(this.tree[0]);
+  }
+  /** Get the field name of this tree cursor's current node. */
+  get currentFieldName() {
+    return this.tree.language.fields[this.currentFieldId];
+  }
+  /**
+   * Get the depth of the cursor's current node relative to the original
+   * node that the cursor was constructed with.
+   */
+  get currentDepth() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_depth_wasm(this.tree[0]);
+  }
+  /**
+   * Get the index of the cursor's current node out of all of the
+   * descendants of the original node that the cursor was constructed with.
+   */
+  get currentDescendantIndex() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_descendant_index_wasm(this.tree[0]);
+  }
+  /** Get the type of the cursor's current node. */
+  get nodeType() {
+    return this.tree.language.types[this.nodeTypeId] || "ERROR";
+  }
+  /** Get the type id of the cursor's current node. */
+  get nodeTypeId() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_node_type_id_wasm(this.tree[0]);
+  }
+  /** Get the state id of the cursor's current node. */
+  get nodeStateId() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_node_state_id_wasm(this.tree[0]);
+  }
+  /** Get the id of the cursor's current node. */
+  get nodeId() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_node_id_wasm(this.tree[0]);
+  }
+  /**
+   * Check if the cursor's current node is *named*.
+   *
+   * Named nodes correspond to named rules in the grammar, whereas
+   * *anonymous* nodes correspond to string literals in the grammar.
+   */
+  get nodeIsNamed() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_node_is_named_wasm(this.tree[0]) === 1;
+  }
+  /**
+   * Check if the cursor's current node is *missing*.
+   *
+   * Missing nodes are inserted by the parser in order to recover from
+   * certain kinds of syntax errors.
+   */
+  get nodeIsMissing() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_current_node_is_missing_wasm(this.tree[0]) === 1;
+  }
+  /** Get the string content of the cursor's current node. */
+  get nodeText() {
+    marshalTreeCursor(this);
+    const startIndex = C._ts_tree_cursor_start_index_wasm(this.tree[0]);
+    const endIndex = C._ts_tree_cursor_end_index_wasm(this.tree[0]);
+    C._ts_tree_cursor_start_position_wasm(this.tree[0]);
+    const startPosition = unmarshalPoint(TRANSFER_BUFFER);
+    return getText(this.tree, startIndex, endIndex, startPosition);
+  }
+  /** Get the start position of the cursor's current node. */
+  get startPosition() {
+    marshalTreeCursor(this);
+    C._ts_tree_cursor_start_position_wasm(this.tree[0]);
+    return unmarshalPoint(TRANSFER_BUFFER);
+  }
+  /** Get the end position of the cursor's current node. */
+  get endPosition() {
+    marshalTreeCursor(this);
+    C._ts_tree_cursor_end_position_wasm(this.tree[0]);
+    return unmarshalPoint(TRANSFER_BUFFER);
+  }
+  /** Get the start index of the cursor's current node. */
+  get startIndex() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_start_index_wasm(this.tree[0]);
+  }
+  /** Get the end index of the cursor's current node. */
+  get endIndex() {
+    marshalTreeCursor(this);
+    return C._ts_tree_cursor_end_index_wasm(this.tree[0]);
+  }
+  /**
+   * Move this cursor to the first child of its current node.
+   *
+   * This returns `true` if the cursor successfully moved, and returns
+   * `false` if there were no children.
+   */
+  gotoFirstChild() {
+    marshalTreeCursor(this);
+    const result = C._ts_tree_cursor_goto_first_child_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move this cursor to the last child of its current node.
+   *
+   * This returns `true` if the cursor successfully moved, and returns
+   * `false` if there were no children.
+   *
+   * Note that this function may be slower than
+   * {@link TreeCursor#gotoFirstChild} because it needs to
+   * iterate through all the children to compute the child's position.
+   */
+  gotoLastChild() {
+    marshalTreeCursor(this);
+    const result = C._ts_tree_cursor_goto_last_child_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move this cursor to the parent of its current node.
+   *
+   * This returns `true` if the cursor successfully moved, and returns
+   * `false` if there was no parent node (the cursor was already on the
+   * root node).
+   *
+   * Note that the node the cursor was constructed with is considered the root
+   * of the cursor, and the cursor cannot walk outside this node.
+   */
+  gotoParent() {
+    marshalTreeCursor(this);
+    const result = C._ts_tree_cursor_goto_parent_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move this cursor to the next sibling of its current node.
+   *
+   * This returns `true` if the cursor successfully moved, and returns
+   * `false` if there was no next sibling node.
+   *
+   * Note that the node the cursor was constructed with is considered the root
+   * of the cursor, and the cursor cannot walk outside this node.
+   */
+  gotoNextSibling() {
+    marshalTreeCursor(this);
+    const result = C._ts_tree_cursor_goto_next_sibling_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move this cursor to the previous sibling of its current node.
+   *
+   * This returns `true` if the cursor successfully moved, and returns
+   * `false` if there was no previous sibling node.
+   *
+   * Note that this function may be slower than
+   * {@link TreeCursor#gotoNextSibling} due to how node
+   * positions are stored. In the worst case, this will need to iterate
+   * through all the children up to the previous sibling node to recalculate
+   * its position. Also note that the node the cursor was constructed with is
+   * considered the root of the cursor, and the cursor cannot walk outside this node.
+   */
+  gotoPreviousSibling() {
+    marshalTreeCursor(this);
+    const result = C._ts_tree_cursor_goto_previous_sibling_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move the cursor to the node that is the nth descendant of
+   * the original node that the cursor was constructed with, where
+   * zero represents the original node itself.
+   */
+  gotoDescendant(goalDescendantIndex) {
+    marshalTreeCursor(this);
+    C._ts_tree_cursor_goto_descendant_wasm(this.tree[0], goalDescendantIndex);
+    unmarshalTreeCursor(this);
+  }
+  /**
+   * Move this cursor to the first child of its current node that contains or
+   * starts after the given byte offset.
+   *
+   * This returns `true` if the cursor successfully moved to a child node, and returns
+   * `false` if no such child was found.
+   */
+  gotoFirstChildForIndex(goalIndex) {
+    marshalTreeCursor(this);
+    C.setValue(TRANSFER_BUFFER + SIZE_OF_CURSOR, goalIndex, "i32");
+    const result = C._ts_tree_cursor_goto_first_child_for_index_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Move this cursor to the first child of its current node that contains or
+   * starts after the given byte offset.
+   *
+   * This returns the index of the child node if one was found, and returns
+   * `null` if no such child was found.
+   */
+  gotoFirstChildForPosition(goalPosition) {
+    marshalTreeCursor(this);
+    marshalPoint(TRANSFER_BUFFER + SIZE_OF_CURSOR, goalPosition);
+    const result = C._ts_tree_cursor_goto_first_child_for_position_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+    return result === 1;
+  }
+  /**
+   * Re-initialize this tree cursor to start at the original node that the
+   * cursor was constructed with.
+   */
+  reset(node) {
+    marshalNode(node);
+    marshalTreeCursor(this, TRANSFER_BUFFER + SIZE_OF_NODE);
+    C._ts_tree_cursor_reset_wasm(this.tree[0]);
+    unmarshalTreeCursor(this);
+  }
+  /**
+   * Re-initialize a tree cursor to the same position as another cursor.
+   *
+   * Unlike {@link TreeCursor#reset}, this will not lose parent
+   * information and allows reusing already created cursors.
+   */
+  resetTo(cursor) {
+    marshalTreeCursor(this, TRANSFER_BUFFER);
+    marshalTreeCursor(cursor, TRANSFER_BUFFER + SIZE_OF_CURSOR);
+    C._ts_tree_cursor_reset_to_wasm(this.tree[0], cursor.tree[0]);
+    unmarshalTreeCursor(this);
+  }
+};
+
+// src/node.ts
+var Node$1 = class {
+  static {
+    __name(this, "Node");
+  }
+  /** @internal */
+  // @ts-expect-error: never read
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  _children;
+  /** @internal */
+  _namedChildren;
+  /** @internal */
+  constructor(internal, {
+    id,
+    tree,
+    startIndex,
+    startPosition,
+    other
+  }) {
+    assertInternal(internal);
+    this[0] = other;
+    this.id = id;
+    this.tree = tree;
+    this.startIndex = startIndex;
+    this.startPosition = startPosition;
+  }
+  /**
+   * The numeric id for this node that is unique.
+   *
+   * Within a given syntax tree, no two nodes have the same id. However:
+   *
+   * * If a new tree is created based on an older tree, and a node from the old tree is reused in
+   *   the process, then that node will have the same id in both trees.
+   *
+   * * A node not marked as having changes does not guarantee it was reused.
+   *
+   * * If a node is marked as having changed in the old tree, it will not be reused.
+   */
+  id;
+  /** The byte index where this node starts. */
+  startIndex;
+  /** The position where this node starts. */
+  startPosition;
+  /** The tree that this node belongs to. */
+  tree;
+  /** Get this node's type as a numerical id. */
+  get typeId() {
+    marshalNode(this);
+    return C._ts_node_symbol_wasm(this.tree[0]);
+  }
+  /**
+   * Get the node's type as a numerical id as it appears in the grammar,
+   * ignoring aliases.
+   */
+  get grammarId() {
+    marshalNode(this);
+    return C._ts_node_grammar_symbol_wasm(this.tree[0]);
+  }
+  /** Get this node's type as a string. */
+  get type() {
+    return this.tree.language.types[this.typeId] || "ERROR";
+  }
+  /**
+   * Get this node's symbol name as it appears in the grammar, ignoring
+   * aliases as a string.
+   */
+  get grammarType() {
+    return this.tree.language.types[this.grammarId] || "ERROR";
+  }
+  /**
+   * Check if this node is *named*.
+   *
+   * Named nodes correspond to named rules in the grammar, whereas
+   * *anonymous* nodes correspond to string literals in the grammar.
+   */
+  get isNamed() {
+    marshalNode(this);
+    return C._ts_node_is_named_wasm(this.tree[0]) === 1;
+  }
+  /**
+   * Check if this node is *extra*.
+   *
+   * Extra nodes represent things like comments, which are not required
+   * by the grammar, but can appear anywhere.
+   */
+  get isExtra() {
+    marshalNode(this);
+    return C._ts_node_is_extra_wasm(this.tree[0]) === 1;
+  }
+  /**
+   * Check if this node represents a syntax error.
+   *
+   * Syntax errors represent parts of the code that could not be incorporated
+   * into a valid syntax tree.
+   */
+  get isError() {
+    marshalNode(this);
+    return C._ts_node_is_error_wasm(this.tree[0]) === 1;
+  }
+  /**
+   * Check if this node is *missing*.
+   *
+   * Missing nodes are inserted by the parser in order to recover from
+   * certain kinds of syntax errors.
+   */
+  get isMissing() {
+    marshalNode(this);
+    return C._ts_node_is_missing_wasm(this.tree[0]) === 1;
+  }
+  /** Check if this node has been edited. */
+  get hasChanges() {
+    marshalNode(this);
+    return C._ts_node_has_changes_wasm(this.tree[0]) === 1;
+  }
+  /**
+   * Check if this node represents a syntax error or contains any syntax
+   * errors anywhere within it.
+   */
+  get hasError() {
+    marshalNode(this);
+    return C._ts_node_has_error_wasm(this.tree[0]) === 1;
+  }
+  /** Get the byte index where this node ends. */
+  get endIndex() {
+    marshalNode(this);
+    return C._ts_node_end_index_wasm(this.tree[0]);
+  }
+  /** Get the position where this node ends. */
+  get endPosition() {
+    marshalNode(this);
+    C._ts_node_end_point_wasm(this.tree[0]);
+    return unmarshalPoint(TRANSFER_BUFFER);
+  }
+  /** Get the string content of this node. */
+  get text() {
+    return getText(this.tree, this.startIndex, this.endIndex, this.startPosition);
+  }
+  /** Get this node's parse state. */
+  get parseState() {
+    marshalNode(this);
+    return C._ts_node_parse_state_wasm(this.tree[0]);
+  }
+  /** Get the parse state after this node. */
+  get nextParseState() {
+    marshalNode(this);
+    return C._ts_node_next_parse_state_wasm(this.tree[0]);
+  }
+  /** Check if this node is equal to another node. */
+  equals(other) {
+    return this.tree === other.tree && this.id === other.id;
+  }
+  /**
+   * Get the node's child at the given index, where zero represents the first child.
+   *
+   * This method is fairly fast, but its cost is technically log(n), so if
+   * you might be iterating over a long list of children, you should use
+   * {@link Node#children} instead.
+   */
+  child(index) {
+    marshalNode(this);
+    C._ts_node_child_wasm(this.tree[0], index);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get this node's *named* child at the given index.
+   *
+   * See also {@link Node#isNamed}.
+   * This method is fairly fast, but its cost is technically log(n), so if
+   * you might be iterating over a long list of children, you should use
+   * {@link Node#namedChildren} instead.
+   */
+  namedChild(index) {
+    marshalNode(this);
+    C._ts_node_named_child_wasm(this.tree[0], index);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get this node's child with the given numerical field id.
+   *
+   * See also {@link Node#childForFieldName}. You can
+   * convert a field name to an id using {@link Language#fieldIdForName}.
+   */
+  childForFieldId(fieldId) {
+    marshalNode(this);
+    C._ts_node_child_by_field_id_wasm(this.tree[0], fieldId);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get the first child with the given field name.
+   *
+   * If multiple children may have the same field name, access them using
+   * {@link Node#childrenForFieldName}.
+   */
+  childForFieldName(fieldName) {
+    const fieldId = this.tree.language.fields.indexOf(fieldName);
+    if (fieldId !== -1) return this.childForFieldId(fieldId);
+    return null;
+  }
+  /** Get the field name of this node's child at the given index. */
+  fieldNameForChild(index) {
+    marshalNode(this);
+    const address = C._ts_node_field_name_for_child_wasm(this.tree[0], index);
+    if (!address) return null;
+    return C.AsciiToString(address);
+  }
+  /** Get the field name of this node's named child at the given index. */
+  fieldNameForNamedChild(index) {
+    marshalNode(this);
+    const address = C._ts_node_field_name_for_named_child_wasm(this.tree[0], index);
+    if (!address) return null;
+    return C.AsciiToString(address);
+  }
+  /**
+   * Get an array of this node's children with a given field name.
+   *
+   * See also {@link Node#children}.
+   */
+  childrenForFieldName(fieldName) {
+    const fieldId = this.tree.language.fields.indexOf(fieldName);
+    if (fieldId !== -1 && fieldId !== 0) return this.childrenForFieldId(fieldId);
+    return [];
+  }
+  /**
+    * Get an array of this node's children with a given field id.
+    *
+    * See also {@link Node#childrenForFieldName}.
+    */
+  childrenForFieldId(fieldId) {
+    marshalNode(this);
+    C._ts_node_children_by_field_id_wasm(this.tree[0], fieldId);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = unmarshalNode(this.tree, address);
+        address += SIZE_OF_NODE;
+      }
+      C._free(buffer);
+    }
+    return result;
+  }
+  /** Get the node's first child that contains or starts after the given byte offset. */
+  firstChildForIndex(index) {
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    C.setValue(address, index, "i32");
+    C._ts_node_first_child_for_byte_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the node's first named child that contains or starts after the given byte offset. */
+  firstNamedChildForIndex(index) {
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    C.setValue(address, index, "i32");
+    C._ts_node_first_named_child_for_byte_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get this node's number of children. */
+  get childCount() {
+    marshalNode(this);
+    return C._ts_node_child_count_wasm(this.tree[0]);
+  }
+  /**
+   * Get this node's number of *named* children.
+   *
+   * See also {@link Node#isNamed}.
+   */
+  get namedChildCount() {
+    marshalNode(this);
+    return C._ts_node_named_child_count_wasm(this.tree[0]);
+  }
+  /** Get this node's first child. */
+  get firstChild() {
+    return this.child(0);
+  }
+  /**
+   * Get this node's first named child.
+   *
+   * See also {@link Node#isNamed}.
+   */
+  get firstNamedChild() {
+    return this.namedChild(0);
+  }
+  /** Get this node's last child. */
+  get lastChild() {
+    return this.child(this.childCount - 1);
+  }
+  /**
+   * Get this node's last named child.
+   *
+   * See also {@link Node#isNamed}.
+   */
+  get lastNamedChild() {
+    return this.namedChild(this.namedChildCount - 1);
+  }
+  /**
+   * Iterate over this node's children.
+   *
+   * If you're walking the tree recursively, you may want to use the
+   * {@link TreeCursor} APIs directly instead.
+   */
+  get children() {
+    if (!this._children) {
+      marshalNode(this);
+      C._ts_node_children_wasm(this.tree[0]);
+      const count = C.getValue(TRANSFER_BUFFER, "i32");
+      const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+      this._children = new Array(count);
+      if (count > 0) {
+        let address = buffer;
+        for (let i2 = 0; i2 < count; i2++) {
+          this._children[i2] = unmarshalNode(this.tree, address);
+          address += SIZE_OF_NODE;
+        }
+        C._free(buffer);
+      }
+    }
+    return this._children;
+  }
+  /**
+   * Iterate over this node's named children.
+   *
+   * See also {@link Node#children}.
+   */
+  get namedChildren() {
+    if (!this._namedChildren) {
+      marshalNode(this);
+      C._ts_node_named_children_wasm(this.tree[0]);
+      const count = C.getValue(TRANSFER_BUFFER, "i32");
+      const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+      this._namedChildren = new Array(count);
+      if (count > 0) {
+        let address = buffer;
+        for (let i2 = 0; i2 < count; i2++) {
+          this._namedChildren[i2] = unmarshalNode(this.tree, address);
+          address += SIZE_OF_NODE;
+        }
+        C._free(buffer);
+      }
+    }
+    return this._namedChildren;
+  }
+  /**
+   * Get the descendants of this node that are the given type, or in the given types array.
+   *
+   * The types array should contain node type strings, which can be retrieved from {@link Language#types}.
+   *
+   * Additionally, a `startPosition` and `endPosition` can be passed in to restrict the search to a byte range.
+   */
+  descendantsOfType(types, startPosition = ZERO_POINT, endPosition = ZERO_POINT) {
+    if (!Array.isArray(types)) types = [types];
+    const symbols = [];
+    const typesBySymbol = this.tree.language.types;
+    for (const node_type of types) {
+      if (node_type == "ERROR") {
+        symbols.push(65535);
+      }
+    }
+    for (let i2 = 0, n = typesBySymbol.length; i2 < n; i2++) {
+      if (types.includes(typesBySymbol[i2])) {
+        symbols.push(i2);
+      }
+    }
+    const symbolsAddress = C._malloc(SIZE_OF_INT * symbols.length);
+    for (let i2 = 0, n = symbols.length; i2 < n; i2++) {
+      C.setValue(symbolsAddress + i2 * SIZE_OF_INT, symbols[i2], "i32");
+    }
+    marshalNode(this);
+    C._ts_node_descendants_of_type_wasm(
+      this.tree[0],
+      symbolsAddress,
+      symbols.length,
+      startPosition.row,
+      startPosition.column,
+      endPosition.row,
+      endPosition.column
+    );
+    const descendantCount = C.getValue(TRANSFER_BUFFER, "i32");
+    const descendantAddress = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(descendantCount);
+    if (descendantCount > 0) {
+      let address = descendantAddress;
+      for (let i2 = 0; i2 < descendantCount; i2++) {
+        result[i2] = unmarshalNode(this.tree, address);
+        address += SIZE_OF_NODE;
+      }
+    }
+    C._free(descendantAddress);
+    C._free(symbolsAddress);
+    return result;
+  }
+  /** Get this node's next sibling. */
+  get nextSibling() {
+    marshalNode(this);
+    C._ts_node_next_sibling_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get this node's previous sibling. */
+  get previousSibling() {
+    marshalNode(this);
+    C._ts_node_prev_sibling_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get this node's next *named* sibling.
+   *
+   * See also {@link Node#isNamed}.
+   */
+  get nextNamedSibling() {
+    marshalNode(this);
+    C._ts_node_next_named_sibling_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get this node's previous *named* sibling.
+   *
+   * See also {@link Node#isNamed}.
+   */
+  get previousNamedSibling() {
+    marshalNode(this);
+    C._ts_node_prev_named_sibling_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the node's number of descendants, including one for the node itself. */
+  get descendantCount() {
+    marshalNode(this);
+    return C._ts_node_descendant_count_wasm(this.tree[0]);
+  }
+  /**
+   * Get this node's immediate parent.
+   * Prefer {@link Node#childWithDescendant} for iterating over this node's ancestors.
+   */
+  get parent() {
+    marshalNode(this);
+    C._ts_node_parent_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Get the node that contains `descendant`.
+   *
+   * Note that this can return `descendant` itself.
+   */
+  childWithDescendant(descendant) {
+    marshalNode(this);
+    marshalNode(descendant, 1);
+    C._ts_node_child_with_descendant_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the smallest node within this node that spans the given byte range. */
+  descendantForIndex(start2, end = start2) {
+    if (typeof start2 !== "number" || typeof end !== "number") {
+      throw new Error("Arguments must be numbers");
+    }
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    C.setValue(address, start2, "i32");
+    C.setValue(address + SIZE_OF_INT, end, "i32");
+    C._ts_node_descendant_for_index_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the smallest named node within this node that spans the given byte range. */
+  namedDescendantForIndex(start2, end = start2) {
+    if (typeof start2 !== "number" || typeof end !== "number") {
+      throw new Error("Arguments must be numbers");
+    }
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    C.setValue(address, start2, "i32");
+    C.setValue(address + SIZE_OF_INT, end, "i32");
+    C._ts_node_named_descendant_for_index_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the smallest node within this node that spans the given point range. */
+  descendantForPosition(start2, end = start2) {
+    if (!isPoint(start2) || !isPoint(end)) {
+      throw new Error("Arguments must be {row, column} objects");
+    }
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    marshalPoint(address, start2);
+    marshalPoint(address + SIZE_OF_POINT, end);
+    C._ts_node_descendant_for_position_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /** Get the smallest named node within this node that spans the given point range. */
+  namedDescendantForPosition(start2, end = start2) {
+    if (!isPoint(start2) || !isPoint(end)) {
+      throw new Error("Arguments must be {row, column} objects");
+    }
+    marshalNode(this);
+    const address = TRANSFER_BUFFER + SIZE_OF_NODE;
+    marshalPoint(address, start2);
+    marshalPoint(address + SIZE_OF_POINT, end);
+    C._ts_node_named_descendant_for_position_wasm(this.tree[0]);
+    return unmarshalNode(this.tree);
+  }
+  /**
+   * Create a new {@link TreeCursor} starting from this node.
+   *
+   * Note that the given node is considered the root of the cursor,
+   * and the cursor cannot walk outside this node.
+   */
+  walk() {
+    marshalNode(this);
+    C._ts_tree_cursor_new_wasm(this.tree[0]);
+    return new TreeCursor(INTERNAL, this.tree);
+  }
+  /**
+   * Edit this node to keep it in-sync with source code that has been edited.
+   *
+   * This function is only rarely needed. When you edit a syntax tree with
+   * the {@link Tree#edit} method, all of the nodes that you retrieve from
+   * the tree afterward will already reflect the edit. You only need to
+   * use {@link Node#edit} when you have a specific {@link Node} instance that
+   * you want to keep and continue to use after an edit.
+   */
+  edit(edit) {
+    if (this.startIndex >= edit.oldEndIndex) {
+      this.startIndex = edit.newEndIndex + (this.startIndex - edit.oldEndIndex);
+      let subbedPointRow;
+      let subbedPointColumn;
+      if (this.startPosition.row > edit.oldEndPosition.row) {
+        subbedPointRow = this.startPosition.row - edit.oldEndPosition.row;
+        subbedPointColumn = this.startPosition.column;
+      } else {
+        subbedPointRow = 0;
+        subbedPointColumn = this.startPosition.column;
+        if (this.startPosition.column >= edit.oldEndPosition.column) {
+          subbedPointColumn = this.startPosition.column - edit.oldEndPosition.column;
+        }
+      }
+      if (subbedPointRow > 0) {
+        this.startPosition.row += subbedPointRow;
+        this.startPosition.column = subbedPointColumn;
+      } else {
+        this.startPosition.column += subbedPointColumn;
+      }
+    } else if (this.startIndex > edit.startIndex) {
+      this.startIndex = edit.newEndIndex;
+      this.startPosition.row = edit.newEndPosition.row;
+      this.startPosition.column = edit.newEndPosition.column;
+    }
+  }
+  /** Get the S-expression representation of this node. */
+  toString() {
+    marshalNode(this);
+    const address = C._ts_node_to_string_wasm(this.tree[0]);
+    const result = C.AsciiToString(address);
+    C._free(address);
+    return result;
+  }
+};
+
+// src/marshal.ts
+function unmarshalCaptures(query, tree, address, patternIndex, result) {
+  for (let i2 = 0, n = result.length; i2 < n; i2++) {
+    const captureIndex = C.getValue(address, "i32");
+    address += SIZE_OF_INT;
+    const node = unmarshalNode(tree, address);
+    address += SIZE_OF_NODE;
+    result[i2] = { patternIndex, name: query.captureNames[captureIndex], node };
+  }
+  return address;
+}
+__name(unmarshalCaptures, "unmarshalCaptures");
+function marshalNode(node, index = 0) {
+  let address = TRANSFER_BUFFER + index * SIZE_OF_NODE;
+  C.setValue(address, node.id, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, node.startIndex, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, node.startPosition.row, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, node.startPosition.column, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, node[0], "i32");
+}
+__name(marshalNode, "marshalNode");
+function unmarshalNode(tree, address = TRANSFER_BUFFER) {
+  const id = C.getValue(address, "i32");
+  address += SIZE_OF_INT;
+  if (id === 0) return null;
+  const index = C.getValue(address, "i32");
+  address += SIZE_OF_INT;
+  const row = C.getValue(address, "i32");
+  address += SIZE_OF_INT;
+  const column = C.getValue(address, "i32");
+  address += SIZE_OF_INT;
+  const other = C.getValue(address, "i32");
+  const result = new Node$1(INTERNAL, {
+    id,
+    tree,
+    startIndex: index,
+    startPosition: { row, column },
+    other
+  });
+  return result;
+}
+__name(unmarshalNode, "unmarshalNode");
+function marshalTreeCursor(cursor, address = TRANSFER_BUFFER) {
+  C.setValue(address + 0 * SIZE_OF_INT, cursor[0], "i32");
+  C.setValue(address + 1 * SIZE_OF_INT, cursor[1], "i32");
+  C.setValue(address + 2 * SIZE_OF_INT, cursor[2], "i32");
+  C.setValue(address + 3 * SIZE_OF_INT, cursor[3], "i32");
+}
+__name(marshalTreeCursor, "marshalTreeCursor");
+function unmarshalTreeCursor(cursor) {
+  cursor[0] = C.getValue(TRANSFER_BUFFER + 0 * SIZE_OF_INT, "i32");
+  cursor[1] = C.getValue(TRANSFER_BUFFER + 1 * SIZE_OF_INT, "i32");
+  cursor[2] = C.getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
+  cursor[3] = C.getValue(TRANSFER_BUFFER + 3 * SIZE_OF_INT, "i32");
+}
+__name(unmarshalTreeCursor, "unmarshalTreeCursor");
+function marshalPoint(address, point) {
+  C.setValue(address, point.row, "i32");
+  C.setValue(address + SIZE_OF_INT, point.column, "i32");
+}
+__name(marshalPoint, "marshalPoint");
+function unmarshalPoint(address) {
+  const result = {
+    row: C.getValue(address, "i32") >>> 0,
+    column: C.getValue(address + SIZE_OF_INT, "i32") >>> 0
+  };
+  return result;
+}
+__name(unmarshalPoint, "unmarshalPoint");
+function marshalRange(address, range) {
+  marshalPoint(address, range.startPosition);
+  address += SIZE_OF_POINT;
+  marshalPoint(address, range.endPosition);
+  address += SIZE_OF_POINT;
+  C.setValue(address, range.startIndex, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, range.endIndex, "i32");
+  address += SIZE_OF_INT;
+}
+__name(marshalRange, "marshalRange");
+function unmarshalRange(address) {
+  const result = {};
+  result.startPosition = unmarshalPoint(address);
+  address += SIZE_OF_POINT;
+  result.endPosition = unmarshalPoint(address);
+  address += SIZE_OF_POINT;
+  result.startIndex = C.getValue(address, "i32") >>> 0;
+  address += SIZE_OF_INT;
+  result.endIndex = C.getValue(address, "i32") >>> 0;
+  return result;
+}
+__name(unmarshalRange, "unmarshalRange");
+function marshalEdit(edit, address = TRANSFER_BUFFER) {
+  marshalPoint(address, edit.startPosition);
+  address += SIZE_OF_POINT;
+  marshalPoint(address, edit.oldEndPosition);
+  address += SIZE_OF_POINT;
+  marshalPoint(address, edit.newEndPosition);
+  address += SIZE_OF_POINT;
+  C.setValue(address, edit.startIndex, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, edit.oldEndIndex, "i32");
+  address += SIZE_OF_INT;
+  C.setValue(address, edit.newEndIndex, "i32");
+  address += SIZE_OF_INT;
+}
+__name(marshalEdit, "marshalEdit");
+function unmarshalLanguageMetadata(address) {
+  const major_version = C.getValue(address, "i32");
+  const minor_version = C.getValue(address += SIZE_OF_INT, "i32");
+  const patch_version = C.getValue(address += SIZE_OF_INT, "i32");
+  return { major_version, minor_version, patch_version };
+}
+__name(unmarshalLanguageMetadata, "unmarshalLanguageMetadata");
+
+// src/language.ts
+var LANGUAGE_FUNCTION_REGEX = /^tree_sitter_\w+$/;
+var Language = class _Language {
+  static {
+    __name(this, "Language");
+  }
+  /** @internal */
+  [0] = 0;
+  // Internal handle for Wasm
+  /**
+   * A list of all node types in the language. The index of each type in this
+   * array is its node type id.
+   */
+  types;
+  /**
+   * A list of all field names in the language. The index of each field name in
+   * this array is its field id.
+   */
+  fields;
+  /** @internal */
+  constructor(internal, address) {
+    assertInternal(internal);
+    this[0] = address;
+    this.types = new Array(C._ts_language_symbol_count(this[0]));
+    for (let i2 = 0, n = this.types.length; i2 < n; i2++) {
+      if (C._ts_language_symbol_type(this[0], i2) < 2) {
+        this.types[i2] = C.UTF8ToString(C._ts_language_symbol_name(this[0], i2));
+      }
+    }
+    this.fields = new Array(C._ts_language_field_count(this[0]) + 1);
+    for (let i2 = 0, n = this.fields.length; i2 < n; i2++) {
+      const fieldName = C._ts_language_field_name_for_id(this[0], i2);
+      if (fieldName !== 0) {
+        this.fields[i2] = C.UTF8ToString(fieldName);
+      } else {
+        this.fields[i2] = null;
+      }
+    }
+  }
+  /**
+   * Gets the name of the language.
+   */
+  get name() {
+    const ptr = C._ts_language_name(this[0]);
+    if (ptr === 0) return null;
+    return C.UTF8ToString(ptr);
+  }
+  /**
+   * Gets the ABI version of the language.
+   */
+  get abiVersion() {
+    return C._ts_language_abi_version(this[0]);
+  }
+  /**
+  * Get the metadata for this language. This information is generated by the
+  * CLI, and relies on the language author providing the correct metadata in
+  * the language's `tree-sitter.json` file.
+  */
+  get metadata() {
+    C._ts_language_metadata_wasm(this[0]);
+    const length = C.getValue(TRANSFER_BUFFER, "i32");
+    if (length === 0) return null;
+    return unmarshalLanguageMetadata(TRANSFER_BUFFER + SIZE_OF_INT);
+  }
+  /**
+   * Gets the number of fields in the language.
+   */
+  get fieldCount() {
+    return this.fields.length - 1;
+  }
+  /**
+   * Gets the number of states in the language.
+   */
+  get stateCount() {
+    return C._ts_language_state_count(this[0]);
+  }
+  /**
+   * Get the field id for a field name.
+   */
+  fieldIdForName(fieldName) {
+    const result = this.fields.indexOf(fieldName);
+    return result !== -1 ? result : null;
+  }
+  /**
+   * Get the field name for a field id.
+   */
+  fieldNameForId(fieldId) {
+    return this.fields[fieldId] ?? null;
+  }
+  /**
+   * Get the node type id for a node type name.
+   */
+  idForNodeType(type, named) {
+    const typeLength = C.lengthBytesUTF8(type);
+    const typeAddress = C._malloc(typeLength + 1);
+    C.stringToUTF8(type, typeAddress, typeLength + 1);
+    const result = C._ts_language_symbol_for_name(this[0], typeAddress, typeLength, named ? 1 : 0);
+    C._free(typeAddress);
+    return result || null;
+  }
+  /**
+   * Gets the number of node types in the language.
+   */
+  get nodeTypeCount() {
+    return C._ts_language_symbol_count(this[0]);
+  }
+  /**
+   * Get the node type name for a node type id.
+   */
+  nodeTypeForId(typeId) {
+    const name2 = C._ts_language_symbol_name(this[0], typeId);
+    return name2 ? C.UTF8ToString(name2) : null;
+  }
+  /**
+   * Check if a node type is named.
+   *
+   * @see {@link https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html#named-vs-anonymous-nodes}
+   */
+  nodeTypeIsNamed(typeId) {
+    return C._ts_language_type_is_named_wasm(this[0], typeId) ? true : false;
+  }
+  /**
+   * Check if a node type is visible.
+   */
+  nodeTypeIsVisible(typeId) {
+    return C._ts_language_type_is_visible_wasm(this[0], typeId) ? true : false;
+  }
+  /**
+   * Get the supertypes ids of this language.
+   *
+   * @see {@link https://tree-sitter.github.io/tree-sitter/using-parsers/6-static-node-types.html?highlight=supertype#supertype-nodes}
+   */
+  get supertypes() {
+    C._ts_language_supertypes_wasm(this[0]);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = C.getValue(address, "i16");
+        address += SIZE_OF_SHORT;
+      }
+    }
+    return result;
+  }
+  /**
+   * Get the subtype ids for a given supertype node id.
+   */
+  subtypes(supertype) {
+    C._ts_language_subtypes_wasm(this[0], supertype);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = C.getValue(address, "i16");
+        address += SIZE_OF_SHORT;
+      }
+    }
+    return result;
+  }
+  /**
+   * Get the next state id for a given state id and node type id.
+   */
+  nextState(stateId, typeId) {
+    return C._ts_language_next_state(this[0], stateId, typeId);
+  }
+  /**
+   * Create a new lookahead iterator for this language and parse state.
+   *
+   * This returns `null` if state is invalid for this language.
+   *
+   * Iterating {@link LookaheadIterator} will yield valid symbols in the given
+   * parse state. Newly created lookahead iterators will return the `ERROR`
+   * symbol from {@link LookaheadIterator#currentType}.
+   *
+   * Lookahead iterators can be useful for generating suggestions and improving
+   * syntax error diagnostics. To get symbols valid in an `ERROR` node, use the
+   * lookahead iterator on its first leaf node state. For `MISSING` nodes, a
+   * lookahead iterator created on the previous non-extra leaf node may be
+   * appropriate.
+   */
+  lookaheadIterator(stateId) {
+    const address = C._ts_lookahead_iterator_new(this[0], stateId);
+    if (address) return new LookaheadIterator(INTERNAL, address, this);
+    return null;
+  }
+  /**
+   * Load a language from a WebAssembly module.
+   * The module can be provided as a path to a file or as a buffer.
+   */
+  static async load(input) {
+    let binary2;
+    if (input instanceof Uint8Array) {
+      binary2 = input;
+    } else if (globalThis.process?.versions.node) {
+      const fs2 = await import('fs/promises');
+      binary2 = await fs2.readFile(input);
+    } else {
+      const response = await fetch(input);
+      if (!response.ok) {
+        const body2 = await response.text();
+        throw new Error(`Language.load failed with status ${response.status}.
+
+${body2}`);
+      }
+      const retryResp = response.clone();
+      try {
+        binary2 = await WebAssembly.compileStreaming(response);
+      } catch (reason) {
+        console.error("wasm streaming compile failed:", reason);
+        console.error("falling back to ArrayBuffer instantiation");
+        binary2 = new Uint8Array(await retryResp.arrayBuffer());
+      }
+    }
+    const mod = await C.loadWebAssemblyModule(binary2, { loadAsync: true });
+    const symbolNames = Object.keys(mod);
+    const functionName = symbolNames.find((key) => LANGUAGE_FUNCTION_REGEX.test(key) && !key.includes("external_scanner_"));
+    if (!functionName) {
+      console.log(`Couldn't find language function in Wasm file. Symbols:
+${JSON.stringify(symbolNames, null, 2)}`);
+      throw new Error("Language.load failed: no language function found in Wasm file");
+    }
+    const languageAddress = mod[functionName]();
+    return new _Language(INTERNAL, languageAddress);
+  }
+};
+
+// lib/web-tree-sitter.mjs
+async function Module2(moduleArg = {}) {
+  var moduleRtn;
+  var Module = moduleArg;
+  var ENVIRONMENT_IS_WEB = typeof window == "object";
+  var ENVIRONMENT_IS_WORKER = typeof WorkerGlobalScope != "undefined";
+  var ENVIRONMENT_IS_NODE = typeof process == "object" && process.versions?.node && process.type != "renderer";
+  if (ENVIRONMENT_IS_NODE) {
+    const { createRequire } = await import('module');
+    var require = createRequire(import.meta.url);
+  }
+  Module.currentQueryProgressCallback = null;
+  Module.currentProgressCallback = null;
+  Module.currentLogCallback = null;
+  Module.currentParseCallback = null;
+  var arguments_ = [];
+  var thisProgram = "./this.program";
+  var quit_ = /* @__PURE__ */ __name((status, toThrow) => {
+    throw toThrow;
+  }, "quit_");
+  var _scriptName = import.meta.url;
+  var scriptDirectory = "";
+  function locateFile(path) {
+    if (Module["locateFile"]) {
+      return Module["locateFile"](path, scriptDirectory);
+    }
+    return scriptDirectory + path;
+  }
+  __name(locateFile, "locateFile");
+  var readAsync, readBinary;
+  if (ENVIRONMENT_IS_NODE) {
+    var fs = require("fs");
+    if (_scriptName.startsWith("file:")) {
+      scriptDirectory = require("path").dirname(require("url").fileURLToPath(_scriptName)) + "/";
+    }
+    readBinary = /* @__PURE__ */ __name((filename) => {
+      filename = isFileURI(filename) ? new URL(filename) : filename;
+      var ret = fs.readFileSync(filename);
+      return ret;
+    }, "readBinary");
+    readAsync = /* @__PURE__ */ __name(async (filename, binary2 = true) => {
+      filename = isFileURI(filename) ? new URL(filename) : filename;
+      var ret = fs.readFileSync(filename, binary2 ? void 0 : "utf8");
+      return ret;
+    }, "readAsync");
+    if (process.argv.length > 1) {
+      thisProgram = process.argv[1].replace(/\\/g, "/");
+    }
+    arguments_ = process.argv.slice(2);
+    quit_ = /* @__PURE__ */ __name((status, toThrow) => {
+      process.exitCode = status;
+      throw toThrow;
+    }, "quit_");
+  } else if (ENVIRONMENT_IS_WEB || ENVIRONMENT_IS_WORKER) {
+    try {
+      scriptDirectory = new URL(".", _scriptName).href;
+    } catch {
+    }
+    {
+      if (ENVIRONMENT_IS_WORKER) {
+        readBinary = /* @__PURE__ */ __name((url) => {
+          var xhr = new XMLHttpRequest();
+          xhr.open("GET", url, false);
+          xhr.responseType = "arraybuffer";
+          xhr.send(null);
+          return new Uint8Array(
+            /** @type{!ArrayBuffer} */
+            xhr.response
+          );
+        }, "readBinary");
+      }
+      readAsync = /* @__PURE__ */ __name(async (url) => {
+        if (isFileURI(url)) {
+          return new Promise((resolve, reject) => {
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", url, true);
+            xhr.responseType = "arraybuffer";
+            xhr.onload = () => {
+              if (xhr.status == 200 || xhr.status == 0 && xhr.response) {
+                resolve(xhr.response);
+                return;
               }
-              return fetch(url, {
-                credentials: "same-origin"
-              }).then(response => {
-                if (response.ok) {
-                  return response.arrayBuffer();
-                }
-                return Promise.reject(new Error(response.status + " : " + response.url));
-              });
+              reject(xhr.status);
             };
-          }
-        } else // end include: web_or_worker_shell_read.js
-        ;
-        var out = Module["print"] || console.log.bind(console);
-        var err = Module["printErr"] || console.error.bind(console);
-        // Merge back in the overrides
-        Object.assign(Module, moduleOverrides);
-        // Free the object hierarchy contained in the overrides, this lets the GC
-        // reclaim data used.
-        moduleOverrides = null;
-        // Emit code to handle expected values on the Module object. This applies Module.x
-        // to the proper local x. This has two benefits: first, we only emit it if it is
-        // expected to arrive, and second, by using a local everywhere else that can be
-        // minified.
-        if (Module["arguments"]) arguments_ = Module["arguments"];
-        if (Module["thisProgram"]) thisProgram = Module["thisProgram"];
-        if (Module["quit"]) quit_ = Module["quit"];
-        // perform assertions in shell.js after we set up out() and err(), as otherwise if an assertion fails it cannot print the message
-        // end include: shell.js
-        // include: preamble.js
-        // === Preamble library stuff ===
-        // Documentation for the public APIs defined in this file must be updated in:
-        //    site/source/docs/api_reference/preamble.js.rst
-        // A prebuilt local version of the documentation is available at:
-        //    site/build/text/docs/api_reference/preamble.js.txt
-        // You can also build docs locally as HTML or other formats in site/
-        // An online HTML version (which may be of a different version of Emscripten)
-        //    is up at http://kripken.github.io/emscripten-site/docs/api_reference/preamble.js.html
-        var dynamicLibraries = Module["dynamicLibraries"] || [];
-        var wasmBinary;
-        if (Module["wasmBinary"]) wasmBinary = Module["wasmBinary"];
-        // Wasm globals
-        var wasmMemory;
-        //========================================
-        // Runtime essentials
-        //========================================
-        // whether we are quitting the application. no code should run after this.
-        // set in exit() and abort()
-        var ABORT = false;
-        // set by exit() and abort().  Passed to 'onExit' handler.
-        // NOTE: This is also used as the process return code code in shell environments
-        // but only when noExitRuntime is false.
-        var EXITSTATUS;
-        // Memory management
-        var /** @type {!Int8Array} */ HEAP8, /** @type {!Uint8Array} */ HEAPU8;
-        var HEAP_DATA_VIEW;
-        // include: runtime_shared.js
-        function updateMemoryViews() {
-          var b = wasmMemory.buffer;
-          Module["HEAP_DATA_VIEW"] = HEAP_DATA_VIEW = new DataView(b);
-          Module["HEAP8"] = HEAP8 = new Int8Array(b);
-          Module["HEAP16"] = new Int16Array(b);
-          Module["HEAPU8"] = HEAPU8 = new Uint8Array(b);
-          Module["HEAPU16"] = new Uint16Array(b);
-          Module["HEAP32"] = new Int32Array(b);
-          Module["HEAPU32"] = new Uint32Array(b);
-          Module["HEAPF32"] = new Float32Array(b);
-          Module["HEAPF64"] = new Float64Array(b);
-        }
-        // end include: runtime_shared.js
-        // In non-standalone/normal mode, we create the memory here.
-        // include: runtime_init_memory.js
-        // Create the wasm memory. (Note: this only applies if IMPORTED_MEMORY is defined)
-        // check for full engine support (use string 'subarray' to avoid closure compiler confusion)
-        if (Module["wasmMemory"]) {
-          wasmMemory = Module["wasmMemory"];
-        } else {
-          var INITIAL_MEMORY = Module["INITIAL_MEMORY"] || 33554432;
-          wasmMemory = new WebAssembly.Memory({
-            "initial": INITIAL_MEMORY / 65536,
-            // In theory we should not need to emit the maximum if we want "unlimited"
-            // or 4GB of memory, but VMs error on that atm, see
-            // https://github.com/emscripten-core/emscripten/issues/14130
-            // And in the pthreads case we definitely need to emit a maximum. So
-            // always emit one.
-            "maximum": 2147483648 / 65536
+            xhr.onerror = reject;
+            xhr.send(null);
           });
         }
-        updateMemoryViews();
-        // end include: runtime_init_memory.js
-        // include: runtime_stack_check.js
-        // end include: runtime_stack_check.js
-        // include: runtime_assertions.js
-        // end include: runtime_assertions.js
-        var __ATPRERUN__ = [];
-        // functions called before the runtime is initialized
-        var __ATINIT__ = [];
-        // functions called during startup
-        var __ATMAIN__ = [];
-        // functions called during shutdown
-        var __ATPOSTRUN__ = [];
-        // functions called after the main() is called
-        var __RELOC_FUNCS__ = [];
-        var runtimeInitialized = false;
-        function preRun() {
-          if (Module["preRun"]) {
-            if (typeof Module["preRun"] == "function") Module["preRun"] = [ Module["preRun"] ];
-            while (Module["preRun"].length) {
-              addOnPreRun(Module["preRun"].shift());
-            }
-          }
-          callRuntimeCallbacks(__ATPRERUN__);
-        }
-        function initRuntime() {
-          runtimeInitialized = true;
-          callRuntimeCallbacks(__RELOC_FUNCS__);
-          callRuntimeCallbacks(__ATINIT__);
-        }
-        function preMain() {
-          callRuntimeCallbacks(__ATMAIN__);
-        }
-        function postRun() {
-          if (Module["postRun"]) {
-            if (typeof Module["postRun"] == "function") Module["postRun"] = [ Module["postRun"] ];
-            while (Module["postRun"].length) {
-              addOnPostRun(Module["postRun"].shift());
-            }
-          }
-          callRuntimeCallbacks(__ATPOSTRUN__);
-        }
-        function addOnPreRun(cb) {
-          __ATPRERUN__.unshift(cb);
-        }
-        function addOnInit(cb) {
-          __ATINIT__.unshift(cb);
-        }
-        function addOnPostRun(cb) {
-          __ATPOSTRUN__.unshift(cb);
-        }
-        // include: runtime_math.js
-        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul
-        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/fround
-        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/clz32
-        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc
-        // end include: runtime_math.js
-        // A counter of dependencies for calling run(). If we need to
-        // do asynchronous work before running, increment this and
-        // decrement it. Incrementing must happen in a place like
-        // Module.preRun (used by emcc to add file preloading).
-        // Note that you can add dependencies in preRun, even though
-        // it happens right before run - run will be postponed until
-        // the dependencies are met.
-        var runDependencies = 0;
-        var dependenciesFulfilled = null;
-        // overridden to take different actions when all run dependencies are fulfilled
-        function getUniqueRunDependency(id) {
-          return id;
-        }
-        function addRunDependency(id) {
-          runDependencies++;
-          Module["monitorRunDependencies"]?.(runDependencies);
-        }
-        function removeRunDependency(id) {
-          runDependencies--;
-          Module["monitorRunDependencies"]?.(runDependencies);
-          if (runDependencies == 0) {
-            if (dependenciesFulfilled) {
-              var callback = dependenciesFulfilled;
-              dependenciesFulfilled = null;
-              callback();
-            }
-          }
-        }
-        /** @param {string|number=} what */ function abort(what) {
-          Module["onAbort"]?.(what);
-          what = "Aborted(" + what + ")";
-          // TODO(sbc): Should we remove printing and leave it up to whoever
-          // catches the exception?
-          err(what);
-          ABORT = true;
-          EXITSTATUS = 1;
-          what += ". Build with -sASSERTIONS for more info.";
-          // Use a wasm runtime error, because a JS error might be seen as a foreign
-          // exception, which means we'd run destructors on it. We need the error to
-          // simply make the program stop.
-          // FIXME This approach does not work in Wasm EH because it currently does not assume
-          // all RuntimeErrors are from traps; it decides whether a RuntimeError is from
-          // a trap or not based on a hidden field within the object. So at the moment
-          // we don't have a way of throwing a wasm trap from JS. TODO Make a JS API that
-          // allows this in the wasm spec.
-          // Suppress closure compiler warning here. Closure compiler's builtin extern
-          // definition for WebAssembly.RuntimeError claims it takes no arguments even
-          // though it can.
-          // TODO(https://github.com/google/closure-compiler/pull/3913): Remove if/when upstream closure gets fixed.
-          /** @suppress {checkTypes} */ var e = new WebAssembly.RuntimeError(what);
-          // Throw the error whether or not MODULARIZE is set because abort is used
-          // in code paths apart from instantiation where an exception is expected
-          // to be thrown when abort is called.
-          throw e;
-        }
-        // include: memoryprofiler.js
-        // end include: memoryprofiler.js
-        // include: URIUtils.js
-        // Prefix of data URIs emitted by SINGLE_FILE and related options.
-        var dataURIPrefix = "data:application/octet-stream;base64,";
-        /**
- * Indicates whether filename is a base64 data URI.
- * @noinline
- */ var isDataURI = filename => filename.startsWith(dataURIPrefix);
-        /**
- * Indicates whether filename is delivered via file protocol (as opposed to http/https)
- * @noinline
- */ var isFileURI = filename => filename.startsWith("file://");
-        // end include: URIUtils.js
-        // include: runtime_exceptions.js
-        // end include: runtime_exceptions.js
-        function findWasmBinary() {
-          var f = "tree-sitter.wasm";
-          if (!isDataURI(f)) {
-            return locateFile(f);
-          }
-          return f;
-        }
-        var wasmBinaryFile;
-        function getBinarySync(file) {
-          if (file == wasmBinaryFile && wasmBinary) {
-            return new Uint8Array(wasmBinary);
-          }
-          if (readBinary) {
-            return readBinary(file);
-          }
-          throw "both async and sync fetching of the wasm failed";
-        }
-        function getBinaryPromise(binaryFile) {
-          // If we don't have the binary yet, load it asynchronously using readAsync.
-          if (!wasmBinary) {
-            // Fetch the binary using readAsync
-            return readAsync(binaryFile).then(response => new Uint8Array(/** @type{!ArrayBuffer} */ (response)), // Fall back to getBinarySync if readAsync fails
-            () => getBinarySync(binaryFile));
-          }
-          // Otherwise, getBinarySync should be able to get it synchronously
-          return Promise.resolve().then(() => getBinarySync(binaryFile));
-        }
-        function instantiateArrayBuffer(binaryFile, imports, receiver) {
-          return getBinaryPromise(binaryFile).then(binary => WebAssembly.instantiate(binary, imports)).then(receiver, reason => {
-            err(`failed to asynchronously prepare wasm: ${reason}`);
-            abort(reason);
-          });
-        }
-        function instantiateAsync(binary, binaryFile, imports, callback) {
-          if (!binary && typeof WebAssembly.instantiateStreaming == "function" && !isDataURI(binaryFile) && // Don't use streaming for file:// delivered objects in a webview, fetch them synchronously.
-          !isFileURI(binaryFile) && // Avoid instantiateStreaming() on Node.js environment for now, as while
-          // Node.js v18.1.0 implements it, it does not have a full fetch()
-          // implementation yet.
-          // Reference:
-          //   https://github.com/emscripten-core/emscripten/pull/16917
-          !ENVIRONMENT_IS_NODE && typeof fetch == "function") {
-            return fetch(binaryFile, {
-              credentials: "same-origin"
-            }).then(response => {
-              // Suppress closure warning here since the upstream definition for
-              // instantiateStreaming only allows Promise<Repsponse> rather than
-              // an actual Response.
-              // TODO(https://github.com/google/closure-compiler/pull/3913): Remove if/when upstream closure is fixed.
-              /** @suppress {checkTypes} */ var result = WebAssembly.instantiateStreaming(response, imports);
-              return result.then(callback, function(reason) {
-                // We expect the most common failure cause to be a bad MIME type for the binary,
-                // in which case falling back to ArrayBuffer instantiation should work.
-                err(`wasm streaming compile failed: ${reason}`);
-                err("falling back to ArrayBuffer instantiation");
-                return instantiateArrayBuffer(binaryFile, imports, callback);
-              });
-            });
-          }
-          return instantiateArrayBuffer(binaryFile, imports, callback);
-        }
-        function getWasmImports() {
-          // prepare imports
-          return {
-            "env": wasmImports,
-            "wasi_snapshot_preview1": wasmImports,
-            "GOT.mem": new Proxy(wasmImports, GOTHandler),
-            "GOT.func": new Proxy(wasmImports, GOTHandler)
-          };
-        }
-        // Create the wasm instance.
-        // Receives the wasm imports, returns the exports.
-        function createWasm() {
-          var info = getWasmImports();
-          // Load the wasm module and create an instance of using native support in the JS engine.
-          // handle a generated wasm instance, receiving its exports and
-          // performing other necessary setup
-          /** @param {WebAssembly.Module=} module*/ function receiveInstance(instance, module) {
-            wasmExports = instance.exports;
-            wasmExports = relocateExports(wasmExports, 1024);
-            var metadata = getDylinkMetadata(module);
-            if (metadata.neededDynlibs) {
-              dynamicLibraries = metadata.neededDynlibs.concat(dynamicLibraries);
-            }
-            mergeLibSymbols(wasmExports);
-            LDSO.init();
-            loadDylibs();
-            addOnInit(wasmExports["__wasm_call_ctors"]);
-            __RELOC_FUNCS__.push(wasmExports["__wasm_apply_data_relocs"]);
-            removeRunDependency();
-            return wasmExports;
-          }
-          // wait for the pthread pool (if any)
-          addRunDependency();
-          // Prefer streaming instantiation if available.
-          function receiveInstantiationResult(result) {
-            // 'result' is a ResultObject object which has both the module and instance.
-            // receiveInstance() will swap in the exports (to Module.asm) so they can be called
-            receiveInstance(result["instance"], result["module"]);
-          }
-          // User shell pages can write their own Module.instantiateWasm = function(imports, successCallback) callback
-          // to manually instantiate the Wasm module themselves. This allows pages to
-          // run the instantiation parallel to any other async startup actions they are
-          // performing.
-          // Also pthreads and wasm workers initialize the wasm instance through this
-          // path.
-          if (Module["instantiateWasm"]) {
-            try {
-              return Module["instantiateWasm"](info, receiveInstance);
-            } catch (e) {
-              err(`Module.instantiateWasm callback failed with error: ${e}`);
-              return false;
-            }
-          }
-          if (!wasmBinaryFile) wasmBinaryFile = findWasmBinary();
-          instantiateAsync(wasmBinary, wasmBinaryFile, info, receiveInstantiationResult);
-          return {};
-        }
-        // end include: preamble.js
-        /** @constructor */ function ExitStatus(status) {
-          this.name = "ExitStatus";
-          this.message = `Program terminated with exit(${status})`;
-          this.status = status;
-        }
-        var GOT = {};
-        var currentModuleWeakSymbols = new Set([]);
-        var GOTHandler = {
-          get(obj, symName) {
-            var rtn = GOT[symName];
-            if (!rtn) {
-              rtn = GOT[symName] = new WebAssembly.Global({
-                "value": "i32",
-                "mutable": true
-              });
-            }
-            if (!currentModuleWeakSymbols.has(symName)) {
-              // Any non-weak reference to a symbol marks it as `required`, which
-              // enabled `reportUndefinedSymbols` to report undefeind symbol errors
-              // correctly.
-              rtn.required = true;
-            }
-            return rtn;
-          }
-        };
-        var LE_HEAP_LOAD_F32 = byteOffset => HEAP_DATA_VIEW.getFloat32(byteOffset, true);
-        var LE_HEAP_LOAD_F64 = byteOffset => HEAP_DATA_VIEW.getFloat64(byteOffset, true);
-        var LE_HEAP_LOAD_I16 = byteOffset => HEAP_DATA_VIEW.getInt16(byteOffset, true);
-        var LE_HEAP_LOAD_I32 = byteOffset => HEAP_DATA_VIEW.getInt32(byteOffset, true);
-        var LE_HEAP_LOAD_U32 = byteOffset => HEAP_DATA_VIEW.getUint32(byteOffset, true);
-        var LE_HEAP_STORE_F32 = (byteOffset, value) => HEAP_DATA_VIEW.setFloat32(byteOffset, value, true);
-        var LE_HEAP_STORE_F64 = (byteOffset, value) => HEAP_DATA_VIEW.setFloat64(byteOffset, value, true);
-        var LE_HEAP_STORE_I16 = (byteOffset, value) => HEAP_DATA_VIEW.setInt16(byteOffset, value, true);
-        var LE_HEAP_STORE_I32 = (byteOffset, value) => HEAP_DATA_VIEW.setInt32(byteOffset, value, true);
-        var LE_HEAP_STORE_U32 = (byteOffset, value) => HEAP_DATA_VIEW.setUint32(byteOffset, value, true);
-        var callRuntimeCallbacks = callbacks => {
-          while (callbacks.length > 0) {
-            // Pass the module as the first argument.
-            callbacks.shift()(Module);
-          }
-        };
-        var UTF8Decoder = typeof TextDecoder != "undefined" ? new TextDecoder : undefined;
-        /**
-     * Given a pointer 'idx' to a null-terminated UTF8-encoded string in the given
-     * array that contains uint8 values, returns a copy of that string as a
-     * Javascript String object.
-     * heapOrArray is either a regular array, or a JavaScript typed array view.
-     * @param {number} idx
-     * @param {number=} maxBytesToRead
-     * @return {string}
-     */ var UTF8ArrayToString = (heapOrArray, idx, maxBytesToRead) => {
-          var endIdx = idx + maxBytesToRead;
-          var endPtr = idx;
-          // TextDecoder needs to know the byte length in advance, it doesn't stop on
-          // null terminator by itself.  Also, use the length info to avoid running tiny
-          // strings through TextDecoder, since .subarray() allocates garbage.
-          // (As a tiny code save trick, compare endPtr against endIdx using a negation,
-          // so that undefined means Infinity)
-          while (heapOrArray[endPtr] && !(endPtr >= endIdx)) ++endPtr;
-          if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
-            return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
-          }
-          var str = "";
-          // If building with TextDecoder, we have already computed the string length
-          // above, so test loop end condition against that
-          while (idx < endPtr) {
-            // For UTF8 byte structure, see:
-            // http://en.wikipedia.org/wiki/UTF-8#Description
-            // https://www.ietf.org/rfc/rfc2279.txt
-            // https://tools.ietf.org/html/rfc3629
-            var u0 = heapOrArray[idx++];
-            if (!(u0 & 128)) {
-              str += String.fromCharCode(u0);
-              continue;
-            }
-            var u1 = heapOrArray[idx++] & 63;
-            if ((u0 & 224) == 192) {
-              str += String.fromCharCode(((u0 & 31) << 6) | u1);
-              continue;
-            }
-            var u2 = heapOrArray[idx++] & 63;
-            if ((u0 & 240) == 224) {
-              u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
-            } else {
-              u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
-            }
-            if (u0 < 65536) {
-              str += String.fromCharCode(u0);
-            } else {
-              var ch = u0 - 65536;
-              str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
-            }
-          }
-          return str;
-        };
-        var getDylinkMetadata = binary => {
-          var offset = 0;
-          var end = 0;
-          function getU8() {
-            return binary[offset++];
-          }
-          function getLEB() {
-            var ret = 0;
-            var mul = 1;
-            while (1) {
-              var byte = binary[offset++];
-              ret += ((byte & 127) * mul);
-              mul *= 128;
-              if (!(byte & 128)) break;
-            }
-            return ret;
-          }
-          function getString() {
-            var len = getLEB();
-            offset += len;
-            return UTF8ArrayToString(binary, offset - len, len);
-          }
-          /** @param {string=} message */ function failIf(condition, message) {
-            if (condition) throw new Error(message);
-          }
-          var name = "dylink.0";
-          if (binary instanceof WebAssembly.Module) {
-            var dylinkSection = WebAssembly.Module.customSections(binary, name);
-            if (dylinkSection.length === 0) {
-              name = "dylink";
-              dylinkSection = WebAssembly.Module.customSections(binary, name);
-            }
-            failIf(dylinkSection.length === 0, "need dylink section");
-            binary = new Uint8Array(dylinkSection[0]);
-            end = binary.length;
-          } else {
-            var int32View = new Uint32Array(new Uint8Array(binary.subarray(0, 24)).buffer);
-            var magicNumberFound = int32View[0] == 1836278016 || int32View[0] == 6386541;
-            failIf(!magicNumberFound, "need to see wasm magic number");
-            // \0asm
-            // we should see the dylink custom section right after the magic number and wasm version
-            failIf(binary[8] !== 0, "need the dylink section to be first");
-            offset = 9;
-            var section_size = getLEB();
-            //section size
-            end = offset + section_size;
-            name = getString();
-          }
-          var customSection = {
-            neededDynlibs: [],
-            tlsExports: new Set,
-            weakImports: new Set
-          };
-          if (name == "dylink") {
-            customSection.memorySize = getLEB();
-            customSection.memoryAlign = getLEB();
-            customSection.tableSize = getLEB();
-            customSection.tableAlign = getLEB();
-            // shared libraries this module needs. We need to load them first, so that
-            // current module could resolve its imports. (see tools/shared.py
-            // WebAssembly.make_shared_library() for "dylink" section extension format)
-            var neededDynlibsCount = getLEB();
-            for (var i = 0; i < neededDynlibsCount; ++i) {
-              var libname = getString();
-              customSection.neededDynlibs.push(libname);
-            }
-          } else {
-            failIf(name !== "dylink.0");
-            var WASM_DYLINK_MEM_INFO = 1;
-            var WASM_DYLINK_NEEDED = 2;
-            var WASM_DYLINK_EXPORT_INFO = 3;
-            var WASM_DYLINK_IMPORT_INFO = 4;
-            var WASM_SYMBOL_TLS = 256;
-            var WASM_SYMBOL_BINDING_MASK = 3;
-            var WASM_SYMBOL_BINDING_WEAK = 1;
-            while (offset < end) {
-              var subsectionType = getU8();
-              var subsectionSize = getLEB();
-              if (subsectionType === WASM_DYLINK_MEM_INFO) {
-                customSection.memorySize = getLEB();
-                customSection.memoryAlign = getLEB();
-                customSection.tableSize = getLEB();
-                customSection.tableAlign = getLEB();
-              } else if (subsectionType === WASM_DYLINK_NEEDED) {
-                var neededDynlibsCount = getLEB();
-                for (var i = 0; i < neededDynlibsCount; ++i) {
-                  libname = getString();
-                  customSection.neededDynlibs.push(libname);
-                }
-              } else if (subsectionType === WASM_DYLINK_EXPORT_INFO) {
-                var count = getLEB();
-                while (count--) {
-                  var symname = getString();
-                  var flags = getLEB();
-                  if (flags & WASM_SYMBOL_TLS) {
-                    customSection.tlsExports.add(symname);
-                  }
-                }
-              } else if (subsectionType === WASM_DYLINK_IMPORT_INFO) {
-                var count = getLEB();
-                while (count--) {
-                  getString();
-                  var symname = getString();
-                  var flags = getLEB();
-                  if ((flags & WASM_SYMBOL_BINDING_MASK) == WASM_SYMBOL_BINDING_WEAK) {
-                    customSection.weakImports.add(symname);
-                  }
-                }
-              } else {
-                // unknown subsection
-                offset += subsectionSize;
-              }
-            }
-          }
-          return customSection;
-        };
-        /**
-     * @param {number} ptr
-     * @param {string} type
-     */ function getValue(ptr, type = "i8") {
-          if (type.endsWith("*")) type = "*";
-          switch (type) {
-           case "i1":
-            return HEAP8[ptr];
-
-           case "i8":
-            return HEAP8[ptr];
-
-           case "i16":
-            return LE_HEAP_LOAD_I16(((ptr) >> 1) * 2);
-
-           case "i32":
-            return LE_HEAP_LOAD_I32(((ptr) >> 2) * 4);
-
-           case "i64":
-            abort("to do getValue(i64) use WASM_BIGINT");
-
-           case "float":
-            return LE_HEAP_LOAD_F32(((ptr) >> 2) * 4);
-
-           case "double":
-            return LE_HEAP_LOAD_F64(((ptr) >> 3) * 8);
-
-           case "*":
-            return LE_HEAP_LOAD_U32(((ptr) >> 2) * 4);
-
-           default:
-            abort(`invalid type for getValue: ${type}`);
-          }
-        }
-        var newDSO = (name, handle, syms) => {
-          var dso = {
-            refcount: Infinity,
-            name: name,
-            exports: syms,
-            global: true
-          };
-          LDSO.loadedLibsByName[name] = dso;
-          if (handle != undefined) {
-            LDSO.loadedLibsByHandle[handle] = dso;
-          }
-          return dso;
-        };
-        var LDSO = {
-          loadedLibsByName: {},
-          loadedLibsByHandle: {},
-          init() {
-            newDSO("__main__", 0, wasmImports);
-          }
-        };
-        var ___heap_base = 78112;
-        var zeroMemory = (address, size) => {
-          HEAPU8.fill(0, address, address + size);
-          return address;
-        };
-        var alignMemory = (size, alignment) => Math.ceil(size / alignment) * alignment;
-        var getMemory = size => {
-          // After the runtime is initialized, we must only use sbrk() normally.
-          if (runtimeInitialized) {
-            // Currently we don't support freeing of static data when modules are
-            // unloaded via dlclose.  This function is tagged as `noleakcheck` to
-            // avoid having this reported as leak.
-            return zeroMemory(_malloc(size), size);
-          }
-          var ret = ___heap_base;
-          // Keep __heap_base stack aligned.
-          var end = ret + alignMemory(size, 16);
-          ___heap_base = end;
-          GOT["__heap_base"].value = end;
-          return ret;
-        };
-        var isInternalSym = symName => [ "__cpp_exception", "__c_longjmp", "__wasm_apply_data_relocs", "__dso_handle", "__tls_size", "__tls_align", "__set_stack_limits", "_emscripten_tls_init", "__wasm_init_tls", "__wasm_call_ctors", "__start_em_asm", "__stop_em_asm", "__start_em_js", "__stop_em_js" ].includes(symName) || symName.startsWith("__em_js__");
-        var uleb128Encode = (n, target) => {
-          if (n < 128) {
-            target.push(n);
-          } else {
-            target.push((n % 128) | 128, n >> 7);
-          }
-        };
-        var sigToWasmTypes = sig => {
-          var typeNames = {
-            "i": "i32",
-            "j": "i64",
-            "f": "f32",
-            "d": "f64",
-            "e": "externref",
-            "p": "i32"
-          };
-          var type = {
-            parameters: [],
-            results: sig[0] == "v" ? [] : [ typeNames[sig[0]] ]
-          };
-          for (var i = 1; i < sig.length; ++i) {
-            type.parameters.push(typeNames[sig[i]]);
-          }
-          return type;
-        };
-        var generateFuncType = (sig, target) => {
-          var sigRet = sig.slice(0, 1);
-          var sigParam = sig.slice(1);
-          var typeCodes = {
-            "i": 127,
-            // i32
-            "p": 127,
-            // i32
-            "j": 126,
-            // i64
-            "f": 125,
-            // f32
-            "d": 124,
-            // f64
-            "e": 111
-          };
-          // Parameters, length + signatures
-          target.push(96);
-          /* form: func */ uleb128Encode(sigParam.length, target);
-          for (var i = 0; i < sigParam.length; ++i) {
-            target.push(typeCodes[sigParam[i]]);
-          }
-          // Return values, length + signatures
-          // With no multi-return in MVP, either 0 (void) or 1 (anything else)
-          if (sigRet == "v") {
-            target.push(0);
-          } else {
-            target.push(1, typeCodes[sigRet]);
-          }
-        };
-        var convertJsFunctionToWasm = (func, sig) => {
-          // If the type reflection proposal is available, use the new
-          // "WebAssembly.Function" constructor.
-          // Otherwise, construct a minimal wasm module importing the JS function and
-          // re-exporting it.
-          if (typeof WebAssembly.Function == "function") {
-            return new WebAssembly.Function(sigToWasmTypes(sig), func);
-          }
-          // The module is static, with the exception of the type section, which is
-          // generated based on the signature passed in.
-          var typeSectionBody = [ 1 ];
-          // count: 1
-          generateFuncType(sig, typeSectionBody);
-          // Rest of the module is static
-          var bytes = [ 0, 97, 115, 109, // magic ("\0asm")
-          1, 0, 0, 0, // version: 1
-          1 ];
-          // Write the overall length of the type section followed by the body
-          uleb128Encode(typeSectionBody.length, bytes);
-          bytes.push(...typeSectionBody);
-          // The rest of the module is static
-          bytes.push(2, 7, // import section
-          // (import "e" "f" (func 0 (type 0)))
-          1, 1, 101, 1, 102, 0, 0, 7, 5, // export section
-          // (export "f" (func 0 (type 0)))
-          1, 1, 102, 0, 0);
-          // We can compile this wasm module synchronously because it is very small.
-          // This accepts an import (at "e.f"), that it reroutes to an export (at "f")
-          var module = new WebAssembly.Module(new Uint8Array(bytes));
-          var instance = new WebAssembly.Instance(module, {
-            "e": {
-              "f": func
-            }
-          });
-          var wrappedFunc = instance.exports["f"];
-          return wrappedFunc;
-        };
-        var wasmTableMirror = [];
-        /** @type {WebAssembly.Table} */ var wasmTable = new WebAssembly.Table({
-          "initial": 28,
-          "element": "anyfunc"
+        var response = await fetch(url, {
+          credentials: "same-origin"
         });
-        var getWasmTableEntry = funcPtr => {
-          var func = wasmTableMirror[funcPtr];
-          if (!func) {
-            if (funcPtr >= wasmTableMirror.length) wasmTableMirror.length = funcPtr + 1;
-            wasmTableMirror[funcPtr] = func = wasmTable.get(funcPtr);
-          }
-          return func;
-        };
-        var updateTableMap = (offset, count) => {
-          if (functionsInTableMap) {
-            for (var i = offset; i < offset + count; i++) {
-              var item = getWasmTableEntry(i);
-              // Ignore null values.
-              if (item) {
-                functionsInTableMap.set(item, i);
-              }
-            }
-          }
-        };
-        var functionsInTableMap;
-        var getFunctionAddress = func => {
-          // First, create the map if this is the first use.
-          if (!functionsInTableMap) {
-            functionsInTableMap = new WeakMap;
-            updateTableMap(0, wasmTable.length);
-          }
-          return functionsInTableMap.get(func) || 0;
-        };
-        var freeTableIndexes = [];
-        var getEmptyTableSlot = () => {
-          // Reuse a free index if there is one, otherwise grow.
-          if (freeTableIndexes.length) {
-            return freeTableIndexes.pop();
-          }
-          // Grow the table
-          try {
-            wasmTable.grow(1);
-          } catch (err) {
-            if (!(err instanceof RangeError)) {
-              throw err;
-            }
-            throw "Unable to grow wasm table. Set ALLOW_TABLE_GROWTH.";
-          }
-          return wasmTable.length - 1;
-        };
-        var setWasmTableEntry = (idx, func) => {
-          wasmTable.set(idx, func);
-          // With ABORT_ON_WASM_EXCEPTIONS wasmTable.get is overridden to return wrapped
-          // functions so we need to call it here to retrieve the potential wrapper correctly
-          // instead of just storing 'func' directly into wasmTableMirror
-          wasmTableMirror[idx] = wasmTable.get(idx);
-        };
-        /** @param {string=} sig */ var addFunction = (func, sig) => {
-          // Check if the function is already in the table, to ensure each function
-          // gets a unique index.
-          var rtn = getFunctionAddress(func);
-          if (rtn) {
-            return rtn;
-          }
-          // It's not in the table, add it now.
-          var ret = getEmptyTableSlot();
-          // Set the new value.
-          try {
-            // Attempting to call this with JS function will cause of table.set() to fail
-            setWasmTableEntry(ret, func);
-          } catch (err) {
-            if (!(err instanceof TypeError)) {
-              throw err;
-            }
-            var wrapped = convertJsFunctionToWasm(func, sig);
-            setWasmTableEntry(ret, wrapped);
-          }
-          functionsInTableMap.set(func, ret);
-          return ret;
-        };
-        var updateGOT = (exports, replace) => {
-          for (var symName in exports) {
-            if (isInternalSym(symName)) {
-              continue;
-            }
-            var value = exports[symName];
-            if (symName.startsWith("orig$")) {
-              symName = symName.split("$")[1];
-              replace = true;
-            }
-            GOT[symName] ||= new WebAssembly.Global({
-              "value": "i32",
-              "mutable": true
-            });
-            if (replace || GOT[symName].value == 0) {
-              if (typeof value == "function") {
-                GOT[symName].value = addFunction(value);
-              } else if (typeof value == "number") {
-                GOT[symName].value = value;
-              } else {
-                err(`unhandled export type for '${symName}': ${typeof value}`);
-              }
-            }
-          }
-        };
-        /** @param {boolean=} replace */ var relocateExports = (exports, memoryBase, replace) => {
-          var relocated = {};
-          for (var e in exports) {
-            var value = exports[e];
-            if (typeof value == "object") {
-              // a breaking change in the wasm spec, globals are now objects
-              // https://github.com/WebAssembly/mutable-global/issues/1
-              value = value.value;
-            }
-            if (typeof value == "number") {
-              value += memoryBase;
-            }
-            relocated[e] = value;
-          }
-          updateGOT(relocated, replace);
-          return relocated;
-        };
-        var isSymbolDefined = symName => {
-          // Ignore 'stub' symbols that are auto-generated as part of the original
-          // `wasmImports` used to instantiate the main module.
-          var existing = wasmImports[symName];
-          if (!existing || existing.stub) {
-            return false;
-          }
-          return true;
-        };
-        var dynCallLegacy = (sig, ptr, args) => {
-          sig = sig.replace(/p/g, "i");
-          var f = Module["dynCall_" + sig];
-          return f(ptr, ...args);
-        };
-        var dynCall = (sig, ptr, args = []) => {
-          // Without WASM_BIGINT support we cannot directly call function with i64 as
-          // part of their signature, so we rely on the dynCall functions generated by
-          // wasm-emscripten-finalize
-          if (sig.includes("j")) {
-            return dynCallLegacy(sig, ptr, args);
-          }
-          var rtn = getWasmTableEntry(ptr)(...args);
-          return rtn;
-        };
-        var stackSave = () => _emscripten_stack_get_current();
-        var stackRestore = val => __emscripten_stack_restore(val);
-        var createInvokeFunction = sig => (ptr, ...args) => {
-          var sp = stackSave();
-          try {
-            return dynCall(sig, ptr, args);
-          } catch (e) {
-            stackRestore(sp);
-            // Create a try-catch guard that rethrows the Emscripten EH exception.
-            // Exceptions thrown from C++ will be a pointer (number) and longjmp
-            // will throw the number Infinity. Use the compact and fast "e !== e+0"
-            // test to check if e was not a Number.
-            if (e !== e + 0) throw e;
-            _setThrew(1, 0);
-          }
-        };
-        var resolveGlobalSymbol = (symName, direct = false) => {
-          var sym;
-          // First look for the orig$ symbol which is the symbol without i64
-          // legalization performed.
-          if (direct && ("orig$" + symName in wasmImports)) {
-            symName = "orig$" + symName;
-          }
-          if (isSymbolDefined(symName)) {
-            sym = wasmImports[symName];
-          } else // Asm.js-style exception handling: invoke wrapper generation
-          if (symName.startsWith("invoke_")) {
-            // Create (and cache) new invoke_ functions on demand.
-            sym = wasmImports[symName] = createInvokeFunction(symName.split("_")[1]);
-          }
-          return {
-            sym: sym,
-            name: symName
-          };
-        };
-        /**
-     * Given a pointer 'ptr' to a null-terminated UTF8-encoded string in the
-     * emscripten HEAP, returns a copy of that string as a Javascript String object.
-     *
-     * @param {number} ptr
-     * @param {number=} maxBytesToRead - An optional length that specifies the
-     *   maximum number of bytes to read. You can omit this parameter to scan the
-     *   string until the first 0 byte. If maxBytesToRead is passed, and the string
-     *   at [ptr, ptr+maxBytesToReadr[ contains a null byte in the middle, then the
-     *   string will cut short at that byte index (i.e. maxBytesToRead will not
-     *   produce a string of exact length [ptr, ptr+maxBytesToRead[) N.B. mixing
-     *   frequent uses of UTF8ToString() with and without maxBytesToRead may throw
-     *   JS JIT optimizations off, so it is worth to consider consistently using one
-     * @return {string}
-     */ var UTF8ToString = (ptr, maxBytesToRead) => ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead) : "";
-        /**
-      * @param {string=} libName
-      * @param {Object=} localScope
-      * @param {number=} handle
-      */ var loadWebAssemblyModule = (binary, flags, libName, localScope, handle) => {
-          var metadata = getDylinkMetadata(binary);
-          currentModuleWeakSymbols = metadata.weakImports;
-          // loadModule loads the wasm module after all its dependencies have been loaded.
-          // can be called both sync/async.
-          function loadModule() {
-            // The first thread to load a given module needs to allocate the static
-            // table and memory regions.  Later threads re-use the same table region
-            // and can ignore the memory region (since memory is shared between
-            // threads already).
-            // If `handle` is specified than it is assumed that the calling thread has
-            // exclusive access to it for the duration of this function.  See the
-            // locking in `dynlink.c`.
-            var firstLoad = !handle || !HEAP8[(handle) + (8)];
-            if (firstLoad) {
-              // alignments are powers of 2
-              var memAlign = Math.pow(2, metadata.memoryAlign);
-              // prepare memory
-              var memoryBase = metadata.memorySize ? alignMemory(getMemory(metadata.memorySize + memAlign), memAlign) : 0;
-              // TODO: add to cleanups
-              var tableBase = metadata.tableSize ? wasmTable.length : 0;
-              if (handle) {
-                HEAP8[(handle) + (8)] = 1;
-                LE_HEAP_STORE_U32((((handle) + (12)) >> 2) * 4, memoryBase);
-                LE_HEAP_STORE_I32((((handle) + (16)) >> 2) * 4, metadata.memorySize);
-                LE_HEAP_STORE_U32((((handle) + (20)) >> 2) * 4, tableBase);
-                LE_HEAP_STORE_I32((((handle) + (24)) >> 2) * 4, metadata.tableSize);
-              }
-            } else {
-              memoryBase = LE_HEAP_LOAD_U32((((handle) + (12)) >> 2) * 4);
-              tableBase = LE_HEAP_LOAD_U32((((handle) + (20)) >> 2) * 4);
-            }
-            var tableGrowthNeeded = tableBase + metadata.tableSize - wasmTable.length;
-            if (tableGrowthNeeded > 0) {
-              wasmTable.grow(tableGrowthNeeded);
-            }
-            // This is the export map that we ultimately return.  We declare it here
-            // so it can be used within resolveSymbol.  We resolve symbols against
-            // this local symbol map in the case there they are not present on the
-            // global Module object.  We need this fallback because Modules sometime
-            // need to import their own symbols
-            var moduleExports;
-            function resolveSymbol(sym) {
-              var resolved = resolveGlobalSymbol(sym).sym;
-              if (!resolved && localScope) {
-                resolved = localScope[sym];
-              }
-              if (!resolved) {
-                resolved = moduleExports[sym];
-              }
-              return resolved;
-            }
-            // TODO kill ↓↓↓ (except "symbols local to this module", it will likely be
-            // not needed if we require that if A wants symbols from B it has to link
-            // to B explicitly: similarly to -Wl,--no-undefined)
-            // wasm dynamic libraries are pure wasm, so they cannot assist in
-            // their own loading. When side module A wants to import something
-            // provided by a side module B that is loaded later, we need to
-            // add a layer of indirection, but worse, we can't even tell what
-            // to add the indirection for, without inspecting what A's imports
-            // are. To do that here, we use a JS proxy (another option would
-            // be to inspect the binary directly).
-            var proxyHandler = {
-              get(stubs, prop) {
-                // symbols that should be local to this module
-                switch (prop) {
-                 case "__memory_base":
-                  return memoryBase;
-
-                 case "__table_base":
-                  return tableBase;
-                }
-                if (prop in wasmImports && !wasmImports[prop].stub) {
-                  // No stub needed, symbol already exists in symbol table
-                  return wasmImports[prop];
-                }
-                // Return a stub function that will resolve the symbol
-                // when first called.
-                if (!(prop in stubs)) {
-                  var resolved;
-                  stubs[prop] = (...args) => {
-                    resolved ||= resolveSymbol(prop);
-                    return resolved(...args);
-                  };
-                }
-                return stubs[prop];
-              }
-            };
-            var proxy = new Proxy({}, proxyHandler);
-            var info = {
-              "GOT.mem": new Proxy({}, GOTHandler),
-              "GOT.func": new Proxy({}, GOTHandler),
-              "env": proxy,
-              "wasi_snapshot_preview1": proxy
-            };
-            function postInstantiation(module, instance) {
-              // add new entries to functionsInTableMap
-              updateTableMap(tableBase, metadata.tableSize);
-              moduleExports = relocateExports(instance.exports, memoryBase);
-              if (!flags.allowUndefined) {
-                reportUndefinedSymbols();
-              }
-              function addEmAsm(addr, body) {
-                var args = [];
-                var arity = 0;
-                for (;arity < 16; arity++) {
-                  if (body.indexOf("$" + arity) != -1) {
-                    args.push("$" + arity);
-                  } else {
-                    break;
-                  }
-                }
-                args = args.join(",");
-                var func = `(${args}) => { ${body} };`;
-                eval(func);
-              }
-              // Add any EM_ASM function that exist in the side module
-              if ("__start_em_asm" in moduleExports) {
-                var start = moduleExports["__start_em_asm"];
-                var stop = moduleExports["__stop_em_asm"];
-                while (start < stop) {
-                  var jsString = UTF8ToString(start);
-                  addEmAsm(start, jsString);
-                  start = HEAPU8.indexOf(0, start) + 1;
-                }
-              }
-              function addEmJs(name, cSig, body) {
-                // The signature here is a C signature (e.g. "(int foo, char* bar)").
-                // See `create_em_js` in emcc.py` for the build-time version of this
-                // code.
-                var jsArgs = [];
-                cSig = cSig.slice(1, -1);
-                if (cSig != "void") {
-                  cSig = cSig.split(",");
-                  for (var i in cSig) {
-                    var jsArg = cSig[i].split(" ").pop();
-                    jsArgs.push(jsArg.replace("*", ""));
-                  }
-                }
-                var func = `(${jsArgs}) => ${body};`;
-                moduleExports[name] = eval(func);
-              }
-              for (var name in moduleExports) {
-                if (name.startsWith("__em_js__")) {
-                  var start = moduleExports[name];
-                  var jsString = UTF8ToString(start);
-                  // EM_JS strings are stored in the data section in the form
-                  // SIG<::>BODY.
-                  var parts = jsString.split("<::>");
-                  addEmJs(name.replace("__em_js__", ""), parts[0], parts[1]);
-                  delete moduleExports[name];
-                }
-              }
-              // initialize the module
-              var applyRelocs = moduleExports["__wasm_apply_data_relocs"];
-              if (applyRelocs) {
-                if (runtimeInitialized) {
-                  applyRelocs();
-                } else {
-                  __RELOC_FUNCS__.push(applyRelocs);
-                }
-              }
-              var init = moduleExports["__wasm_call_ctors"];
-              if (init) {
-                if (runtimeInitialized) {
-                  init();
-                } else {
-                  // we aren't ready to run compiled code yet
-                  __ATINIT__.push(init);
-                }
-              }
-              return moduleExports;
-            }
-            if (flags.loadAsync) {
-              if (binary instanceof WebAssembly.Module) {
-                var instance = new WebAssembly.Instance(binary, info);
-                return Promise.resolve(postInstantiation(binary, instance));
-              }
-              return WebAssembly.instantiate(binary, info).then(result => postInstantiation(result.module, result.instance));
-            }
-            var module = binary instanceof WebAssembly.Module ? binary : new WebAssembly.Module(binary);
-            var instance = new WebAssembly.Instance(module, info);
-            return postInstantiation(module, instance);
-          }
-          // now load needed libraries and the module itself.
-          if (flags.loadAsync) {
-            return metadata.neededDynlibs.reduce((chain, dynNeeded) => chain.then(() => loadDynamicLibrary(dynNeeded, flags, localScope)), Promise.resolve()).then(loadModule);
-          }
-          metadata.neededDynlibs.forEach(needed => loadDynamicLibrary(needed, flags, localScope));
-          return loadModule();
-        };
-        var mergeLibSymbols = (exports, libName) => {
-          // add symbols into global namespace TODO: weak linking etc.
-          for (var [sym, exp] of Object.entries(exports)) {
-            // When RTLD_GLOBAL is enabled, the symbols defined by this shared object
-            // will be made available for symbol resolution of subsequently loaded
-            // shared objects.
-            // We should copy the symbols (which include methods and variables) from
-            // SIDE_MODULE to MAIN_MODULE.
-            const setImport = target => {
-              if (!isSymbolDefined(target)) {
-                wasmImports[target] = exp;
-              }
-            };
-            setImport(sym);
-            // Special case for handling of main symbol:  If a side module exports
-            // `main` that also acts a definition for `__main_argc_argv` and vice
-            // versa.
-            const main_alias = "__main_argc_argv";
-            if (sym == "main") {
-              setImport(main_alias);
-            }
-            if (sym == main_alias) {
-              setImport("main");
-            }
-            if (sym.startsWith("dynCall_") && !Module.hasOwnProperty(sym)) {
-              Module[sym] = exp;
-            }
-          }
-        };
-        /** @param {boolean=} noRunDep */ var asyncLoad = (url, onload, onerror, noRunDep) => {
-          var dep = !noRunDep ? getUniqueRunDependency(`al ${url}`) : "";
-          readAsync(url).then(arrayBuffer => {
-            onload(new Uint8Array(arrayBuffer));
-            if (dep) removeRunDependency();
-          }, err => {
-            if (onerror) {
-              onerror();
-            } else {
-              throw `Loading data file "${url}" failed.`;
-            }
-          });
-          if (dep) addRunDependency();
-        };
-        /**
-       * @param {number=} handle
-       * @param {Object=} localScope
-       */ function loadDynamicLibrary(libName, flags = {
-          global: true,
-          nodelete: true
-        }, localScope, handle) {
-          // when loadDynamicLibrary did not have flags, libraries were loaded
-          // globally & permanently
-          var dso = LDSO.loadedLibsByName[libName];
-          if (dso) {
-            // the library is being loaded or has been loaded already.
-            if (!flags.global) {
-              if (localScope) {
-                Object.assign(localScope, dso.exports);
-              }
-            } else if (!dso.global) {
-              // The library was previously loaded only locally but not
-              // we have a request with global=true.
-              dso.global = true;
-              mergeLibSymbols(dso.exports);
-            }
-            // same for "nodelete"
-            if (flags.nodelete && dso.refcount !== Infinity) {
-              dso.refcount = Infinity;
-            }
-            dso.refcount++;
-            if (handle) {
-              LDSO.loadedLibsByHandle[handle] = dso;
-            }
-            return flags.loadAsync ? Promise.resolve(true) : true;
-          }
-          // allocate new DSO
-          dso = newDSO(libName, handle, "loading");
-          dso.refcount = flags.nodelete ? Infinity : 1;
-          dso.global = flags.global;
-          // libName -> libData
-          function loadLibData() {
-            // for wasm, we can use fetch for async, but for fs mode we can only imitate it
-            if (handle) {
-              var data = LE_HEAP_LOAD_U32((((handle) + (28)) >> 2) * 4);
-              var dataSize = LE_HEAP_LOAD_U32((((handle) + (32)) >> 2) * 4);
-              if (data && dataSize) {
-                var libData = HEAP8.slice(data, data + dataSize);
-                return flags.loadAsync ? Promise.resolve(libData) : libData;
-              }
-            }
-            var libFile = locateFile(libName);
-            if (flags.loadAsync) {
-              return new Promise(function(resolve, reject) {
-                asyncLoad(libFile, resolve, reject);
-              });
-            }
-            // load the binary synchronously
-            if (!readBinary) {
-              throw new Error(`${libFile}: file not found, and synchronous loading of external files is not available`);
-            }
-            return readBinary(libFile);
-          }
-          // libName -> exports
-          function getExports() {
-            // module not preloaded - load lib data and create new module from it
-            if (flags.loadAsync) {
-              return loadLibData().then(libData => loadWebAssemblyModule(libData, flags, libName, localScope, handle));
-            }
-            return loadWebAssemblyModule(loadLibData(), flags, libName, localScope, handle);
-          }
-          // module for lib is loaded - update the dso & global namespace
-          function moduleLoaded(exports) {
-            if (dso.global) {
-              mergeLibSymbols(exports);
-            } else if (localScope) {
-              Object.assign(localScope, exports);
-            }
-            dso.exports = exports;
-          }
-          if (flags.loadAsync) {
-            return getExports().then(exports => {
-              moduleLoaded(exports);
-              return true;
-            });
-          }
-          moduleLoaded(getExports());
-          return true;
+        if (response.ok) {
+          return response.arrayBuffer();
         }
-        var reportUndefinedSymbols = () => {
-          for (var [symName, entry] of Object.entries(GOT)) {
-            if (entry.value == 0) {
-              var value = resolveGlobalSymbol(symName, true).sym;
-              if (!value && !entry.required) {
-                // Ignore undefined symbols that are imported as weak.
-                continue;
-              }
-              if (typeof value == "function") {
-                /** @suppress {checkTypes} */ entry.value = addFunction(value, value.sig);
-              } else if (typeof value == "number") {
-                entry.value = value;
-              } else {
-                throw new Error(`bad export type for '${symName}': ${typeof value}`);
-              }
-            }
-          }
-        };
-        var loadDylibs = () => {
-          if (!dynamicLibraries.length) {
-            reportUndefinedSymbols();
-            return;
-          }
-          // Load binaries asynchronously
-          addRunDependency();
-          dynamicLibraries.reduce((chain, lib) => chain.then(() => loadDynamicLibrary(lib, {
-            loadAsync: true,
-            global: true,
-            nodelete: true,
-            allowUndefined: true
-          })), Promise.resolve()).then(() => {
-            // we got them all, wonderful
-            reportUndefinedSymbols();
-            removeRunDependency();
-          });
-        };
-        var noExitRuntime = Module["noExitRuntime"] || true;
-        /**
-     * @param {number} ptr
-     * @param {number} value
-     * @param {string} type
-     */ function setValue(ptr, value, type = "i8") {
-          if (type.endsWith("*")) type = "*";
-          switch (type) {
-           case "i1":
-            HEAP8[ptr] = value;
-            break;
-
-           case "i8":
-            HEAP8[ptr] = value;
-            break;
-
-           case "i16":
-            LE_HEAP_STORE_I16(((ptr) >> 1) * 2, value);
-            break;
-
-           case "i32":
-            LE_HEAP_STORE_I32(((ptr) >> 2) * 4, value);
-            break;
-
-           case "i64":
-            abort("to do setValue(i64) use WASM_BIGINT");
-
-           case "float":
-            LE_HEAP_STORE_F32(((ptr) >> 2) * 4, value);
-            break;
-
-           case "double":
-            LE_HEAP_STORE_F64(((ptr) >> 3) * 8, value);
-            break;
-
-           case "*":
-            LE_HEAP_STORE_U32(((ptr) >> 2) * 4, value);
-            break;
-
-           default:
-            abort(`invalid type for setValue: ${type}`);
-          }
-        }
-        var ___memory_base = new WebAssembly.Global({
-          "value": "i32",
-          "mutable": false
-        }, 1024);
-        var ___stack_pointer = new WebAssembly.Global({
+        throw new Error(response.status + " : " + response.url);
+      }, "readAsync");
+    }
+  } else ;
+  var out = console.log.bind(console);
+  var err = console.error.bind(console);
+  var dynamicLibraries = [];
+  var wasmBinary;
+  var ABORT = false;
+  var EXITSTATUS;
+  var isFileURI = /* @__PURE__ */ __name((filename) => filename.startsWith("file://"), "isFileURI");
+  var readyPromiseResolve, readyPromiseReject;
+  var wasmMemory;
+  var HEAP8, HEAPU8, HEAPU16, HEAPU32;
+  var HEAP_DATA_VIEW;
+  var runtimeInitialized = false;
+  function updateMemoryViews() {
+    var b = wasmMemory.buffer;
+    Module["HEAP8"] = HEAP8 = new Int8Array(b);
+    Module["HEAP16"] = new Int16Array(b);
+    Module["HEAPU8"] = HEAPU8 = new Uint8Array(b);
+    Module["HEAPU16"] = HEAPU16 = new Uint16Array(b);
+    Module["HEAP32"] = new Int32Array(b);
+    Module["HEAPU32"] = HEAPU32 = new Uint32Array(b);
+    Module["HEAPF32"] = new Float32Array(b);
+    Module["HEAPF64"] = new Float64Array(b);
+    Module["HEAP64"] = new BigInt64Array(b);
+    Module["HEAPU64"] = new BigUint64Array(b);
+    Module["HEAP_DATA_VIEW"] = HEAP_DATA_VIEW = new DataView(b);
+    LE_HEAP_UPDATE();
+  }
+  __name(updateMemoryViews, "updateMemoryViews");
+  function initMemory() {
+    if (Module["wasmMemory"]) {
+      wasmMemory = Module["wasmMemory"];
+    } else {
+      var INITIAL_MEMORY = Module["INITIAL_MEMORY"] || 33554432;
+      wasmMemory = new WebAssembly.Memory({
+        "initial": INITIAL_MEMORY / 65536,
+        // In theory we should not need to emit the maximum if we want "unlimited"
+        // or 4GB of memory, but VMs error on that atm, see
+        // https://github.com/emscripten-core/emscripten/issues/14130
+        // And in the pthreads case we definitely need to emit a maximum. So
+        // always emit one.
+        "maximum": 32768
+      });
+    }
+    updateMemoryViews();
+  }
+  __name(initMemory, "initMemory");
+  var __RELOC_FUNCS__ = [];
+  function preRun() {
+    if (Module["preRun"]) {
+      if (typeof Module["preRun"] == "function") Module["preRun"] = [Module["preRun"]];
+      while (Module["preRun"].length) {
+        addOnPreRun(Module["preRun"].shift());
+      }
+    }
+    callRuntimeCallbacks(onPreRuns);
+  }
+  __name(preRun, "preRun");
+  function initRuntime() {
+    runtimeInitialized = true;
+    callRuntimeCallbacks(__RELOC_FUNCS__);
+    wasmExports["__wasm_call_ctors"]();
+    callRuntimeCallbacks(onPostCtors);
+  }
+  __name(initRuntime, "initRuntime");
+  function preMain() {
+  }
+  __name(preMain, "preMain");
+  function postRun() {
+    if (Module["postRun"]) {
+      if (typeof Module["postRun"] == "function") Module["postRun"] = [Module["postRun"]];
+      while (Module["postRun"].length) {
+        addOnPostRun(Module["postRun"].shift());
+      }
+    }
+    callRuntimeCallbacks(onPostRuns);
+  }
+  __name(postRun, "postRun");
+  function abort(what) {
+    Module["onAbort"]?.(what);
+    what = "Aborted(" + what + ")";
+    err(what);
+    ABORT = true;
+    what += ". Build with -sASSERTIONS for more info.";
+    var e = new WebAssembly.RuntimeError(what);
+    readyPromiseReject?.(e);
+    throw e;
+  }
+  __name(abort, "abort");
+  var wasmBinaryFile;
+  function findWasmBinary() {
+    if (Module["locateFile"]) {
+      return locateFile("web-tree-sitter.wasm");
+    }
+    return new URL(new URL('assets/web-tree-sitter-3ad986ea.wasm', import.meta.url).href, import.meta.url).href;
+  }
+  __name(findWasmBinary, "findWasmBinary");
+  function getBinarySync(file) {
+    if (file == wasmBinaryFile && wasmBinary) {
+      return new Uint8Array(wasmBinary);
+    }
+    if (readBinary) {
+      return readBinary(file);
+    }
+    throw "both async and sync fetching of the wasm failed";
+  }
+  __name(getBinarySync, "getBinarySync");
+  async function getWasmBinary(binaryFile) {
+    if (!wasmBinary) {
+      try {
+        var response = await readAsync(binaryFile);
+        return new Uint8Array(response);
+      } catch {
+      }
+    }
+    return getBinarySync(binaryFile);
+  }
+  __name(getWasmBinary, "getWasmBinary");
+  async function instantiateArrayBuffer(binaryFile, imports) {
+    try {
+      var binary2 = await getWasmBinary(binaryFile);
+      var instance2 = await WebAssembly.instantiate(binary2, imports);
+      return instance2;
+    } catch (reason) {
+      err(`failed to asynchronously prepare wasm: ${reason}`);
+      abort(reason);
+    }
+  }
+  __name(instantiateArrayBuffer, "instantiateArrayBuffer");
+  async function instantiateAsync(binary2, binaryFile, imports) {
+    if (!binary2 && !isFileURI(binaryFile) && !ENVIRONMENT_IS_NODE) {
+      try {
+        var response = fetch(binaryFile, {
+          credentials: "same-origin"
+        });
+        var instantiationResult = await WebAssembly.instantiateStreaming(response, imports);
+        return instantiationResult;
+      } catch (reason) {
+        err(`wasm streaming compile failed: ${reason}`);
+        err("falling back to ArrayBuffer instantiation");
+      }
+    }
+    return instantiateArrayBuffer(binaryFile, imports);
+  }
+  __name(instantiateAsync, "instantiateAsync");
+  function getWasmImports() {
+    return {
+      "env": wasmImports,
+      "wasi_snapshot_preview1": wasmImports,
+      "GOT.mem": new Proxy(wasmImports, GOTHandler),
+      "GOT.func": new Proxy(wasmImports, GOTHandler)
+    };
+  }
+  __name(getWasmImports, "getWasmImports");
+  async function createWasm() {
+    function receiveInstance(instance2, module2) {
+      wasmExports = instance2.exports;
+      wasmExports = relocateExports(wasmExports, 1024);
+      var metadata2 = getDylinkMetadata(module2);
+      if (metadata2.neededDynlibs) {
+        dynamicLibraries = metadata2.neededDynlibs.concat(dynamicLibraries);
+      }
+      mergeLibSymbols(wasmExports, "main");
+      LDSO.init();
+      loadDylibs();
+      __RELOC_FUNCS__.push(wasmExports["__wasm_apply_data_relocs"]);
+      assignWasmExports(wasmExports);
+      return wasmExports;
+    }
+    __name(receiveInstance, "receiveInstance");
+    function receiveInstantiationResult(result2) {
+      return receiveInstance(result2["instance"], result2["module"]);
+    }
+    __name(receiveInstantiationResult, "receiveInstantiationResult");
+    var info2 = getWasmImports();
+    if (Module["instantiateWasm"]) {
+      return new Promise((resolve, reject) => {
+        Module["instantiateWasm"](info2, (mod, inst) => {
+          resolve(receiveInstance(mod, inst));
+        });
+      });
+    }
+    wasmBinaryFile ??= findWasmBinary();
+    var result = await instantiateAsync(wasmBinary, wasmBinaryFile, info2);
+    var exports = receiveInstantiationResult(result);
+    return exports;
+  }
+  __name(createWasm, "createWasm");
+  class ExitStatus {
+    static {
+      __name(this, "ExitStatus");
+    }
+    name = "ExitStatus";
+    constructor(status) {
+      this.message = `Program terminated with exit(${status})`;
+      this.status = status;
+    }
+  }
+  var GOT = {};
+  var currentModuleWeakSymbols = /* @__PURE__ */ new Set([]);
+  var GOTHandler = {
+    get(obj, symName) {
+      var rtn = GOT[symName];
+      if (!rtn) {
+        rtn = GOT[symName] = new WebAssembly.Global({
           "value": "i32",
           "mutable": true
-        }, 78112);
-        var ___table_base = new WebAssembly.Global({
-          "value": "i32",
-          "mutable": false
-        }, 1);
-        var __abort_js = () => {
-          abort("");
-        };
-        __abort_js.sig = "v";
-        var nowIsMonotonic = 1;
-        var __emscripten_get_now_is_monotonic = () => nowIsMonotonic;
-        __emscripten_get_now_is_monotonic.sig = "i";
-        var __emscripten_memcpy_js = (dest, src, num) => HEAPU8.copyWithin(dest, src, src + num);
-        __emscripten_memcpy_js.sig = "vppp";
-        var _emscripten_get_now;
-        // Modern environment where performance.now() is supported:
-        // N.B. a shorter form "_emscripten_get_now = performance.now;" is
-        // unfortunately not allowed even in current browsers (e.g. FF Nightly 75).
-        _emscripten_get_now = () => performance.now();
-        _emscripten_get_now.sig = "d";
-        var getHeapMax = () => // Stay one Wasm page short of 4GB: while e.g. Chrome is able to allocate
-        // full 4GB Wasm memories, the size will wrap back to 0 bytes in Wasm side
-        // for any code that deals with heap sizes, which would require special
-        // casing all heap size related code to treat 0 specially.
-        2147483648;
-        var growMemory = size => {
-          var b = wasmMemory.buffer;
-          var pages = (size - b.byteLength + 65535) / 65536;
-          try {
-            // round size grow request up to wasm page size (fixed 64KB per spec)
-            wasmMemory.grow(pages);
-            // .grow() takes a delta compared to the previous size
-            updateMemoryViews();
-            return 1;
-          } /*success*/ catch (e) {}
-        };
-        // implicit 0 return to save code size (caller will cast "undefined" into 0
-        // anyhow)
-        var _emscripten_resize_heap = requestedSize => {
-          var oldSize = HEAPU8.length;
-          // With CAN_ADDRESS_2GB or MEMORY64, pointers are already unsigned.
-          requestedSize >>>= 0;
-          // With multithreaded builds, races can happen (another thread might increase the size
-          // in between), so return a failure, and let the caller retry.
-          // Memory resize rules:
-          // 1.  Always increase heap size to at least the requested size, rounded up
-          //     to next page multiple.
-          // 2a. If MEMORY_GROWTH_LINEAR_STEP == -1, excessively resize the heap
-          //     geometrically: increase the heap size according to
-          //     MEMORY_GROWTH_GEOMETRIC_STEP factor (default +20%), At most
-          //     overreserve by MEMORY_GROWTH_GEOMETRIC_CAP bytes (default 96MB).
-          // 2b. If MEMORY_GROWTH_LINEAR_STEP != -1, excessively resize the heap
-          //     linearly: increase the heap size by at least
-          //     MEMORY_GROWTH_LINEAR_STEP bytes.
-          // 3.  Max size for the heap is capped at 2048MB-WASM_PAGE_SIZE, or by
-          //     MAXIMUM_MEMORY, or by ASAN limit, depending on which is smallest
-          // 4.  If we were unable to allocate as much memory, it may be due to
-          //     over-eager decision to excessively reserve due to (3) above.
-          //     Hence if an allocation fails, cut down on the amount of excess
-          //     growth, in an attempt to succeed to perform a smaller allocation.
-          // A limit is set for how much we can grow. We should not exceed that
-          // (the wasm binary specifies it, so if we tried, we'd fail anyhow).
-          var maxHeapSize = getHeapMax();
-          if (requestedSize > maxHeapSize) {
-            return false;
-          }
-          var alignUp = (x, multiple) => x + (multiple - x % multiple) % multiple;
-          // Loop through potential heap size increases. If we attempt a too eager
-          // reservation that fails, cut down on the attempted size and reserve a
-          // smaller bump instead. (max 3 times, chosen somewhat arbitrarily)
-          for (var cutDown = 1; cutDown <= 4; cutDown *= 2) {
-            var overGrownHeapSize = oldSize * (1 + .2 / cutDown);
-            // ensure geometric growth
-            // but limit overreserving (default to capping at +96MB overgrowth at most)
-            overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
-            var newSize = Math.min(maxHeapSize, alignUp(Math.max(requestedSize, overGrownHeapSize), 65536));
-            var replacement = growMemory(newSize);
-            if (replacement) {
-              return true;
-            }
-          }
-          return false;
-        };
-        _emscripten_resize_heap.sig = "ip";
-        var _fd_close = fd => 52;
-        _fd_close.sig = "ii";
-        function _fd_seek(fd, offset_low, offset_high, whence, newOffset) {
-          return 70;
-        }
-        _fd_seek.sig = "iiiiip";
-        var printCharBuffers = [ null, [], [] ];
-        var printChar = (stream, curr) => {
-          var buffer = printCharBuffers[stream];
-          if (curr === 0 || curr === 10) {
-            (stream === 1 ? out : err)(UTF8ArrayToString(buffer, 0));
-            buffer.length = 0;
-          } else {
-            buffer.push(curr);
-          }
-        };
-        var _fd_write = (fd, iov, iovcnt, pnum) => {
-          // hack to support printf in SYSCALLS_REQUIRE_FILESYSTEM=0
-          var num = 0;
-          for (var i = 0; i < iovcnt; i++) {
-            var ptr = LE_HEAP_LOAD_U32(((iov) >> 2) * 4);
-            var len = LE_HEAP_LOAD_U32((((iov) + (4)) >> 2) * 4);
-            iov += 8;
-            for (var j = 0; j < len; j++) {
-              printChar(fd, HEAPU8[ptr + j]);
-            }
-            num += len;
-          }
-          LE_HEAP_STORE_U32(((pnum) >> 2) * 4, num);
-          return 0;
-        };
-        _fd_write.sig = "iippp";
-        function _tree_sitter_log_callback(isLexMessage, messageAddress) {
-          if (currentLogCallback) {
-            const message = UTF8ToString(messageAddress);
-            currentLogCallback(message, isLexMessage !== 0);
-          }
-        }
-        function _tree_sitter_parse_callback(inputBufferAddress, index, row, column, lengthAddress) {
-          const INPUT_BUFFER_SIZE = 10 * 1024;
-          const string = currentParseCallback(index, {
-            row: row,
-            column: column
-          });
-          if (typeof string === "string") {
-            setValue(lengthAddress, string.length, "i32");
-            stringToUTF16(string, inputBufferAddress, INPUT_BUFFER_SIZE);
-          } else {
-            setValue(lengthAddress, 0, "i32");
-          }
-        }
-        var runtimeKeepaliveCounter = 0;
-        var keepRuntimeAlive = () => noExitRuntime || runtimeKeepaliveCounter > 0;
-        var _proc_exit = code => {
-          EXITSTATUS = code;
-          if (!keepRuntimeAlive()) {
-            Module["onExit"]?.(code);
-            ABORT = true;
-          }
-          quit_(code, new ExitStatus(code));
-        };
-        _proc_exit.sig = "vi";
-        /** @param {boolean|number=} implicit */ var exitJS = (status, implicit) => {
-          EXITSTATUS = status;
-          _proc_exit(status);
-        };
-        var handleException = e => {
-          // Certain exception types we do not treat as errors since they are used for
-          // internal control flow.
-          // 1. ExitStatus, which is thrown by exit()
-          // 2. "unwind", which is thrown by emscripten_unwind_to_js_event_loop() and others
-          //    that wish to return to JS event loop.
-          if (e instanceof ExitStatus || e == "unwind") {
-            return EXITSTATUS;
-          }
-          quit_(1, e);
-        };
-        var lengthBytesUTF8 = str => {
-          var len = 0;
-          for (var i = 0; i < str.length; ++i) {
-            // Gotcha: charCodeAt returns a 16-bit word that is a UTF-16 encoded code
-            // unit, not a Unicode code point of the character! So decode
-            // UTF16->UTF32->UTF8.
-            // See http://unicode.org/faq/utf_bom.html#utf16-3
-            var c = str.charCodeAt(i);
-            // possibly a lead surrogate
-            if (c <= 127) {
-              len++;
-            } else if (c <= 2047) {
-              len += 2;
-            } else if (c >= 55296 && c <= 57343) {
-              len += 4;
-              ++i;
-            } else {
-              len += 3;
-            }
-          }
-          return len;
-        };
-        var stringToUTF8Array = (str, heap, outIdx, maxBytesToWrite) => {
-          // Parameter maxBytesToWrite is not optional. Negative values, 0, null,
-          // undefined and false each don't write out any bytes.
-          if (!(maxBytesToWrite > 0)) return 0;
-          var startIdx = outIdx;
-          var endIdx = outIdx + maxBytesToWrite - 1;
-          // -1 for string null terminator.
-          for (var i = 0; i < str.length; ++i) {
-            // Gotcha: charCodeAt returns a 16-bit word that is a UTF-16 encoded code
-            // unit, not a Unicode code point of the character! So decode
-            // UTF16->UTF32->UTF8.
-            // See http://unicode.org/faq/utf_bom.html#utf16-3
-            // For UTF8 byte structure, see http://en.wikipedia.org/wiki/UTF-8#Description
-            // and https://www.ietf.org/rfc/rfc2279.txt
-            // and https://tools.ietf.org/html/rfc3629
-            var u = str.charCodeAt(i);
-            // possibly a lead surrogate
-            if (u >= 55296 && u <= 57343) {
-              var u1 = str.charCodeAt(++i);
-              u = 65536 + ((u & 1023) << 10) | (u1 & 1023);
-            }
-            if (u <= 127) {
-              if (outIdx >= endIdx) break;
-              heap[outIdx++] = u;
-            } else if (u <= 2047) {
-              if (outIdx + 1 >= endIdx) break;
-              heap[outIdx++] = 192 | (u >> 6);
-              heap[outIdx++] = 128 | (u & 63);
-            } else if (u <= 65535) {
-              if (outIdx + 2 >= endIdx) break;
-              heap[outIdx++] = 224 | (u >> 12);
-              heap[outIdx++] = 128 | ((u >> 6) & 63);
-              heap[outIdx++] = 128 | (u & 63);
-            } else {
-              if (outIdx + 3 >= endIdx) break;
-              heap[outIdx++] = 240 | (u >> 18);
-              heap[outIdx++] = 128 | ((u >> 12) & 63);
-              heap[outIdx++] = 128 | ((u >> 6) & 63);
-              heap[outIdx++] = 128 | (u & 63);
-            }
-          }
-          // Null-terminate the pointer to the buffer.
-          heap[outIdx] = 0;
-          return outIdx - startIdx;
-        };
-        var stringToUTF8 = (str, outPtr, maxBytesToWrite) => stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite);
-        var stackAlloc = sz => __emscripten_stack_alloc(sz);
-        var stringToUTF8OnStack = str => {
-          var size = lengthBytesUTF8(str) + 1;
-          var ret = stackAlloc(size);
-          stringToUTF8(str, ret, size);
-          return ret;
-        };
-        var stringToUTF16 = (str, outPtr, maxBytesToWrite) => {
-          // Backwards compatibility: if max bytes is not specified, assume unsafe unbounded write is allowed.
-          maxBytesToWrite ??= 2147483647;
-          if (maxBytesToWrite < 2) return 0;
-          maxBytesToWrite -= 2;
-          // Null terminator.
-          var startPtr = outPtr;
-          var numCharsToWrite = (maxBytesToWrite < str.length * 2) ? (maxBytesToWrite / 2) : str.length;
-          for (var i = 0; i < numCharsToWrite; ++i) {
-            // charCodeAt returns a UTF-16 encoded code unit, so it can be directly written to the HEAP.
-            var codeUnit = str.charCodeAt(i);
-            // possibly a lead surrogate
-            LE_HEAP_STORE_I16(((outPtr) >> 1) * 2, codeUnit);
-            outPtr += 2;
-          }
-          // Null-terminate the pointer to the HEAP.
-          LE_HEAP_STORE_I16(((outPtr) >> 1) * 2, 0);
-          return outPtr - startPtr;
-        };
-        var AsciiToString = ptr => {
-          var str = "";
-          while (1) {
-            var ch = HEAPU8[ptr++];
-            if (!ch) return str;
-            str += String.fromCharCode(ch);
-          }
-        };
-        var wasmImports = {
-          /** @export */ __heap_base: ___heap_base,
-          /** @export */ __indirect_function_table: wasmTable,
-          /** @export */ __memory_base: ___memory_base,
-          /** @export */ __stack_pointer: ___stack_pointer,
-          /** @export */ __table_base: ___table_base,
-          /** @export */ _abort_js: __abort_js,
-          /** @export */ _emscripten_get_now_is_monotonic: __emscripten_get_now_is_monotonic,
-          /** @export */ _emscripten_memcpy_js: __emscripten_memcpy_js,
-          /** @export */ emscripten_get_now: _emscripten_get_now,
-          /** @export */ emscripten_resize_heap: _emscripten_resize_heap,
-          /** @export */ fd_close: _fd_close,
-          /** @export */ fd_seek: _fd_seek,
-          /** @export */ fd_write: _fd_write,
-          /** @export */ memory: wasmMemory,
-          /** @export */ tree_sitter_log_callback: _tree_sitter_log_callback,
-          /** @export */ tree_sitter_parse_callback: _tree_sitter_parse_callback
-        };
-        var wasmExports = createWasm();
-        var _malloc = Module["_malloc"] = a0 => (_malloc = Module["_malloc"] = wasmExports["malloc"])(a0);
-        Module["_calloc"] = (a0, a1) => (Module["_calloc"] = wasmExports["calloc"])(a0, a1);
-        Module["_realloc"] = (a0, a1) => (Module["_realloc"] = wasmExports["realloc"])(a0, a1);
-        Module["_free"] = a0 => (Module["_free"] = wasmExports["free"])(a0);
-        Module["_ts_language_symbol_count"] = a0 => (Module["_ts_language_symbol_count"] = wasmExports["ts_language_symbol_count"])(a0);
-        Module["_ts_language_state_count"] = a0 => (Module["_ts_language_state_count"] = wasmExports["ts_language_state_count"])(a0);
-        Module["_ts_language_version"] = a0 => (Module["_ts_language_version"] = wasmExports["ts_language_version"])(a0);
-        Module["_ts_language_field_count"] = a0 => (Module["_ts_language_field_count"] = wasmExports["ts_language_field_count"])(a0);
-        Module["_ts_language_next_state"] = (a0, a1, a2) => (Module["_ts_language_next_state"] = wasmExports["ts_language_next_state"])(a0, a1, a2);
-        Module["_ts_language_symbol_name"] = (a0, a1) => (Module["_ts_language_symbol_name"] = wasmExports["ts_language_symbol_name"])(a0, a1);
-        Module["_ts_language_symbol_for_name"] = (a0, a1, a2, a3) => (Module["_ts_language_symbol_for_name"] = wasmExports["ts_language_symbol_for_name"])(a0, a1, a2, a3);
-        Module["_strncmp"] = (a0, a1, a2) => (Module["_strncmp"] = wasmExports["strncmp"])(a0, a1, a2);
-        Module["_ts_language_symbol_type"] = (a0, a1) => (Module["_ts_language_symbol_type"] = wasmExports["ts_language_symbol_type"])(a0, a1);
-        Module["_ts_language_field_name_for_id"] = (a0, a1) => (Module["_ts_language_field_name_for_id"] = wasmExports["ts_language_field_name_for_id"])(a0, a1);
-        Module["_ts_lookahead_iterator_new"] = (a0, a1) => (Module["_ts_lookahead_iterator_new"] = wasmExports["ts_lookahead_iterator_new"])(a0, a1);
-        Module["_ts_lookahead_iterator_delete"] = a0 => (Module["_ts_lookahead_iterator_delete"] = wasmExports["ts_lookahead_iterator_delete"])(a0);
-        Module["_ts_lookahead_iterator_reset_state"] = (a0, a1) => (Module["_ts_lookahead_iterator_reset_state"] = wasmExports["ts_lookahead_iterator_reset_state"])(a0, a1);
-        Module["_ts_lookahead_iterator_reset"] = (a0, a1, a2) => (Module["_ts_lookahead_iterator_reset"] = wasmExports["ts_lookahead_iterator_reset"])(a0, a1, a2);
-        Module["_ts_lookahead_iterator_next"] = a0 => (Module["_ts_lookahead_iterator_next"] = wasmExports["ts_lookahead_iterator_next"])(a0);
-        Module["_ts_lookahead_iterator_current_symbol"] = a0 => (Module["_ts_lookahead_iterator_current_symbol"] = wasmExports["ts_lookahead_iterator_current_symbol"])(a0);
-        Module["_memset"] = (a0, a1, a2) => (Module["_memset"] = wasmExports["memset"])(a0, a1, a2);
-        Module["_memcpy"] = (a0, a1, a2) => (Module["_memcpy"] = wasmExports["memcpy"])(a0, a1, a2);
-        Module["_ts_parser_delete"] = a0 => (Module["_ts_parser_delete"] = wasmExports["ts_parser_delete"])(a0);
-        Module["_ts_parser_reset"] = a0 => (Module["_ts_parser_reset"] = wasmExports["ts_parser_reset"])(a0);
-        Module["_ts_parser_set_language"] = (a0, a1) => (Module["_ts_parser_set_language"] = wasmExports["ts_parser_set_language"])(a0, a1);
-        Module["_ts_parser_timeout_micros"] = a0 => (Module["_ts_parser_timeout_micros"] = wasmExports["ts_parser_timeout_micros"])(a0);
-        Module["_ts_parser_set_timeout_micros"] = (a0, a1, a2) => (Module["_ts_parser_set_timeout_micros"] = wasmExports["ts_parser_set_timeout_micros"])(a0, a1, a2);
-        Module["_ts_parser_set_included_ranges"] = (a0, a1, a2) => (Module["_ts_parser_set_included_ranges"] = wasmExports["ts_parser_set_included_ranges"])(a0, a1, a2);
-        Module["_memmove"] = (a0, a1, a2) => (Module["_memmove"] = wasmExports["memmove"])(a0, a1, a2);
-        Module["_memcmp"] = (a0, a1, a2) => (Module["_memcmp"] = wasmExports["memcmp"])(a0, a1, a2);
-        Module["_ts_query_new"] = (a0, a1, a2, a3, a4) => (Module["_ts_query_new"] = wasmExports["ts_query_new"])(a0, a1, a2, a3, a4);
-        Module["_ts_query_delete"] = a0 => (Module["_ts_query_delete"] = wasmExports["ts_query_delete"])(a0);
-        Module["_iswspace"] = a0 => (Module["_iswspace"] = wasmExports["iswspace"])(a0);
-        Module["_iswalnum"] = a0 => (Module["_iswalnum"] = wasmExports["iswalnum"])(a0);
-        Module["_ts_query_pattern_count"] = a0 => (Module["_ts_query_pattern_count"] = wasmExports["ts_query_pattern_count"])(a0);
-        Module["_ts_query_capture_count"] = a0 => (Module["_ts_query_capture_count"] = wasmExports["ts_query_capture_count"])(a0);
-        Module["_ts_query_string_count"] = a0 => (Module["_ts_query_string_count"] = wasmExports["ts_query_string_count"])(a0);
-        Module["_ts_query_capture_name_for_id"] = (a0, a1, a2) => (Module["_ts_query_capture_name_for_id"] = wasmExports["ts_query_capture_name_for_id"])(a0, a1, a2);
-        Module["_ts_query_string_value_for_id"] = (a0, a1, a2) => (Module["_ts_query_string_value_for_id"] = wasmExports["ts_query_string_value_for_id"])(a0, a1, a2);
-        Module["_ts_query_predicates_for_pattern"] = (a0, a1, a2) => (Module["_ts_query_predicates_for_pattern"] = wasmExports["ts_query_predicates_for_pattern"])(a0, a1, a2);
-        Module["_ts_query_disable_capture"] = (a0, a1, a2) => (Module["_ts_query_disable_capture"] = wasmExports["ts_query_disable_capture"])(a0, a1, a2);
-        Module["_ts_tree_copy"] = a0 => (Module["_ts_tree_copy"] = wasmExports["ts_tree_copy"])(a0);
-        Module["_ts_tree_delete"] = a0 => (Module["_ts_tree_delete"] = wasmExports["ts_tree_delete"])(a0);
-        Module["_ts_init"] = () => (Module["_ts_init"] = wasmExports["ts_init"])();
-        Module["_ts_parser_new_wasm"] = () => (Module["_ts_parser_new_wasm"] = wasmExports["ts_parser_new_wasm"])();
-        Module["_ts_parser_enable_logger_wasm"] = (a0, a1) => (Module["_ts_parser_enable_logger_wasm"] = wasmExports["ts_parser_enable_logger_wasm"])(a0, a1);
-        Module["_ts_parser_parse_wasm"] = (a0, a1, a2, a3, a4) => (Module["_ts_parser_parse_wasm"] = wasmExports["ts_parser_parse_wasm"])(a0, a1, a2, a3, a4);
-        Module["_ts_parser_included_ranges_wasm"] = a0 => (Module["_ts_parser_included_ranges_wasm"] = wasmExports["ts_parser_included_ranges_wasm"])(a0);
-        Module["_ts_language_type_is_named_wasm"] = (a0, a1) => (Module["_ts_language_type_is_named_wasm"] = wasmExports["ts_language_type_is_named_wasm"])(a0, a1);
-        Module["_ts_language_type_is_visible_wasm"] = (a0, a1) => (Module["_ts_language_type_is_visible_wasm"] = wasmExports["ts_language_type_is_visible_wasm"])(a0, a1);
-        Module["_ts_tree_root_node_wasm"] = a0 => (Module["_ts_tree_root_node_wasm"] = wasmExports["ts_tree_root_node_wasm"])(a0);
-        Module["_ts_tree_root_node_with_offset_wasm"] = a0 => (Module["_ts_tree_root_node_with_offset_wasm"] = wasmExports["ts_tree_root_node_with_offset_wasm"])(a0);
-        Module["_ts_tree_edit_wasm"] = a0 => (Module["_ts_tree_edit_wasm"] = wasmExports["ts_tree_edit_wasm"])(a0);
-        Module["_ts_tree_included_ranges_wasm"] = a0 => (Module["_ts_tree_included_ranges_wasm"] = wasmExports["ts_tree_included_ranges_wasm"])(a0);
-        Module["_ts_tree_get_changed_ranges_wasm"] = (a0, a1) => (Module["_ts_tree_get_changed_ranges_wasm"] = wasmExports["ts_tree_get_changed_ranges_wasm"])(a0, a1);
-        Module["_ts_tree_cursor_new_wasm"] = a0 => (Module["_ts_tree_cursor_new_wasm"] = wasmExports["ts_tree_cursor_new_wasm"])(a0);
-        Module["_ts_tree_cursor_delete_wasm"] = a0 => (Module["_ts_tree_cursor_delete_wasm"] = wasmExports["ts_tree_cursor_delete_wasm"])(a0);
-        Module["_ts_tree_cursor_reset_wasm"] = a0 => (Module["_ts_tree_cursor_reset_wasm"] = wasmExports["ts_tree_cursor_reset_wasm"])(a0);
-        Module["_ts_tree_cursor_reset_to_wasm"] = (a0, a1) => (Module["_ts_tree_cursor_reset_to_wasm"] = wasmExports["ts_tree_cursor_reset_to_wasm"])(a0, a1);
-        Module["_ts_tree_cursor_goto_first_child_wasm"] = a0 => (Module["_ts_tree_cursor_goto_first_child_wasm"] = wasmExports["ts_tree_cursor_goto_first_child_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_last_child_wasm"] = a0 => (Module["_ts_tree_cursor_goto_last_child_wasm"] = wasmExports["ts_tree_cursor_goto_last_child_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_first_child_for_index_wasm"] = a0 => (Module["_ts_tree_cursor_goto_first_child_for_index_wasm"] = wasmExports["ts_tree_cursor_goto_first_child_for_index_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_first_child_for_position_wasm"] = a0 => (Module["_ts_tree_cursor_goto_first_child_for_position_wasm"] = wasmExports["ts_tree_cursor_goto_first_child_for_position_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_next_sibling_wasm"] = a0 => (Module["_ts_tree_cursor_goto_next_sibling_wasm"] = wasmExports["ts_tree_cursor_goto_next_sibling_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_previous_sibling_wasm"] = a0 => (Module["_ts_tree_cursor_goto_previous_sibling_wasm"] = wasmExports["ts_tree_cursor_goto_previous_sibling_wasm"])(a0);
-        Module["_ts_tree_cursor_goto_descendant_wasm"] = (a0, a1) => (Module["_ts_tree_cursor_goto_descendant_wasm"] = wasmExports["ts_tree_cursor_goto_descendant_wasm"])(a0, a1);
-        Module["_ts_tree_cursor_goto_parent_wasm"] = a0 => (Module["_ts_tree_cursor_goto_parent_wasm"] = wasmExports["ts_tree_cursor_goto_parent_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_type_id_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_type_id_wasm"] = wasmExports["ts_tree_cursor_current_node_type_id_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_state_id_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_state_id_wasm"] = wasmExports["ts_tree_cursor_current_node_state_id_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_is_named_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_is_named_wasm"] = wasmExports["ts_tree_cursor_current_node_is_named_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_is_missing_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_is_missing_wasm"] = wasmExports["ts_tree_cursor_current_node_is_missing_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_id_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_id_wasm"] = wasmExports["ts_tree_cursor_current_node_id_wasm"])(a0);
-        Module["_ts_tree_cursor_start_position_wasm"] = a0 => (Module["_ts_tree_cursor_start_position_wasm"] = wasmExports["ts_tree_cursor_start_position_wasm"])(a0);
-        Module["_ts_tree_cursor_end_position_wasm"] = a0 => (Module["_ts_tree_cursor_end_position_wasm"] = wasmExports["ts_tree_cursor_end_position_wasm"])(a0);
-        Module["_ts_tree_cursor_start_index_wasm"] = a0 => (Module["_ts_tree_cursor_start_index_wasm"] = wasmExports["ts_tree_cursor_start_index_wasm"])(a0);
-        Module["_ts_tree_cursor_end_index_wasm"] = a0 => (Module["_ts_tree_cursor_end_index_wasm"] = wasmExports["ts_tree_cursor_end_index_wasm"])(a0);
-        Module["_ts_tree_cursor_current_field_id_wasm"] = a0 => (Module["_ts_tree_cursor_current_field_id_wasm"] = wasmExports["ts_tree_cursor_current_field_id_wasm"])(a0);
-        Module["_ts_tree_cursor_current_depth_wasm"] = a0 => (Module["_ts_tree_cursor_current_depth_wasm"] = wasmExports["ts_tree_cursor_current_depth_wasm"])(a0);
-        Module["_ts_tree_cursor_current_descendant_index_wasm"] = a0 => (Module["_ts_tree_cursor_current_descendant_index_wasm"] = wasmExports["ts_tree_cursor_current_descendant_index_wasm"])(a0);
-        Module["_ts_tree_cursor_current_node_wasm"] = a0 => (Module["_ts_tree_cursor_current_node_wasm"] = wasmExports["ts_tree_cursor_current_node_wasm"])(a0);
-        Module["_ts_node_symbol_wasm"] = a0 => (Module["_ts_node_symbol_wasm"] = wasmExports["ts_node_symbol_wasm"])(a0);
-        Module["_ts_node_field_name_for_child_wasm"] = (a0, a1) => (Module["_ts_node_field_name_for_child_wasm"] = wasmExports["ts_node_field_name_for_child_wasm"])(a0, a1);
-        Module["_ts_node_children_by_field_id_wasm"] = (a0, a1) => (Module["_ts_node_children_by_field_id_wasm"] = wasmExports["ts_node_children_by_field_id_wasm"])(a0, a1);
-        Module["_ts_node_first_child_for_byte_wasm"] = a0 => (Module["_ts_node_first_child_for_byte_wasm"] = wasmExports["ts_node_first_child_for_byte_wasm"])(a0);
-        Module["_ts_node_first_named_child_for_byte_wasm"] = a0 => (Module["_ts_node_first_named_child_for_byte_wasm"] = wasmExports["ts_node_first_named_child_for_byte_wasm"])(a0);
-        Module["_ts_node_grammar_symbol_wasm"] = a0 => (Module["_ts_node_grammar_symbol_wasm"] = wasmExports["ts_node_grammar_symbol_wasm"])(a0);
-        Module["_ts_node_child_count_wasm"] = a0 => (Module["_ts_node_child_count_wasm"] = wasmExports["ts_node_child_count_wasm"])(a0);
-        Module["_ts_node_named_child_count_wasm"] = a0 => (Module["_ts_node_named_child_count_wasm"] = wasmExports["ts_node_named_child_count_wasm"])(a0);
-        Module["_ts_node_child_wasm"] = (a0, a1) => (Module["_ts_node_child_wasm"] = wasmExports["ts_node_child_wasm"])(a0, a1);
-        Module["_ts_node_named_child_wasm"] = (a0, a1) => (Module["_ts_node_named_child_wasm"] = wasmExports["ts_node_named_child_wasm"])(a0, a1);
-        Module["_ts_node_child_by_field_id_wasm"] = (a0, a1) => (Module["_ts_node_child_by_field_id_wasm"] = wasmExports["ts_node_child_by_field_id_wasm"])(a0, a1);
-        Module["_ts_node_next_sibling_wasm"] = a0 => (Module["_ts_node_next_sibling_wasm"] = wasmExports["ts_node_next_sibling_wasm"])(a0);
-        Module["_ts_node_prev_sibling_wasm"] = a0 => (Module["_ts_node_prev_sibling_wasm"] = wasmExports["ts_node_prev_sibling_wasm"])(a0);
-        Module["_ts_node_next_named_sibling_wasm"] = a0 => (Module["_ts_node_next_named_sibling_wasm"] = wasmExports["ts_node_next_named_sibling_wasm"])(a0);
-        Module["_ts_node_prev_named_sibling_wasm"] = a0 => (Module["_ts_node_prev_named_sibling_wasm"] = wasmExports["ts_node_prev_named_sibling_wasm"])(a0);
-        Module["_ts_node_descendant_count_wasm"] = a0 => (Module["_ts_node_descendant_count_wasm"] = wasmExports["ts_node_descendant_count_wasm"])(a0);
-        Module["_ts_node_parent_wasm"] = a0 => (Module["_ts_node_parent_wasm"] = wasmExports["ts_node_parent_wasm"])(a0);
-        Module["_ts_node_descendant_for_index_wasm"] = a0 => (Module["_ts_node_descendant_for_index_wasm"] = wasmExports["ts_node_descendant_for_index_wasm"])(a0);
-        Module["_ts_node_named_descendant_for_index_wasm"] = a0 => (Module["_ts_node_named_descendant_for_index_wasm"] = wasmExports["ts_node_named_descendant_for_index_wasm"])(a0);
-        Module["_ts_node_descendant_for_position_wasm"] = a0 => (Module["_ts_node_descendant_for_position_wasm"] = wasmExports["ts_node_descendant_for_position_wasm"])(a0);
-        Module["_ts_node_named_descendant_for_position_wasm"] = a0 => (Module["_ts_node_named_descendant_for_position_wasm"] = wasmExports["ts_node_named_descendant_for_position_wasm"])(a0);
-        Module["_ts_node_start_point_wasm"] = a0 => (Module["_ts_node_start_point_wasm"] = wasmExports["ts_node_start_point_wasm"])(a0);
-        Module["_ts_node_end_point_wasm"] = a0 => (Module["_ts_node_end_point_wasm"] = wasmExports["ts_node_end_point_wasm"])(a0);
-        Module["_ts_node_start_index_wasm"] = a0 => (Module["_ts_node_start_index_wasm"] = wasmExports["ts_node_start_index_wasm"])(a0);
-        Module["_ts_node_end_index_wasm"] = a0 => (Module["_ts_node_end_index_wasm"] = wasmExports["ts_node_end_index_wasm"])(a0);
-        Module["_ts_node_to_string_wasm"] = a0 => (Module["_ts_node_to_string_wasm"] = wasmExports["ts_node_to_string_wasm"])(a0);
-        Module["_ts_node_children_wasm"] = a0 => (Module["_ts_node_children_wasm"] = wasmExports["ts_node_children_wasm"])(a0);
-        Module["_ts_node_named_children_wasm"] = a0 => (Module["_ts_node_named_children_wasm"] = wasmExports["ts_node_named_children_wasm"])(a0);
-        Module["_ts_node_descendants_of_type_wasm"] = (a0, a1, a2, a3, a4, a5, a6) => (Module["_ts_node_descendants_of_type_wasm"] = wasmExports["ts_node_descendants_of_type_wasm"])(a0, a1, a2, a3, a4, a5, a6);
-        Module["_ts_node_is_named_wasm"] = a0 => (Module["_ts_node_is_named_wasm"] = wasmExports["ts_node_is_named_wasm"])(a0);
-        Module["_ts_node_has_changes_wasm"] = a0 => (Module["_ts_node_has_changes_wasm"] = wasmExports["ts_node_has_changes_wasm"])(a0);
-        Module["_ts_node_has_error_wasm"] = a0 => (Module["_ts_node_has_error_wasm"] = wasmExports["ts_node_has_error_wasm"])(a0);
-        Module["_ts_node_is_error_wasm"] = a0 => (Module["_ts_node_is_error_wasm"] = wasmExports["ts_node_is_error_wasm"])(a0);
-        Module["_ts_node_is_missing_wasm"] = a0 => (Module["_ts_node_is_missing_wasm"] = wasmExports["ts_node_is_missing_wasm"])(a0);
-        Module["_ts_node_is_extra_wasm"] = a0 => (Module["_ts_node_is_extra_wasm"] = wasmExports["ts_node_is_extra_wasm"])(a0);
-        Module["_ts_node_parse_state_wasm"] = a0 => (Module["_ts_node_parse_state_wasm"] = wasmExports["ts_node_parse_state_wasm"])(a0);
-        Module["_ts_node_next_parse_state_wasm"] = a0 => (Module["_ts_node_next_parse_state_wasm"] = wasmExports["ts_node_next_parse_state_wasm"])(a0);
-        Module["_ts_query_matches_wasm"] = (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) => (Module["_ts_query_matches_wasm"] = wasmExports["ts_query_matches_wasm"])(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-        Module["_ts_query_captures_wasm"] = (a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) => (Module["_ts_query_captures_wasm"] = wasmExports["ts_query_captures_wasm"])(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-        Module["_iswalpha"] = a0 => (Module["_iswalpha"] = wasmExports["iswalpha"])(a0);
-        Module["_iswblank"] = a0 => (Module["_iswblank"] = wasmExports["iswblank"])(a0);
-        Module["_iswdigit"] = a0 => (Module["_iswdigit"] = wasmExports["iswdigit"])(a0);
-        Module["_iswlower"] = a0 => (Module["_iswlower"] = wasmExports["iswlower"])(a0);
-        Module["_iswupper"] = a0 => (Module["_iswupper"] = wasmExports["iswupper"])(a0);
-        Module["_iswxdigit"] = a0 => (Module["_iswxdigit"] = wasmExports["iswxdigit"])(a0);
-        Module["_memchr"] = (a0, a1, a2) => (Module["_memchr"] = wasmExports["memchr"])(a0, a1, a2);
-        Module["_strlen"] = a0 => (Module["_strlen"] = wasmExports["strlen"])(a0);
-        Module["_strcmp"] = (a0, a1) => (Module["_strcmp"] = wasmExports["strcmp"])(a0, a1);
-        Module["_strncat"] = (a0, a1, a2) => (Module["_strncat"] = wasmExports["strncat"])(a0, a1, a2);
-        Module["_strncpy"] = (a0, a1, a2) => (Module["_strncpy"] = wasmExports["strncpy"])(a0, a1, a2);
-        Module["_towlower"] = a0 => (Module["_towlower"] = wasmExports["towlower"])(a0);
-        Module["_towupper"] = a0 => (Module["_towupper"] = wasmExports["towupper"])(a0);
-        var _setThrew = (a0, a1) => (_setThrew = wasmExports["setThrew"])(a0, a1);
-        var __emscripten_stack_restore = a0 => (__emscripten_stack_restore = wasmExports["_emscripten_stack_restore"])(a0);
-        var __emscripten_stack_alloc = a0 => (__emscripten_stack_alloc = wasmExports["_emscripten_stack_alloc"])(a0);
-        var _emscripten_stack_get_current = () => (_emscripten_stack_get_current = wasmExports["emscripten_stack_get_current"])();
-        Module["dynCall_jiji"] = (a0, a1, a2, a3, a4) => (Module["dynCall_jiji"] = wasmExports["dynCall_jiji"])(a0, a1, a2, a3, a4);
-        Module["_orig$ts_parser_timeout_micros"] = a0 => (Module["_orig$ts_parser_timeout_micros"] = wasmExports["orig$ts_parser_timeout_micros"])(a0);
-        Module["_orig$ts_parser_set_timeout_micros"] = (a0, a1) => (Module["_orig$ts_parser_set_timeout_micros"] = wasmExports["orig$ts_parser_set_timeout_micros"])(a0, a1);
-        // include: postamble.js
-        // === Auto-generated postamble setup entry stuff ===
-        Module["AsciiToString"] = AsciiToString;
-        Module["stringToUTF16"] = stringToUTF16;
-        var calledRun;
-        dependenciesFulfilled = function runCaller() {
-          // If run has never been called, and we should call run (INVOKE_RUN is true, and Module.noInitialRun is not false)
-          if (!calledRun) run();
-          if (!calledRun) dependenciesFulfilled = runCaller;
-        };
-        // try this again later, after new deps are fulfilled
-        function callMain(args = []) {
-          var entryFunction = resolveGlobalSymbol("main").sym;
-          // Main modules can't tell if they have main() at compile time, since it may
-          // arrive from a dynamic library.
-          if (!entryFunction) return;
-          args.unshift(thisProgram);
-          var argc = args.length;
-          var argv = stackAlloc((argc + 1) * 4);
-          var argv_ptr = argv;
-          args.forEach(arg => {
-            LE_HEAP_STORE_U32(((argv_ptr) >> 2) * 4, stringToUTF8OnStack(arg));
-            argv_ptr += 4;
-          });
-          LE_HEAP_STORE_U32(((argv_ptr) >> 2) * 4, 0);
-          try {
-            var ret = entryFunction(argc, argv);
-            // if we're not running an evented main loop, it's time to exit
-            exitJS(ret, /* implicit = */ true);
-            return ret;
-          } catch (e) {
-            return handleException(e);
+        });
+      }
+      if (!currentModuleWeakSymbols.has(symName)) {
+        rtn.required = true;
+      }
+      return rtn;
+    }
+  };
+  var LE_HEAP_LOAD_F32 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getFloat32(byteOffset, true), "LE_HEAP_LOAD_F32");
+  var LE_HEAP_LOAD_F64 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getFloat64(byteOffset, true), "LE_HEAP_LOAD_F64");
+  var LE_HEAP_LOAD_I16 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getInt16(byteOffset, true), "LE_HEAP_LOAD_I16");
+  var LE_HEAP_LOAD_I32 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getInt32(byteOffset, true), "LE_HEAP_LOAD_I32");
+  var LE_HEAP_LOAD_I64 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getBigInt64(byteOffset, true), "LE_HEAP_LOAD_I64");
+  var LE_HEAP_LOAD_U32 = /* @__PURE__ */ __name((byteOffset) => HEAP_DATA_VIEW.getUint32(byteOffset, true), "LE_HEAP_LOAD_U32");
+  var LE_HEAP_STORE_F32 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setFloat32(byteOffset, value, true), "LE_HEAP_STORE_F32");
+  var LE_HEAP_STORE_F64 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setFloat64(byteOffset, value, true), "LE_HEAP_STORE_F64");
+  var LE_HEAP_STORE_I16 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setInt16(byteOffset, value, true), "LE_HEAP_STORE_I16");
+  var LE_HEAP_STORE_I32 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setInt32(byteOffset, value, true), "LE_HEAP_STORE_I32");
+  var LE_HEAP_STORE_I64 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setBigInt64(byteOffset, value, true), "LE_HEAP_STORE_I64");
+  var LE_HEAP_STORE_U32 = /* @__PURE__ */ __name((byteOffset, value) => HEAP_DATA_VIEW.setUint32(byteOffset, value, true), "LE_HEAP_STORE_U32");
+  var callRuntimeCallbacks = /* @__PURE__ */ __name((callbacks) => {
+    while (callbacks.length > 0) {
+      callbacks.shift()(Module);
+    }
+  }, "callRuntimeCallbacks");
+  var onPostRuns = [];
+  var addOnPostRun = /* @__PURE__ */ __name((cb) => onPostRuns.push(cb), "addOnPostRun");
+  var onPreRuns = [];
+  var addOnPreRun = /* @__PURE__ */ __name((cb) => onPreRuns.push(cb), "addOnPreRun");
+  var UTF8Decoder = typeof TextDecoder != "undefined" ? new TextDecoder() : void 0;
+  var findStringEnd = /* @__PURE__ */ __name((heapOrArray, idx, maxBytesToRead, ignoreNul) => {
+    var maxIdx = idx + maxBytesToRead;
+    if (ignoreNul) return maxIdx;
+    while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
+    return idx;
+  }, "findStringEnd");
+  var UTF8ArrayToString = /* @__PURE__ */ __name((heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
+    var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
+    if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
+      return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
+    }
+    var str = "";
+    while (idx < endPtr) {
+      var u0 = heapOrArray[idx++];
+      if (!(u0 & 128)) {
+        str += String.fromCharCode(u0);
+        continue;
+      }
+      var u1 = heapOrArray[idx++] & 63;
+      if ((u0 & 224) == 192) {
+        str += String.fromCharCode((u0 & 31) << 6 | u1);
+        continue;
+      }
+      var u2 = heapOrArray[idx++] & 63;
+      if ((u0 & 240) == 224) {
+        u0 = (u0 & 15) << 12 | u1 << 6 | u2;
+      } else {
+        u0 = (u0 & 7) << 18 | u1 << 12 | u2 << 6 | heapOrArray[idx++] & 63;
+      }
+      if (u0 < 65536) {
+        str += String.fromCharCode(u0);
+      } else {
+        var ch = u0 - 65536;
+        str += String.fromCharCode(55296 | ch >> 10, 56320 | ch & 1023);
+      }
+    }
+    return str;
+  }, "UTF8ArrayToString");
+  var getDylinkMetadata = /* @__PURE__ */ __name((binary2) => {
+    var offset = 0;
+    var end = 0;
+    function getU8() {
+      return binary2[offset++];
+    }
+    __name(getU8, "getU8");
+    function getLEB() {
+      var ret = 0;
+      var mul = 1;
+      while (1) {
+        var byte = binary2[offset++];
+        ret += (byte & 127) * mul;
+        mul *= 128;
+        if (!(byte & 128)) break;
+      }
+      return ret;
+    }
+    __name(getLEB, "getLEB");
+    function getString() {
+      var len = getLEB();
+      offset += len;
+      return UTF8ArrayToString(binary2, offset - len, len);
+    }
+    __name(getString, "getString");
+    function getStringList() {
+      var count2 = getLEB();
+      var rtn = [];
+      while (count2--) rtn.push(getString());
+      return rtn;
+    }
+    __name(getStringList, "getStringList");
+    function failIf(condition, message) {
+      if (condition) throw new Error(message);
+    }
+    __name(failIf, "failIf");
+    if (binary2 instanceof WebAssembly.Module) {
+      var dylinkSection = WebAssembly.Module.customSections(binary2, "dylink.0");
+      failIf(dylinkSection.length === 0, "need dylink section");
+      binary2 = new Uint8Array(dylinkSection[0]);
+      end = binary2.length;
+    } else {
+      var int32View = new Uint32Array(new Uint8Array(binary2.subarray(0, 24)).buffer);
+      var magicNumberFound = int32View[0] == 1836278016 || int32View[0] == 6386541;
+      failIf(!magicNumberFound, "need to see wasm magic number");
+      failIf(binary2[8] !== 0, "need the dylink section to be first");
+      offset = 9;
+      var section_size = getLEB();
+      end = offset + section_size;
+      var name2 = getString();
+      failIf(name2 !== "dylink.0");
+    }
+    var customSection = {
+      neededDynlibs: [],
+      tlsExports: /* @__PURE__ */ new Set(),
+      weakImports: /* @__PURE__ */ new Set(),
+      runtimePaths: []
+    };
+    var WASM_DYLINK_MEM_INFO = 1;
+    var WASM_DYLINK_NEEDED = 2;
+    var WASM_DYLINK_EXPORT_INFO = 3;
+    var WASM_DYLINK_IMPORT_INFO = 4;
+    var WASM_DYLINK_RUNTIME_PATH = 5;
+    var WASM_SYMBOL_TLS = 256;
+    var WASM_SYMBOL_BINDING_MASK = 3;
+    var WASM_SYMBOL_BINDING_WEAK = 1;
+    while (offset < end) {
+      var subsectionType = getU8();
+      var subsectionSize = getLEB();
+      if (subsectionType === WASM_DYLINK_MEM_INFO) {
+        customSection.memorySize = getLEB();
+        customSection.memoryAlign = getLEB();
+        customSection.tableSize = getLEB();
+        customSection.tableAlign = getLEB();
+      } else if (subsectionType === WASM_DYLINK_NEEDED) {
+        customSection.neededDynlibs = getStringList();
+      } else if (subsectionType === WASM_DYLINK_EXPORT_INFO) {
+        var count = getLEB();
+        while (count--) {
+          var symname = getString();
+          var flags2 = getLEB();
+          if (flags2 & WASM_SYMBOL_TLS) {
+            customSection.tlsExports.add(symname);
           }
         }
-        function run(args = arguments_) {
-          if (runDependencies > 0) {
-            return;
-          }
-          preRun();
-          // a preRun added a dependency, run will be called later
-          if (runDependencies > 0) {
-            return;
-          }
-          function doRun() {
-            // run may have just been called through dependencies being fulfilled just in this very frame,
-            // or while the async setStatus time below was happening
-            if (calledRun) return;
-            calledRun = true;
-            Module["calledRun"] = true;
-            if (ABORT) return;
-            initRuntime();
-            preMain();
-            Module["onRuntimeInitialized"]?.();
-            if (shouldRunNow) callMain(args);
-            postRun();
-          }
-          if (Module["setStatus"]) {
-            Module["setStatus"]("Running...");
-            setTimeout(function() {
-              setTimeout(function() {
-                Module["setStatus"]("");
-              }, 1);
-              doRun();
-            }, 1);
-          } else {
-            doRun();
+      } else if (subsectionType === WASM_DYLINK_IMPORT_INFO) {
+        var count = getLEB();
+        while (count--) {
+          getString();
+          var symname = getString();
+          var flags2 = getLEB();
+          if ((flags2 & WASM_SYMBOL_BINDING_MASK) == WASM_SYMBOL_BINDING_WEAK) {
+            customSection.weakImports.add(symname);
           }
         }
-        if (Module["preInit"]) {
-          if (typeof Module["preInit"] == "function") Module["preInit"] = [ Module["preInit"] ];
-          while (Module["preInit"].length > 0) {
-            Module["preInit"].pop()();
-          }
+      } else if (subsectionType === WASM_DYLINK_RUNTIME_PATH) {
+        customSection.runtimePaths = getStringList();
+      } else {
+        offset += subsectionSize;
+      }
+    }
+    return customSection;
+  }, "getDylinkMetadata");
+  function getValue(ptr, type = "i8") {
+    if (type.endsWith("*")) type = "*";
+    switch (type) {
+      case "i1":
+        return HEAP8[ptr];
+      case "i8":
+        return HEAP8[ptr];
+      case "i16":
+        return LE_HEAP_LOAD_I16((ptr >> 1) * 2);
+      case "i32":
+        return LE_HEAP_LOAD_I32((ptr >> 2) * 4);
+      case "i64":
+        return LE_HEAP_LOAD_I64((ptr >> 3) * 8);
+      case "float":
+        return LE_HEAP_LOAD_F32((ptr >> 2) * 4);
+      case "double":
+        return LE_HEAP_LOAD_F64((ptr >> 3) * 8);
+      case "*":
+        return LE_HEAP_LOAD_U32((ptr >> 2) * 4);
+      default:
+        abort(`invalid type for getValue: ${type}`);
+    }
+  }
+  __name(getValue, "getValue");
+  var newDSO = /* @__PURE__ */ __name((name2, handle2, syms) => {
+    var dso = {
+      refcount: Infinity,
+      name: name2,
+      exports: syms,
+      global: true
+    };
+    LDSO.loadedLibsByName[name2] = dso;
+    if (handle2 != void 0) {
+      LDSO.loadedLibsByHandle[handle2] = dso;
+    }
+    return dso;
+  }, "newDSO");
+  var LDSO = {
+    loadedLibsByName: {},
+    loadedLibsByHandle: {},
+    init() {
+      newDSO("__main__", 0, wasmImports);
+    }
+  };
+  var ___heap_base = 78240;
+  var alignMemory = /* @__PURE__ */ __name((size, alignment) => Math.ceil(size / alignment) * alignment, "alignMemory");
+  var getMemory = /* @__PURE__ */ __name((size) => {
+    if (runtimeInitialized) {
+      return _calloc(size, 1);
+    }
+    var ret = ___heap_base;
+    var end = ret + alignMemory(size, 16);
+    ___heap_base = end;
+    GOT["__heap_base"].value = end;
+    return ret;
+  }, "getMemory");
+  var isInternalSym = /* @__PURE__ */ __name((symName) => ["__cpp_exception", "__c_longjmp", "__wasm_apply_data_relocs", "__dso_handle", "__tls_size", "__tls_align", "__set_stack_limits", "_emscripten_tls_init", "__wasm_init_tls", "__wasm_call_ctors", "__start_em_asm", "__stop_em_asm", "__start_em_js", "__stop_em_js"].includes(symName) || symName.startsWith("__em_js__"), "isInternalSym");
+  var uleb128EncodeWithLen = /* @__PURE__ */ __name((arr) => {
+    const n = arr.length;
+    return [n % 128 | 128, n >> 7, ...arr];
+  }, "uleb128EncodeWithLen");
+  var wasmTypeCodes = {
+    "i": 127,
+    // i32
+    "p": 127,
+    // i32
+    "j": 126,
+    // i64
+    "f": 125,
+    // f32
+    "d": 124,
+    // f64
+    "e": 111
+  };
+  var generateTypePack = /* @__PURE__ */ __name((types) => uleb128EncodeWithLen(Array.from(types, (type) => {
+    var code = wasmTypeCodes[type];
+    return code;
+  })), "generateTypePack");
+  var convertJsFunctionToWasm = /* @__PURE__ */ __name((func2, sig) => {
+    var bytes = Uint8Array.of(
+      0,
+      97,
+      115,
+      109,
+      // magic ("\0asm")
+      1,
+      0,
+      0,
+      0,
+      // version: 1
+      1,
+      ...uleb128EncodeWithLen([
+        1,
+        // count: 1
+        96,
+        // param types
+        ...generateTypePack(sig.slice(1)),
+        // return types (for now only supporting [] if `void` and single [T] otherwise)
+        ...generateTypePack(sig[0] === "v" ? "" : sig[0])
+      ]),
+      // The rest of the module is static
+      2,
+      7,
+      // import section
+      // (import "e" "f" (func 0 (type 0)))
+      1,
+      1,
+      101,
+      1,
+      102,
+      0,
+      0,
+      7,
+      5,
+      // export section
+      // (export "f" (func 0 (type 0)))
+      1,
+      1,
+      102,
+      0,
+      0
+    );
+    var module2 = new WebAssembly.Module(bytes);
+    var instance2 = new WebAssembly.Instance(module2, {
+      "e": {
+        "f": func2
+      }
+    });
+    var wrappedFunc = instance2.exports["f"];
+    return wrappedFunc;
+  }, "convertJsFunctionToWasm");
+  var wasmTableMirror = [];
+  var wasmTable = new WebAssembly.Table({
+    "initial": 31,
+    "element": "anyfunc"
+  });
+  var getWasmTableEntry = /* @__PURE__ */ __name((funcPtr) => {
+    var func2 = wasmTableMirror[funcPtr];
+    if (!func2) {
+      wasmTableMirror[funcPtr] = func2 = wasmTable.get(funcPtr);
+    }
+    return func2;
+  }, "getWasmTableEntry");
+  var updateTableMap = /* @__PURE__ */ __name((offset, count) => {
+    if (functionsInTableMap) {
+      for (var i2 = offset; i2 < offset + count; i2++) {
+        var item = getWasmTableEntry(i2);
+        if (item) {
+          functionsInTableMap.set(item, i2);
         }
-        // shouldRunNow refers to calling main(), not run().
-        var shouldRunNow = true;
-        if (Module["noInitialRun"]) shouldRunNow = false;
-        run();
-        // end include: postamble.js
-        // include: /src/lib/binding_web/binding.js
-        /* eslint-disable-next-line spaced-comment */ /// <reference types="emscripten" />
-        /* eslint-disable-next-line spaced-comment */ /// <reference path="tree-sitter-web.d.ts"/>
-        const C = Module;
-        const INTERNAL = {};
-        const SIZE_OF_INT = 4;
-        const SIZE_OF_CURSOR = 4 * SIZE_OF_INT;
-        const SIZE_OF_NODE = 5 * SIZE_OF_INT;
-        const SIZE_OF_POINT = 2 * SIZE_OF_INT;
-        const SIZE_OF_RANGE = 2 * SIZE_OF_INT + 2 * SIZE_OF_POINT;
-        const ZERO_POINT = {
-          row: 0,
-          column: 0
-        };
-        const QUERY_WORD_REGEX = /[\w-.]*/g;
-        const PREDICATE_STEP_TYPE_CAPTURE = 1;
-        const PREDICATE_STEP_TYPE_STRING = 2;
-        const LANGUAGE_FUNCTION_REGEX = /^_?tree_sitter_\w+/;
-        let VERSION;
-        let MIN_COMPATIBLE_VERSION;
-        let TRANSFER_BUFFER;
-        let currentParseCallback;
-        // eslint-disable-next-line no-unused-vars
-        let currentLogCallback;
-        // eslint-disable-next-line no-unused-vars
-        class ParserImpl {
-          static init() {
-            TRANSFER_BUFFER = C._ts_init();
-            VERSION = getValue(TRANSFER_BUFFER, "i32");
-            MIN_COMPATIBLE_VERSION = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-          }
-          initialize() {
-            C._ts_parser_new_wasm();
-            this[0] = getValue(TRANSFER_BUFFER, "i32");
-            this[1] = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-          }
-          delete() {
-            C._ts_parser_delete(this[0]);
-            C._free(this[1]);
-            this[0] = 0;
-            this[1] = 0;
-          }
-          setLanguage(language) {
-            let address;
-            if (!language) {
-              address = 0;
-              language = null;
-            } else if (language.constructor === Language) {
-              address = language[0];
-              const version = C._ts_language_version(address);
-              if (version < MIN_COMPATIBLE_VERSION || VERSION < version) {
-                throw new Error(`Incompatible language version ${version}. ` + `Compatibility range ${MIN_COMPATIBLE_VERSION} through ${VERSION}.`);
-              }
-            } else {
-              throw new Error("Argument must be a Language");
-            }
-            this.language = language;
-            C._ts_parser_set_language(this[0], address);
-            return this;
-          }
-          getLanguage() {
-            return this.language;
-          }
-          parse(callback, oldTree, options) {
-            if (typeof callback === "string") {
-              currentParseCallback = (index, _) => callback.slice(index);
-            } else if (typeof callback === "function") {
-              currentParseCallback = callback;
-            } else {
-              throw new Error("Argument must be a string or a function");
-            }
-            if (this.logCallback) {
-              currentLogCallback = this.logCallback;
-              C._ts_parser_enable_logger_wasm(this[0], 1);
-            } else {
-              currentLogCallback = null;
-              C._ts_parser_enable_logger_wasm(this[0], 0);
-            }
-            let rangeCount = 0;
-            let rangeAddress = 0;
-            if (options?.includedRanges) {
-              rangeCount = options.includedRanges.length;
-              rangeAddress = C._calloc(rangeCount, SIZE_OF_RANGE);
-              let address = rangeAddress;
-              for (let i = 0; i < rangeCount; i++) {
-                marshalRange(address, options.includedRanges[i]);
-                address += SIZE_OF_RANGE;
-              }
-            }
-            const treeAddress = C._ts_parser_parse_wasm(this[0], this[1], oldTree ? oldTree[0] : 0, rangeAddress, rangeCount);
-            if (!treeAddress) {
-              currentParseCallback = null;
-              currentLogCallback = null;
-              throw new Error("Parsing failed");
-            }
-            const result = new Tree(INTERNAL, treeAddress, this.language, currentParseCallback);
-            currentParseCallback = null;
-            currentLogCallback = null;
-            return result;
-          }
-          reset() {
-            C._ts_parser_reset(this[0]);
-          }
-          getIncludedRanges() {
-            C._ts_parser_included_ranges_wasm(this[0]);
-            const count = getValue(TRANSFER_BUFFER, "i32");
-            const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const result = new Array(count);
-            if (count > 0) {
-              let address = buffer;
-              for (let i = 0; i < count; i++) {
-                result[i] = unmarshalRange(address);
-                address += SIZE_OF_RANGE;
-              }
-              C._free(buffer);
-            }
-            return result;
-          }
-          getTimeoutMicros() {
-            return C._ts_parser_timeout_micros(this[0]);
-          }
-          setTimeoutMicros(timeout) {
-            C._ts_parser_set_timeout_micros(this[0], timeout);
-          }
-          setLogger(callback) {
-            if (!callback) {
-              callback = null;
-            } else if (typeof callback !== "function") {
-              throw new Error("Logger callback must be a function");
-            }
-            this.logCallback = callback;
-            return this;
-          }
-          getLogger() {
-            return this.logCallback;
-          }
+      }
+    }
+  }, "updateTableMap");
+  var functionsInTableMap;
+  var getFunctionAddress = /* @__PURE__ */ __name((func2) => {
+    if (!functionsInTableMap) {
+      functionsInTableMap = /* @__PURE__ */ new WeakMap();
+      updateTableMap(0, wasmTable.length);
+    }
+    return functionsInTableMap.get(func2) || 0;
+  }, "getFunctionAddress");
+  var freeTableIndexes = [];
+  var getEmptyTableSlot = /* @__PURE__ */ __name(() => {
+    if (freeTableIndexes.length) {
+      return freeTableIndexes.pop();
+    }
+    return wasmTable["grow"](1);
+  }, "getEmptyTableSlot");
+  var setWasmTableEntry = /* @__PURE__ */ __name((idx, func2) => {
+    wasmTable.set(idx, func2);
+    wasmTableMirror[idx] = wasmTable.get(idx);
+  }, "setWasmTableEntry");
+  var addFunction = /* @__PURE__ */ __name((func2, sig) => {
+    var rtn = getFunctionAddress(func2);
+    if (rtn) {
+      return rtn;
+    }
+    var ret = getEmptyTableSlot();
+    try {
+      setWasmTableEntry(ret, func2);
+    } catch (err2) {
+      if (!(err2 instanceof TypeError)) {
+        throw err2;
+      }
+      var wrapped = convertJsFunctionToWasm(func2, sig);
+      setWasmTableEntry(ret, wrapped);
+    }
+    functionsInTableMap.set(func2, ret);
+    return ret;
+  }, "addFunction");
+  var updateGOT = /* @__PURE__ */ __name((exports, replace) => {
+    for (var symName in exports) {
+      if (isInternalSym(symName)) {
+        continue;
+      }
+      var value = exports[symName];
+      GOT[symName] ||= new WebAssembly.Global({
+        "value": "i32",
+        "mutable": true
+      });
+      if (replace || GOT[symName].value == 0) {
+        if (typeof value == "function") {
+          GOT[symName].value = addFunction(value);
+        } else if (typeof value == "number") {
+          GOT[symName].value = value;
+        } else {
+          err(`unhandled export type for '${symName}': ${typeof value}`);
         }
-        class Tree {
-          constructor(internal, address, language, textCallback) {
-            assertInternal(internal);
-            this[0] = address;
-            this.language = language;
-            this.textCallback = textCallback;
-          }
-          copy() {
-            const address = C._ts_tree_copy(this[0]);
-            return new Tree(INTERNAL, address, this.language, this.textCallback);
-          }
-          delete() {
-            C._ts_tree_delete(this[0]);
-            this[0] = 0;
-          }
-          edit(edit) {
-            marshalEdit(edit);
-            C._ts_tree_edit_wasm(this[0]);
-          }
-          get rootNode() {
-            C._ts_tree_root_node_wasm(this[0]);
-            return unmarshalNode(this);
-          }
-          rootNodeWithOffset(offsetBytes, offsetExtent) {
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            setValue(address, offsetBytes, "i32");
-            marshalPoint(address + SIZE_OF_INT, offsetExtent);
-            C._ts_tree_root_node_with_offset_wasm(this[0]);
-            return unmarshalNode(this);
-          }
-          getLanguage() {
-            return this.language;
-          }
-          walk() {
-            return this.rootNode.walk();
-          }
-          getChangedRanges(other) {
-            if (other.constructor !== Tree) {
-              throw new TypeError("Argument must be a Tree");
-            }
-            C._ts_tree_get_changed_ranges_wasm(this[0], other[0]);
-            const count = getValue(TRANSFER_BUFFER, "i32");
-            const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const result = new Array(count);
-            if (count > 0) {
-              let address = buffer;
-              for (let i = 0; i < count; i++) {
-                result[i] = unmarshalRange(address);
-                address += SIZE_OF_RANGE;
-              }
-              C._free(buffer);
-            }
-            return result;
-          }
-          getIncludedRanges() {
-            C._ts_tree_included_ranges_wasm(this[0]);
-            const count = getValue(TRANSFER_BUFFER, "i32");
-            const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const result = new Array(count);
-            if (count > 0) {
-              let address = buffer;
-              for (let i = 0; i < count; i++) {
-                result[i] = unmarshalRange(address);
-                address += SIZE_OF_RANGE;
-              }
-              C._free(buffer);
-            }
-            return result;
-          }
+      }
+    }
+  }, "updateGOT");
+  var relocateExports = /* @__PURE__ */ __name((exports, memoryBase2, replace) => {
+    var relocated = {};
+    for (var e in exports) {
+      var value = exports[e];
+      if (typeof value == "object") {
+        value = value.value;
+      }
+      if (typeof value == "number") {
+        value += memoryBase2;
+      }
+      relocated[e] = value;
+    }
+    updateGOT(relocated, replace);
+    return relocated;
+  }, "relocateExports");
+  var isSymbolDefined = /* @__PURE__ */ __name((symName) => {
+    var existing = wasmImports[symName];
+    if (!existing || existing.stub) {
+      return false;
+    }
+    return true;
+  }, "isSymbolDefined");
+  var dynCall = /* @__PURE__ */ __name((sig, ptr, args2 = [], promising = false) => {
+    var func2 = getWasmTableEntry(ptr);
+    var rtn = func2(...args2);
+    function convert(rtn2) {
+      return rtn2;
+    }
+    __name(convert, "convert");
+    return convert(rtn);
+  }, "dynCall");
+  var stackSave = /* @__PURE__ */ __name(() => _emscripten_stack_get_current(), "stackSave");
+  var stackRestore = /* @__PURE__ */ __name((val) => __emscripten_stack_restore(val), "stackRestore");
+  var createInvokeFunction = /* @__PURE__ */ __name((sig) => (ptr, ...args2) => {
+    var sp = stackSave();
+    try {
+      return dynCall(sig, ptr, args2);
+    } catch (e) {
+      stackRestore(sp);
+      if (e !== e + 0) throw e;
+      _setThrew(1, 0);
+      if (sig[0] == "j") return 0n;
+    }
+  }, "createInvokeFunction");
+  var resolveGlobalSymbol = /* @__PURE__ */ __name((symName, direct = false) => {
+    var sym;
+    if (isSymbolDefined(symName)) {
+      sym = wasmImports[symName];
+    } else if (symName.startsWith("invoke_")) {
+      sym = wasmImports[symName] = createInvokeFunction(symName.split("_")[1]);
+    }
+    return {
+      sym,
+      name: symName
+    };
+  }, "resolveGlobalSymbol");
+  var onPostCtors = [];
+  var addOnPostCtor = /* @__PURE__ */ __name((cb) => onPostCtors.push(cb), "addOnPostCtor");
+  var UTF8ToString = /* @__PURE__ */ __name((ptr, maxBytesToRead, ignoreNul) => ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "", "UTF8ToString");
+  var loadWebAssemblyModule = /* @__PURE__ */ __name((binary, flags, libName, localScope, handle) => {
+    var metadata = getDylinkMetadata(binary);
+    function loadModule() {
+      var memAlign = Math.pow(2, metadata.memoryAlign);
+      var memoryBase = metadata.memorySize ? alignMemory(getMemory(metadata.memorySize + memAlign), memAlign) : 0;
+      var tableBase = metadata.tableSize ? wasmTable.length : 0;
+      if (handle) {
+        HEAP8[handle + 8] = 1;
+        LE_HEAP_STORE_U32((handle + 12 >> 2) * 4, memoryBase);
+        LE_HEAP_STORE_I32((handle + 16 >> 2) * 4, metadata.memorySize);
+        LE_HEAP_STORE_U32((handle + 20 >> 2) * 4, tableBase);
+        LE_HEAP_STORE_I32((handle + 24 >> 2) * 4, metadata.tableSize);
+      }
+      if (metadata.tableSize) {
+        wasmTable.grow(metadata.tableSize);
+      }
+      var moduleExports;
+      function resolveSymbol(sym) {
+        var resolved = resolveGlobalSymbol(sym).sym;
+        if (!resolved && localScope) {
+          resolved = localScope[sym];
         }
-        class Node {
-          constructor(internal, tree) {
-            assertInternal(internal);
-            this.tree = tree;
-          }
-          get typeId() {
-            marshalNode(this);
-            return C._ts_node_symbol_wasm(this.tree[0]);
-          }
-          get grammarId() {
-            marshalNode(this);
-            return C._ts_node_grammar_symbol_wasm(this.tree[0]);
-          }
-          get type() {
-            return this.tree.language.types[this.typeId] || "ERROR";
-          }
-          get grammarType() {
-            return this.tree.language.types[this.grammarId] || "ERROR";
-          }
-          get endPosition() {
-            marshalNode(this);
-            C._ts_node_end_point_wasm(this.tree[0]);
-            return unmarshalPoint(TRANSFER_BUFFER);
-          }
-          get endIndex() {
-            marshalNode(this);
-            return C._ts_node_end_index_wasm(this.tree[0]);
-          }
-          get text() {
-            return getText(this.tree, this.startIndex, this.endIndex);
-          }
-          get parseState() {
-            marshalNode(this);
-            return C._ts_node_parse_state_wasm(this.tree[0]);
-          }
-          get nextParseState() {
-            marshalNode(this);
-            return C._ts_node_next_parse_state_wasm(this.tree[0]);
-          }
-          get isNamed() {
-            marshalNode(this);
-            return C._ts_node_is_named_wasm(this.tree[0]) === 1;
-          }
-          get hasError() {
-            marshalNode(this);
-            return C._ts_node_has_error_wasm(this.tree[0]) === 1;
-          }
-          get hasChanges() {
-            marshalNode(this);
-            return C._ts_node_has_changes_wasm(this.tree[0]) === 1;
-          }
-          get isError() {
-            marshalNode(this);
-            return C._ts_node_is_error_wasm(this.tree[0]) === 1;
-          }
-          get isMissing() {
-            marshalNode(this);
-            return C._ts_node_is_missing_wasm(this.tree[0]) === 1;
-          }
-          get isExtra() {
-            marshalNode(this);
-            return C._ts_node_is_extra_wasm(this.tree[0]) === 1;
-          }
-          equals(other) {
-            return this.id === other.id;
-          }
-          child(index) {
-            marshalNode(this);
-            C._ts_node_child_wasm(this.tree[0], index);
-            return unmarshalNode(this.tree);
-          }
-          namedChild(index) {
-            marshalNode(this);
-            C._ts_node_named_child_wasm(this.tree[0], index);
-            return unmarshalNode(this.tree);
-          }
-          childForFieldId(fieldId) {
-            marshalNode(this);
-            C._ts_node_child_by_field_id_wasm(this.tree[0], fieldId);
-            return unmarshalNode(this.tree);
-          }
-          childForFieldName(fieldName) {
-            const fieldId = this.tree.language.fields.indexOf(fieldName);
-            if (fieldId !== -1) return this.childForFieldId(fieldId);
-            return null;
-          }
-          fieldNameForChild(index) {
-            marshalNode(this);
-            const address = C._ts_node_field_name_for_child_wasm(this.tree[0], index);
-            if (!address) {
-              return null;
-            }
-            const result = AsciiToString(address);
-            // must not free, the string memory is owned by the language
-            return result;
-          }
-          childrenForFieldName(fieldName) {
-            const fieldId = this.tree.language.fields.indexOf(fieldName);
-            if (fieldId !== -1 && fieldId !== 0) return this.childrenForFieldId(fieldId);
-            return [];
-          }
-          childrenForFieldId(fieldId) {
-            marshalNode(this);
-            C._ts_node_children_by_field_id_wasm(this.tree[0], fieldId);
-            const count = getValue(TRANSFER_BUFFER, "i32");
-            const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const result = new Array(count);
-            if (count > 0) {
-              let address = buffer;
-              for (let i = 0; i < count; i++) {
-                result[i] = unmarshalNode(this.tree, address);
-                address += SIZE_OF_NODE;
-              }
-              C._free(buffer);
-            }
-            return result;
-          }
-          firstChildForIndex(index) {
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            setValue(address, index, "i32");
-            C._ts_node_first_child_for_byte_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          firstNamedChildForIndex(index) {
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            setValue(address, index, "i32");
-            C._ts_node_first_named_child_for_byte_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get childCount() {
-            marshalNode(this);
-            return C._ts_node_child_count_wasm(this.tree[0]);
-          }
-          get namedChildCount() {
-            marshalNode(this);
-            return C._ts_node_named_child_count_wasm(this.tree[0]);
-          }
-          get firstChild() {
-            return this.child(0);
-          }
-          get firstNamedChild() {
-            return this.namedChild(0);
-          }
-          get lastChild() {
-            return this.child(this.childCount - 1);
-          }
-          get lastNamedChild() {
-            return this.namedChild(this.namedChildCount - 1);
-          }
-          get children() {
-            if (!this._children) {
-              marshalNode(this);
-              C._ts_node_children_wasm(this.tree[0]);
-              const count = getValue(TRANSFER_BUFFER, "i32");
-              const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-              this._children = new Array(count);
-              if (count > 0) {
-                let address = buffer;
-                for (let i = 0; i < count; i++) {
-                  this._children[i] = unmarshalNode(this.tree, address);
-                  address += SIZE_OF_NODE;
-                }
-                C._free(buffer);
-              }
-            }
-            return this._children;
-          }
-          get namedChildren() {
-            if (!this._namedChildren) {
-              marshalNode(this);
-              C._ts_node_named_children_wasm(this.tree[0]);
-              const count = getValue(TRANSFER_BUFFER, "i32");
-              const buffer = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-              this._namedChildren = new Array(count);
-              if (count > 0) {
-                let address = buffer;
-                for (let i = 0; i < count; i++) {
-                  this._namedChildren[i] = unmarshalNode(this.tree, address);
-                  address += SIZE_OF_NODE;
-                }
-                C._free(buffer);
-              }
-            }
-            return this._namedChildren;
-          }
-          descendantsOfType(types, startPosition, endPosition) {
-            if (!Array.isArray(types)) types = [ types ];
-            if (!startPosition) startPosition = ZERO_POINT;
-            if (!endPosition) endPosition = ZERO_POINT;
-            // Convert the type strings to numeric type symbols.
-            const symbols = [];
-            const typesBySymbol = this.tree.language.types;
-            for (let i = 0, n = typesBySymbol.length; i < n; i++) {
-              if (types.includes(typesBySymbol[i])) {
-                symbols.push(i);
-              }
-            }
-            // Copy the array of symbols to the WASM heap.
-            const symbolsAddress = C._malloc(SIZE_OF_INT * symbols.length);
-            for (let i = 0, n = symbols.length; i < n; i++) {
-              setValue(symbolsAddress + i * SIZE_OF_INT, symbols[i], "i32");
-            }
-            // Call the C API to compute the descendants.
-            marshalNode(this);
-            C._ts_node_descendants_of_type_wasm(this.tree[0], symbolsAddress, symbols.length, startPosition.row, startPosition.column, endPosition.row, endPosition.column);
-            // Instantiate the nodes based on the data returned.
-            const descendantCount = getValue(TRANSFER_BUFFER, "i32");
-            const descendantAddress = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const result = new Array(descendantCount);
-            if (descendantCount > 0) {
-              let address = descendantAddress;
-              for (let i = 0; i < descendantCount; i++) {
-                result[i] = unmarshalNode(this.tree, address);
-                address += SIZE_OF_NODE;
-              }
-            }
-            // Free the intermediate buffers
-            C._free(descendantAddress);
-            C._free(symbolsAddress);
-            return result;
-          }
-          get nextSibling() {
-            marshalNode(this);
-            C._ts_node_next_sibling_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get previousSibling() {
-            marshalNode(this);
-            C._ts_node_prev_sibling_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get nextNamedSibling() {
-            marshalNode(this);
-            C._ts_node_next_named_sibling_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get previousNamedSibling() {
-            marshalNode(this);
-            C._ts_node_prev_named_sibling_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get descendantCount() {
-            marshalNode(this);
-            return C._ts_node_descendant_count_wasm(this.tree[0]);
-          }
-          get parent() {
-            marshalNode(this);
-            C._ts_node_parent_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          descendantForIndex(start, end = start) {
-            if (typeof start !== "number" || typeof end !== "number") {
-              throw new Error("Arguments must be numbers");
-            }
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            setValue(address, start, "i32");
-            setValue(address + SIZE_OF_INT, end, "i32");
-            C._ts_node_descendant_for_index_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          namedDescendantForIndex(start, end = start) {
-            if (typeof start !== "number" || typeof end !== "number") {
-              throw new Error("Arguments must be numbers");
-            }
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            setValue(address, start, "i32");
-            setValue(address + SIZE_OF_INT, end, "i32");
-            C._ts_node_named_descendant_for_index_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          descendantForPosition(start, end = start) {
-            if (!isPoint(start) || !isPoint(end)) {
-              throw new Error("Arguments must be {row, column} objects");
-            }
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            marshalPoint(address, start);
-            marshalPoint(address + SIZE_OF_POINT, end);
-            C._ts_node_descendant_for_position_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          namedDescendantForPosition(start, end = start) {
-            if (!isPoint(start) || !isPoint(end)) {
-              throw new Error("Arguments must be {row, column} objects");
-            }
-            marshalNode(this);
-            const address = TRANSFER_BUFFER + SIZE_OF_NODE;
-            marshalPoint(address, start);
-            marshalPoint(address + SIZE_OF_POINT, end);
-            C._ts_node_named_descendant_for_position_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          walk() {
-            marshalNode(this);
-            C._ts_tree_cursor_new_wasm(this.tree[0]);
-            return new TreeCursor(INTERNAL, this.tree);
-          }
-          toString() {
-            marshalNode(this);
-            const address = C._ts_node_to_string_wasm(this.tree[0]);
-            const result = AsciiToString(address);
-            C._free(address);
-            return result;
-          }
+        if (!resolved) {
+          resolved = moduleExports[sym];
         }
-        class TreeCursor {
-          constructor(internal, tree) {
-            assertInternal(internal);
-            this.tree = tree;
-            unmarshalTreeCursor(this);
+        return resolved;
+      }
+      __name(resolveSymbol, "resolveSymbol");
+      var proxyHandler = {
+        get(stubs, prop) {
+          switch (prop) {
+            case "__memory_base":
+              return memoryBase;
+            case "__table_base":
+              return tableBase;
           }
-          delete() {
-            marshalTreeCursor(this);
-            C._ts_tree_cursor_delete_wasm(this.tree[0]);
-            this[0] = this[1] = this[2] = 0;
+          if (prop in wasmImports && !wasmImports[prop].stub) {
+            var res = wasmImports[prop];
+            return res;
           }
-          reset(node) {
-            marshalNode(node);
-            marshalTreeCursor(this, TRANSFER_BUFFER + SIZE_OF_NODE);
-            C._ts_tree_cursor_reset_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-          }
-          resetTo(cursor) {
-            marshalTreeCursor(this, TRANSFER_BUFFER);
-            marshalTreeCursor(cursor, TRANSFER_BUFFER + SIZE_OF_CURSOR);
-            C._ts_tree_cursor_reset_to_wasm(this.tree[0], cursor.tree[0]);
-            unmarshalTreeCursor(this);
-          }
-          get nodeType() {
-            return this.tree.language.types[this.nodeTypeId] || "ERROR";
-          }
-          get nodeTypeId() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_node_type_id_wasm(this.tree[0]);
-          }
-          get nodeStateId() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_node_state_id_wasm(this.tree[0]);
-          }
-          get nodeId() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_node_id_wasm(this.tree[0]);
-          }
-          get nodeIsNamed() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_node_is_named_wasm(this.tree[0]) === 1;
-          }
-          get nodeIsMissing() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_node_is_missing_wasm(this.tree[0]) === 1;
-          }
-          get nodeText() {
-            marshalTreeCursor(this);
-            const startIndex = C._ts_tree_cursor_start_index_wasm(this.tree[0]);
-            const endIndex = C._ts_tree_cursor_end_index_wasm(this.tree[0]);
-            return getText(this.tree, startIndex, endIndex);
-          }
-          get startPosition() {
-            marshalTreeCursor(this);
-            C._ts_tree_cursor_start_position_wasm(this.tree[0]);
-            return unmarshalPoint(TRANSFER_BUFFER);
-          }
-          get endPosition() {
-            marshalTreeCursor(this);
-            C._ts_tree_cursor_end_position_wasm(this.tree[0]);
-            return unmarshalPoint(TRANSFER_BUFFER);
-          }
-          get startIndex() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_start_index_wasm(this.tree[0]);
-          }
-          get endIndex() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_end_index_wasm(this.tree[0]);
-          }
-          get currentNode() {
-            marshalTreeCursor(this);
-            C._ts_tree_cursor_current_node_wasm(this.tree[0]);
-            return unmarshalNode(this.tree);
-          }
-          get currentFieldId() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_field_id_wasm(this.tree[0]);
-          }
-          get currentFieldName() {
-            return this.tree.language.fields[this.currentFieldId];
-          }
-          get currentDepth() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_depth_wasm(this.tree[0]);
-          }
-          get currentDescendantIndex() {
-            marshalTreeCursor(this);
-            return C._ts_tree_cursor_current_descendant_index_wasm(this.tree[0]);
-          }
-          gotoFirstChild() {
-            marshalTreeCursor(this);
-            const result = C._ts_tree_cursor_goto_first_child_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoLastChild() {
-            marshalTreeCursor(this);
-            const result = C._ts_tree_cursor_goto_last_child_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoFirstChildForIndex(goalIndex) {
-            marshalTreeCursor(this);
-            setValue(TRANSFER_BUFFER + SIZE_OF_CURSOR, goalIndex, "i32");
-            const result = C._ts_tree_cursor_goto_first_child_for_index_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoFirstChildForPosition(goalPosition) {
-            marshalTreeCursor(this);
-            marshalPoint(TRANSFER_BUFFER + SIZE_OF_CURSOR, goalPosition);
-            const result = C._ts_tree_cursor_goto_first_child_for_position_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoNextSibling() {
-            marshalTreeCursor(this);
-            const result = C._ts_tree_cursor_goto_next_sibling_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoPreviousSibling() {
-            marshalTreeCursor(this);
-            const result = C._ts_tree_cursor_goto_previous_sibling_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-          gotoDescendant(goalDescendantindex) {
-            marshalTreeCursor(this);
-            C._ts_tree_cursor_goto_descendant_wasm(this.tree[0], goalDescendantindex);
-            unmarshalTreeCursor(this);
-          }
-          gotoParent() {
-            marshalTreeCursor(this);
-            const result = C._ts_tree_cursor_goto_parent_wasm(this.tree[0]);
-            unmarshalTreeCursor(this);
-            return result === 1;
-          }
-        }
-        class Language {
-          constructor(internal, address) {
-            assertInternal(internal);
-            this[0] = address;
-            this.types = new Array(C._ts_language_symbol_count(this[0]));
-            for (let i = 0, n = this.types.length; i < n; i++) {
-              if (C._ts_language_symbol_type(this[0], i) < 2) {
-                this.types[i] = UTF8ToString(C._ts_language_symbol_name(this[0], i));
-              }
-            }
-            this.fields = new Array(C._ts_language_field_count(this[0]) + 1);
-            for (let i = 0, n = this.fields.length; i < n; i++) {
-              const fieldName = C._ts_language_field_name_for_id(this[0], i);
-              if (fieldName !== 0) {
-                this.fields[i] = UTF8ToString(fieldName);
-              } else {
-                this.fields[i] = null;
-              }
-            }
-          }
-          get version() {
-            return C._ts_language_version(this[0]);
-          }
-          get fieldCount() {
-            return this.fields.length - 1;
-          }
-          get stateCount() {
-            return C._ts_language_state_count(this[0]);
-          }
-          fieldIdForName(fieldName) {
-            const result = this.fields.indexOf(fieldName);
-            if (result !== -1) {
-              return result;
-            } else {
-              return null;
-            }
-          }
-          fieldNameForId(fieldId) {
-            return this.fields[fieldId] || null;
-          }
-          idForNodeType(type, named) {
-            const typeLength = lengthBytesUTF8(type);
-            const typeAddress = C._malloc(typeLength + 1);
-            stringToUTF8(type, typeAddress, typeLength + 1);
-            const result = C._ts_language_symbol_for_name(this[0], typeAddress, typeLength, named);
-            C._free(typeAddress);
-            return result || null;
-          }
-          get nodeTypeCount() {
-            return C._ts_language_symbol_count(this[0]);
-          }
-          nodeTypeForId(typeId) {
-            const name = C._ts_language_symbol_name(this[0], typeId);
-            return name ? UTF8ToString(name) : null;
-          }
-          nodeTypeIsNamed(typeId) {
-            return C._ts_language_type_is_named_wasm(this[0], typeId) ? true : false;
-          }
-          nodeTypeIsVisible(typeId) {
-            return C._ts_language_type_is_visible_wasm(this[0], typeId) ? true : false;
-          }
-          nextState(stateId, typeId) {
-            return C._ts_language_next_state(this[0], stateId, typeId);
-          }
-          lookaheadIterator(stateId) {
-            const address = C._ts_lookahead_iterator_new(this[0], stateId);
-            if (address) return new LookaheadIterable(INTERNAL, address, this);
-            return null;
-          }
-          query(source) {
-            const sourceLength = lengthBytesUTF8(source);
-            const sourceAddress = C._malloc(sourceLength + 1);
-            stringToUTF8(source, sourceAddress, sourceLength + 1);
-            const address = C._ts_query_new(this[0], sourceAddress, sourceLength, TRANSFER_BUFFER, TRANSFER_BUFFER + SIZE_OF_INT);
-            if (!address) {
-              const errorId = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-              const errorByte = getValue(TRANSFER_BUFFER, "i32");
-              const errorIndex = UTF8ToString(sourceAddress, errorByte).length;
-              const suffix = source.substr(errorIndex, 100).split("\n")[0];
-              let word = suffix.match(QUERY_WORD_REGEX)[0];
-              let error;
-              switch (errorId) {
-               case 2:
-                error = new RangeError(`Bad node name '${word}'`);
-                break;
-
-               case 3:
-                error = new RangeError(`Bad field name '${word}'`);
-                break;
-
-               case 4:
-                error = new RangeError(`Bad capture name @${word}`);
-                break;
-
-               case 5:
-                error = new TypeError(`Bad pattern structure at offset ${errorIndex}: '${suffix}'...`);
-                word = "";
-                break;
-
-               default:
-                error = new SyntaxError(`Bad syntax at offset ${errorIndex}: '${suffix}'...`);
-                word = "";
-                break;
-              }
-              error.index = errorIndex;
-              error.length = word.length;
-              C._free(sourceAddress);
-              throw error;
-            }
-            const stringCount = C._ts_query_string_count(address);
-            const captureCount = C._ts_query_capture_count(address);
-            const patternCount = C._ts_query_pattern_count(address);
-            const captureNames = new Array(captureCount);
-            const stringValues = new Array(stringCount);
-            for (let i = 0; i < captureCount; i++) {
-              const nameAddress = C._ts_query_capture_name_for_id(address, i, TRANSFER_BUFFER);
-              const nameLength = getValue(TRANSFER_BUFFER, "i32");
-              captureNames[i] = UTF8ToString(nameAddress, nameLength);
-            }
-            for (let i = 0; i < stringCount; i++) {
-              const valueAddress = C._ts_query_string_value_for_id(address, i, TRANSFER_BUFFER);
-              const nameLength = getValue(TRANSFER_BUFFER, "i32");
-              stringValues[i] = UTF8ToString(valueAddress, nameLength);
-            }
-            const setProperties = new Array(patternCount);
-            const assertedProperties = new Array(patternCount);
-            const refutedProperties = new Array(patternCount);
-            const predicates = new Array(patternCount);
-            const textPredicates = new Array(patternCount);
-            for (let i = 0; i < patternCount; i++) {
-              const predicatesAddress = C._ts_query_predicates_for_pattern(address, i, TRANSFER_BUFFER);
-              const stepCount = getValue(TRANSFER_BUFFER, "i32");
-              predicates[i] = [];
-              textPredicates[i] = [];
-              const steps = [];
-              let stepAddress = predicatesAddress;
-              for (let j = 0; j < stepCount; j++) {
-                const stepType = getValue(stepAddress, "i32");
-                stepAddress += SIZE_OF_INT;
-                const stepValueId = getValue(stepAddress, "i32");
-                stepAddress += SIZE_OF_INT;
-                if (stepType === PREDICATE_STEP_TYPE_CAPTURE) {
-                  steps.push({
-                    type: "capture",
-                    name: captureNames[stepValueId]
-                  });
-                } else if (stepType === PREDICATE_STEP_TYPE_STRING) {
-                  steps.push({
-                    type: "string",
-                    value: stringValues[stepValueId]
-                  });
-                } else if (steps.length > 0) {
-                  if (steps[0].type !== "string") {
-                    throw new Error("Predicates must begin with a literal value");
-                  }
-                  const operator = steps[0].value;
-                  let isPositive = true;
-                  let matchAll = true;
-                  let captureName;
-                  switch (operator) {
-                   case "any-not-eq?":
-                   case "not-eq?":
-                    isPositive = false;
-
-                   case "any-eq?":
-                   case "eq?":
-                    if (steps.length !== 3) {
-                      throw new Error(`Wrong number of arguments to \`#${operator}\` predicate. Expected 2, got ${steps.length - 1}`);
-                    }
-                    if (steps[1].type !== "capture") {
-                      throw new Error(`First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}"`);
-                    }
-                    matchAll = !operator.startsWith("any-");
-                    if (steps[2].type === "capture") {
-                      const captureName1 = steps[1].name;
-                      const captureName2 = steps[2].name;
-                      textPredicates[i].push(captures => {
-                        const nodes1 = [];
-                        const nodes2 = [];
-                        for (const c of captures) {
-                          if (c.name === captureName1) nodes1.push(c.node);
-                          if (c.name === captureName2) nodes2.push(c.node);
-                        }
-                        const compare = (n1, n2, positive) => positive ? n1.text === n2.text : n1.text !== n2.text;
-                        return matchAll ? nodes1.every(n1 => nodes2.some(n2 => compare(n1, n2, isPositive))) : nodes1.some(n1 => nodes2.some(n2 => compare(n1, n2, isPositive)));
-                      });
-                    } else {
-                      captureName = steps[1].name;
-                      const stringValue = steps[2].value;
-                      const matches = n => n.text === stringValue;
-                      const doesNotMatch = n => n.text !== stringValue;
-                      textPredicates[i].push(captures => {
-                        const nodes = [];
-                        for (const c of captures) {
-                          if (c.name === captureName) nodes.push(c.node);
-                        }
-                        const test = isPositive ? matches : doesNotMatch;
-                        return matchAll ? nodes.every(test) : nodes.some(test);
-                      });
-                    }
-                    break;
-
-                   case "any-not-match?":
-                   case "not-match?":
-                    isPositive = false;
-
-                   case "any-match?":
-                   case "match?":
-                    if (steps.length !== 3) {
-                      throw new Error(`Wrong number of arguments to \`#${operator}\` predicate. Expected 2, got ${steps.length - 1}.`);
-                    }
-                    if (steps[1].type !== "capture") {
-                      throw new Error(`First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}".`);
-                    }
-                    if (steps[2].type !== "string") {
-                      throw new Error(`Second argument of \`#${operator}\` predicate must be a string. Got @${steps[2].value}.`);
-                    }
-                    captureName = steps[1].name;
-                    const regex = new RegExp(steps[2].value);
-                    matchAll = !operator.startsWith("any-");
-                    textPredicates[i].push(captures => {
-                      const nodes = [];
-                      for (const c of captures) {
-                        if (c.name === captureName) nodes.push(c.node.text);
-                      }
-                      const test = (text, positive) => positive ? regex.test(text) : !regex.test(text);
-                      if (nodes.length === 0) return !isPositive;
-                      return matchAll ? nodes.every(text => test(text, isPositive)) : nodes.some(text => test(text, isPositive));
-                    });
-                    break;
-
-                   case "set!":
-                    if (steps.length < 2 || steps.length > 3) {
-                      throw new Error(`Wrong number of arguments to \`#set!\` predicate. Expected 1 or 2. Got ${steps.length - 1}.`);
-                    }
-                    if (steps.some(s => s.type !== "string")) {
-                      throw new Error(`Arguments to \`#set!\` predicate must be a strings.".`);
-                    }
-                    if (!setProperties[i]) setProperties[i] = {};
-                    setProperties[i][steps[1].value] = steps[2] ? steps[2].value : null;
-                    break;
-
-                   case "is?":
-                   case "is-not?":
-                    if (steps.length < 2 || steps.length > 3) {
-                      throw new Error(`Wrong number of arguments to \`#${operator}\` predicate. Expected 1 or 2. Got ${steps.length - 1}.`);
-                    }
-                    if (steps.some(s => s.type !== "string")) {
-                      throw new Error(`Arguments to \`#${operator}\` predicate must be a strings.".`);
-                    }
-                    const properties = operator === "is?" ? assertedProperties : refutedProperties;
-                    if (!properties[i]) properties[i] = {};
-                    properties[i][steps[1].value] = steps[2] ? steps[2].value : null;
-                    break;
-
-                   case "not-any-of?":
-                    isPositive = false;
-
-                   case "any-of?":
-                    if (steps.length < 2) {
-                      throw new Error(`Wrong number of arguments to \`#${operator}\` predicate. Expected at least 1. Got ${steps.length - 1}.`);
-                    }
-                    if (steps[1].type !== "capture") {
-                      throw new Error(`First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}".`);
-                    }
-                    for (let i = 2; i < steps.length; i++) {
-                      if (steps[i].type !== "string") {
-                        throw new Error(`Arguments to \`#${operator}\` predicate must be a strings.".`);
-                      }
-                    }
-                    captureName = steps[1].name;
-                    const values = steps.slice(2).map(s => s.value);
-                    textPredicates[i].push(captures => {
-                      const nodes = [];
-                      for (const c of captures) {
-                        if (c.name === captureName) nodes.push(c.node.text);
-                      }
-                      if (nodes.length === 0) return !isPositive;
-                      return nodes.every(text => values.includes(text)) === isPositive;
-                    });
-                    break;
-
-                   default:
-                    predicates[i].push({
-                      operator: operator,
-                      operands: steps.slice(1)
-                    });
-                  }
-                  steps.length = 0;
-                }
-              }
-              Object.freeze(setProperties[i]);
-              Object.freeze(assertedProperties[i]);
-              Object.freeze(refutedProperties[i]);
-            }
-            C._free(sourceAddress);
-            return new Query(INTERNAL, address, captureNames, textPredicates, predicates, Object.freeze(setProperties), Object.freeze(assertedProperties), Object.freeze(refutedProperties));
-          }
-          static load(input) {
-            let bytes;
-            if (input instanceof Uint8Array) {
-              bytes = Promise.resolve(input);
-            } else {
-              const url = input;
-              if (typeof process !== "undefined" && process.versions && process.versions.node) {
-                const fs = require("fs");
-                bytes = Promise.resolve(fs.readFileSync(url));
-              } else {
-                bytes = fetch(url).then(response => response.arrayBuffer().then(buffer => {
-                  if (response.ok) {
-                    return new Uint8Array(buffer);
-                  } else {
-                    const body = new TextDecoder("utf-8").decode(buffer);
-                    throw new Error(`Language.load failed with status ${response.status}.\n\n${body}`);
-                  }
-                }));
-              }
-            }
-            return bytes.then(bytes => loadWebAssemblyModule(bytes, {
-              loadAsync: true
-            })).then(mod => {
-              const symbolNames = Object.keys(mod);
-              const functionName = symbolNames.find(key => LANGUAGE_FUNCTION_REGEX.test(key) && !key.includes("external_scanner_"));
-              if (!functionName) {
-                console.log(`Couldn't find language function in WASM file. Symbols:\n${JSON.stringify(symbolNames, null, 2)}`);
-              }
-              const languageAddress = mod[functionName]();
-              return new Language(INTERNAL, languageAddress);
-            });
-          }
-        }
-        class LookaheadIterable {
-          constructor(internal, address, language) {
-            assertInternal(internal);
-            this[0] = address;
-            this.language = language;
-          }
-          get currentTypeId() {
-            return C._ts_lookahead_iterator_current_symbol(this[0]);
-          }
-          get currentType() {
-            return this.language.types[this.currentTypeId] || "ERROR";
-          }
-          delete() {
-            C._ts_lookahead_iterator_delete(this[0]);
-            this[0] = 0;
-          }
-          resetState(stateId) {
-            return C._ts_lookahead_iterator_reset_state(this[0], stateId);
-          }
-          reset(language, stateId) {
-            if (C._ts_lookahead_iterator_reset(this[0], language[0], stateId)) {
-              this.language = language;
-              return true;
-            }
-            return false;
-          }
-          [Symbol.iterator]() {
-            const self = this;
-            return {
-              next() {
-                if (C._ts_lookahead_iterator_next(self[0])) {
-                  return {
-                    done: false,
-                    value: self.currentType
-                  };
-                }
-                return {
-                  done: true,
-                  value: ""
-                };
-              }
+          if (!(prop in stubs)) {
+            var resolved;
+            stubs[prop] = (...args2) => {
+              resolved ||= resolveSymbol(prop);
+              return resolved(...args2);
             };
           }
+          return stubs[prop];
         }
-        class Query {
-          constructor(internal, address, captureNames, textPredicates, predicates, setProperties, assertedProperties, refutedProperties) {
-            assertInternal(internal);
-            this[0] = address;
-            this.captureNames = captureNames;
-            this.textPredicates = textPredicates;
-            this.predicates = predicates;
-            this.setProperties = setProperties;
-            this.assertedProperties = assertedProperties;
-            this.refutedProperties = refutedProperties;
-            this.exceededMatchLimit = false;
-          }
-          delete() {
-            C._ts_query_delete(this[0]);
-            this[0] = 0;
-          }
-          matches(node, {startPosition: startPosition = ZERO_POINT, endPosition: endPosition = ZERO_POINT, startIndex: startIndex = 0, endIndex: endIndex = 0, matchLimit: matchLimit = 4294967295, maxStartDepth: maxStartDepth = 4294967295, timeoutMicros: timeoutMicros = 0} = {}) {
-            if (typeof matchLimit !== "number") {
-              throw new Error("Arguments must be numbers");
-            }
-            marshalNode(node);
-            C._ts_query_matches_wasm(this[0], node.tree[0], startPosition.row, startPosition.column, endPosition.row, endPosition.column, startIndex, endIndex, matchLimit, maxStartDepth, timeoutMicros);
-            const rawCount = getValue(TRANSFER_BUFFER, "i32");
-            const startAddress = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const didExceedMatchLimit = getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
-            const result = new Array(rawCount);
-            this.exceededMatchLimit = Boolean(didExceedMatchLimit);
-            let filteredCount = 0;
-            let address = startAddress;
-            for (let i = 0; i < rawCount; i++) {
-              const pattern = getValue(address, "i32");
-              address += SIZE_OF_INT;
-              const captureCount = getValue(address, "i32");
-              address += SIZE_OF_INT;
-              const captures = new Array(captureCount);
-              address = unmarshalCaptures(this, node.tree, address, captures);
-              if (this.textPredicates[pattern].every(p => p(captures))) {
-                result[filteredCount] = {
-                  pattern: pattern,
-                  captures: captures
-                };
-                const setProperties = this.setProperties[pattern];
-                if (setProperties) result[filteredCount].setProperties = setProperties;
-                const assertedProperties = this.assertedProperties[pattern];
-                if (assertedProperties) result[filteredCount].assertedProperties = assertedProperties;
-                const refutedProperties = this.refutedProperties[pattern];
-                if (refutedProperties) result[filteredCount].refutedProperties = refutedProperties;
-                filteredCount++;
-              }
-            }
-            result.length = filteredCount;
-            C._free(startAddress);
-            return result;
-          }
-          captures(node, {startPosition: startPosition = ZERO_POINT, endPosition: endPosition = ZERO_POINT, startIndex: startIndex = 0, endIndex: endIndex = 0, matchLimit: matchLimit = 4294967295, maxStartDepth: maxStartDepth = 4294967295, timeoutMicros: timeoutMicros = 0} = {}) {
-            if (typeof matchLimit !== "number") {
-              throw new Error("Arguments must be numbers");
-            }
-            marshalNode(node);
-            C._ts_query_captures_wasm(this[0], node.tree[0], startPosition.row, startPosition.column, endPosition.row, endPosition.column, startIndex, endIndex, matchLimit, maxStartDepth, timeoutMicros);
-            const count = getValue(TRANSFER_BUFFER, "i32");
-            const startAddress = getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
-            const didExceedMatchLimit = getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
-            const result = [];
-            this.exceededMatchLimit = Boolean(didExceedMatchLimit);
-            const captures = [];
-            let address = startAddress;
-            for (let i = 0; i < count; i++) {
-              const pattern = getValue(address, "i32");
-              address += SIZE_OF_INT;
-              const captureCount = getValue(address, "i32");
-              address += SIZE_OF_INT;
-              const captureIndex = getValue(address, "i32");
-              address += SIZE_OF_INT;
-              captures.length = captureCount;
-              address = unmarshalCaptures(this, node.tree, address, captures);
-              if (this.textPredicates[pattern].every(p => p(captures))) {
-                const capture = captures[captureIndex];
-                const setProperties = this.setProperties[pattern];
-                if (setProperties) capture.setProperties = setProperties;
-                const assertedProperties = this.assertedProperties[pattern];
-                if (assertedProperties) capture.assertedProperties = assertedProperties;
-                const refutedProperties = this.refutedProperties[pattern];
-                if (refutedProperties) capture.refutedProperties = refutedProperties;
-                result.push(capture);
-              }
-            }
-            C._free(startAddress);
-            return result;
-          }
-          predicatesForPattern(patternIndex) {
-            return this.predicates[patternIndex];
-          }
-          disableCapture(captureName) {
-            const captureNameLength = lengthBytesUTF8(captureName);
-            const captureNameAddress = C._malloc(captureNameLength + 1);
-            stringToUTF8(captureName, captureNameAddress, captureNameLength + 1);
-            C._ts_query_disable_capture(this[0], captureNameAddress, captureNameLength);
-            C._free(captureNameAddress);
-          }
-          didExceedMatchLimit() {
-            return this.exceededMatchLimit;
-          }
+      };
+      var proxy = new Proxy({}, proxyHandler);
+      currentModuleWeakSymbols = metadata.weakImports;
+      var info = {
+        "GOT.mem": new Proxy({}, GOTHandler),
+        "GOT.func": new Proxy({}, GOTHandler),
+        "env": proxy,
+        "wasi_snapshot_preview1": proxy
+      };
+      function postInstantiation(module, instance) {
+        updateTableMap(tableBase, metadata.tableSize);
+        moduleExports = relocateExports(instance.exports, memoryBase);
+        if (!flags.allowUndefined) {
+          reportUndefinedSymbols();
         }
-        function getText(tree, startIndex, endIndex) {
-          const length = endIndex - startIndex;
-          let result = tree.textCallback(startIndex, null, endIndex);
-          startIndex += result.length;
-          while (startIndex < endIndex) {
-            const string = tree.textCallback(startIndex, null, endIndex);
-            if (string && string.length > 0) {
-              startIndex += string.length;
-              result += string;
+        function addEmAsm(addr, body) {
+          var args = [];
+          var arity = 0;
+          for (; arity < 16; arity++) {
+            if (body.indexOf("$" + arity) != -1) {
+              args.push("$" + arity);
             } else {
               break;
             }
           }
-          if (startIndex > endIndex) {
-            result = result.slice(0, length);
+          args = args.join(",");
+          var func = `(${args}) => { ${body} };`;
+          eval(func);
+        }
+        __name(addEmAsm, "addEmAsm");
+        if ("__start_em_asm" in moduleExports) {
+          var start = moduleExports["__start_em_asm"];
+          var stop = moduleExports["__stop_em_asm"];
+          while (start < stop) {
+            var jsString = UTF8ToString(start);
+            addEmAsm(start, jsString);
+            start = HEAPU8.indexOf(0, start) + 1;
           }
-          return result;
         }
-        function unmarshalCaptures(query, tree, address, result) {
-          for (let i = 0, n = result.length; i < n; i++) {
-            const captureIndex = getValue(address, "i32");
-            address += SIZE_OF_INT;
-            const node = unmarshalNode(tree, address);
-            address += SIZE_OF_NODE;
-            result[i] = {
-              name: query.captureNames[captureIndex],
-              node: node
-            };
+        function addEmJs(name, cSig, body) {
+          var jsArgs = [];
+          cSig = cSig.slice(1, -1);
+          if (cSig != "void") {
+            cSig = cSig.split(",");
+            for (var i in cSig) {
+              var jsArg = cSig[i].split(" ").pop();
+              jsArgs.push(jsArg.replace("*", ""));
+            }
           }
-          return address;
+          var func = `(${jsArgs}) => ${body};`;
+          moduleExports[name] = eval(func);
         }
-        function assertInternal(x) {
-          if (x !== INTERNAL) throw new Error("Illegal constructor");
+        __name(addEmJs, "addEmJs");
+        for (var name in moduleExports) {
+          if (name.startsWith("__em_js__")) {
+            var start = moduleExports[name];
+            var jsString = UTF8ToString(start);
+            var parts = jsString.split("<::>");
+            addEmJs(name.replace("__em_js__", ""), parts[0], parts[1]);
+            delete moduleExports[name];
+          }
         }
-        function isPoint(point) {
-          return (point && typeof point.row === "number" && typeof point.column === "number");
+        var applyRelocs = moduleExports["__wasm_apply_data_relocs"];
+        if (applyRelocs) {
+          if (runtimeInitialized) {
+            applyRelocs();
+          } else {
+            __RELOC_FUNCS__.push(applyRelocs);
+          }
         }
-        function marshalNode(node) {
-          let address = TRANSFER_BUFFER;
-          setValue(address, node.id, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, node.startIndex, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, node.startPosition.row, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, node.startPosition.column, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, node[0], "i32");
+        var init = moduleExports["__wasm_call_ctors"];
+        if (init) {
+          if (runtimeInitialized) {
+            init();
+          } else {
+            addOnPostCtor(init);
+          }
         }
-        function unmarshalNode(tree, address = TRANSFER_BUFFER) {
-          const id = getValue(address, "i32");
-          address += SIZE_OF_INT;
-          if (id === 0) return null;
-          const index = getValue(address, "i32");
-          address += SIZE_OF_INT;
-          const row = getValue(address, "i32");
-          address += SIZE_OF_INT;
-          const column = getValue(address, "i32");
-          address += SIZE_OF_INT;
-          const other = getValue(address, "i32");
-          const result = new Node(INTERNAL, tree);
-          result.id = id;
-          result.startIndex = index;
-          result.startPosition = {
-            row: row,
-            column: column
-          };
-          result[0] = other;
-          return result;
+        return moduleExports;
+      }
+      __name(postInstantiation, "postInstantiation");
+      if (flags.loadAsync) {
+        return (async () => {
+          var instance2;
+          if (binary instanceof WebAssembly.Module) {
+            instance2 = new WebAssembly.Instance(binary, info);
+          } else {
+            ({ module: binary, instance: instance2 } = await WebAssembly.instantiate(binary, info));
+          }
+          return postInstantiation(binary, instance2);
+        })();
+      }
+      var module = binary instanceof WebAssembly.Module ? binary : new WebAssembly.Module(binary);
+      var instance = new WebAssembly.Instance(module, info);
+      return postInstantiation(module, instance);
+    }
+    __name(loadModule, "loadModule");
+    flags = {
+      ...flags,
+      rpath: {
+        parentLibPath: libName,
+        paths: metadata.runtimePaths
+      }
+    };
+    if (flags.loadAsync) {
+      return metadata.neededDynlibs.reduce((chain, dynNeeded) => chain.then(() => loadDynamicLibrary(dynNeeded, flags, localScope)), Promise.resolve()).then(loadModule);
+    }
+    metadata.neededDynlibs.forEach((needed) => loadDynamicLibrary(needed, flags, localScope));
+    return loadModule();
+  }, "loadWebAssemblyModule");
+  var mergeLibSymbols = /* @__PURE__ */ __name((exports, libName2) => {
+    for (var [sym, exp] of Object.entries(exports)) {
+      const setImport = /* @__PURE__ */ __name((target) => {
+        if (!isSymbolDefined(target)) {
+          wasmImports[target] = exp;
         }
-        function marshalTreeCursor(cursor, address = TRANSFER_BUFFER) {
-          setValue(address + 0 * SIZE_OF_INT, cursor[0], "i32");
-          setValue(address + 1 * SIZE_OF_INT, cursor[1], "i32");
-          setValue(address + 2 * SIZE_OF_INT, cursor[2], "i32");
-          setValue(address + 3 * SIZE_OF_INT, cursor[3], "i32");
+      }, "setImport");
+      setImport(sym);
+      const main_alias = "__main_argc_argv";
+      if (sym == "main") {
+        setImport(main_alias);
+      }
+      if (sym == main_alias) {
+        setImport("main");
+      }
+    }
+  }, "mergeLibSymbols");
+  var asyncLoad = /* @__PURE__ */ __name(async (url) => {
+    var arrayBuffer = await readAsync(url);
+    return new Uint8Array(arrayBuffer);
+  }, "asyncLoad");
+  function loadDynamicLibrary(libName2, flags2 = {
+    global: true,
+    nodelete: true
+  }, localScope2, handle2) {
+    var dso = LDSO.loadedLibsByName[libName2];
+    if (dso) {
+      if (!flags2.global) {
+        if (localScope2) {
+          Object.assign(localScope2, dso.exports);
         }
-        function unmarshalTreeCursor(cursor) {
-          cursor[0] = getValue(TRANSFER_BUFFER + 0 * SIZE_OF_INT, "i32");
-          cursor[1] = getValue(TRANSFER_BUFFER + 1 * SIZE_OF_INT, "i32");
-          cursor[2] = getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
-          cursor[3] = getValue(TRANSFER_BUFFER + 3 * SIZE_OF_INT, "i32");
+      } else if (!dso.global) {
+        dso.global = true;
+        mergeLibSymbols(dso.exports, libName2);
+      }
+      if (flags2.nodelete && dso.refcount !== Infinity) {
+        dso.refcount = Infinity;
+      }
+      dso.refcount++;
+      if (handle2) {
+        LDSO.loadedLibsByHandle[handle2] = dso;
+      }
+      return flags2.loadAsync ? Promise.resolve(true) : true;
+    }
+    dso = newDSO(libName2, handle2, "loading");
+    dso.refcount = flags2.nodelete ? Infinity : 1;
+    dso.global = flags2.global;
+    function loadLibData() {
+      if (handle2) {
+        var data = LE_HEAP_LOAD_U32((handle2 + 28 >> 2) * 4);
+        var dataSize = LE_HEAP_LOAD_U32((handle2 + 32 >> 2) * 4);
+        if (data && dataSize) {
+          var libData = HEAP8.slice(data, data + dataSize);
+          return flags2.loadAsync ? Promise.resolve(libData) : libData;
         }
-        function marshalPoint(address, point) {
-          setValue(address, point.row, "i32");
-          setValue(address + SIZE_OF_INT, point.column, "i32");
-        }
-        function unmarshalPoint(address) {
-          const result = {
-            row: getValue(address, "i32") >>> 0,
-            column: getValue(address + SIZE_OF_INT, "i32") >>> 0
-          };
-          return result;
-        }
-        function marshalRange(address, range) {
-          marshalPoint(address, range.startPosition);
-          address += SIZE_OF_POINT;
-          marshalPoint(address, range.endPosition);
-          address += SIZE_OF_POINT;
-          setValue(address, range.startIndex, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, range.endIndex, "i32");
-          address += SIZE_OF_INT;
-        }
-        function unmarshalRange(address) {
-          const result = {};
-          result.startPosition = unmarshalPoint(address);
-          address += SIZE_OF_POINT;
-          result.endPosition = unmarshalPoint(address);
-          address += SIZE_OF_POINT;
-          result.startIndex = getValue(address, "i32") >>> 0;
-          address += SIZE_OF_INT;
-          result.endIndex = getValue(address, "i32") >>> 0;
-          return result;
-        }
-        function marshalEdit(edit) {
-          let address = TRANSFER_BUFFER;
-          marshalPoint(address, edit.startPosition);
-          address += SIZE_OF_POINT;
-          marshalPoint(address, edit.oldEndPosition);
-          address += SIZE_OF_POINT;
-          marshalPoint(address, edit.newEndPosition);
-          address += SIZE_OF_POINT;
-          setValue(address, edit.startIndex, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, edit.oldEndIndex, "i32");
-          address += SIZE_OF_INT;
-          setValue(address, edit.newEndIndex, "i32");
-          address += SIZE_OF_INT;
-        }
-        // end include: /src/lib/binding_web/binding.js
-        // include: /src/lib/binding_web/suffix.js
-        for (const name of Object.getOwnPropertyNames(ParserImpl.prototype)) {
-          Object.defineProperty(Parser.prototype, name, {
-            value: ParserImpl.prototype[name],
-            enumerable: false,
-            writable: false
-          });
-        }
-        Parser.Language = Language;
-        Module.onRuntimeInitialized = () => {
-          ParserImpl.init();
-          resolveInitPromise();
-        };
+      }
+      var libFile = locateFile(libName2);
+      if (flags2.loadAsync) {
+        return asyncLoad(libFile);
+      }
+      if (!readBinary) {
+        throw new Error(`${libFile}: file not found, and synchronous loading of external files is not available`);
+      }
+      return readBinary(libFile);
+    }
+    __name(loadLibData, "loadLibData");
+    function getExports() {
+      if (flags2.loadAsync) {
+        return loadLibData().then((libData) => loadWebAssemblyModule(libData, flags2, libName2, localScope2, handle2));
+      }
+      return loadWebAssemblyModule(loadLibData(), flags2, libName2, localScope2, handle2);
+    }
+    __name(getExports, "getExports");
+    function moduleLoaded(exports) {
+      if (dso.global) {
+        mergeLibSymbols(exports, libName2);
+      } else if (localScope2) {
+        Object.assign(localScope2, exports);
+      }
+      dso.exports = exports;
+    }
+    __name(moduleLoaded, "moduleLoaded");
+    if (flags2.loadAsync) {
+      return getExports().then((exports) => {
+        moduleLoaded(exports);
+        return true;
       });
     }
+    moduleLoaded(getExports());
+    return true;
   }
-  return Parser;
-}();
-
-if (typeof exports === "object") {
-  module.exports = TreeSitter;
+  __name(loadDynamicLibrary, "loadDynamicLibrary");
+  var reportUndefinedSymbols = /* @__PURE__ */ __name(() => {
+    for (var [symName, entry] of Object.entries(GOT)) {
+      if (entry.value == 0) {
+        var value = resolveGlobalSymbol(symName, true).sym;
+        if (!value && !entry.required) {
+          continue;
+        }
+        if (typeof value == "function") {
+          entry.value = addFunction(value, value.sig);
+        } else if (typeof value == "number") {
+          entry.value = value;
+        } else {
+          throw new Error(`bad export type for '${symName}': ${typeof value}`);
+        }
+      }
+    }
+  }, "reportUndefinedSymbols");
+  var runDependencies = 0;
+  var dependenciesFulfilled = null;
+  var removeRunDependency = /* @__PURE__ */ __name((id) => {
+    runDependencies--;
+    Module["monitorRunDependencies"]?.(runDependencies);
+    if (runDependencies == 0) {
+      if (dependenciesFulfilled) {
+        var callback = dependenciesFulfilled;
+        dependenciesFulfilled = null;
+        callback();
+      }
+    }
+  }, "removeRunDependency");
+  var addRunDependency = /* @__PURE__ */ __name((id) => {
+    runDependencies++;
+    Module["monitorRunDependencies"]?.(runDependencies);
+  }, "addRunDependency");
+  var loadDylibs = /* @__PURE__ */ __name(async () => {
+    if (!dynamicLibraries.length) {
+      reportUndefinedSymbols();
+      return;
+    }
+    addRunDependency("loadDylibs");
+    for (var lib of dynamicLibraries) {
+      await loadDynamicLibrary(lib, {
+        loadAsync: true,
+        global: true,
+        nodelete: true,
+        allowUndefined: true
+      });
+    }
+    reportUndefinedSymbols();
+    removeRunDependency("loadDylibs");
+  }, "loadDylibs");
+  var noExitRuntime = true;
+  function setValue(ptr, value, type = "i8") {
+    if (type.endsWith("*")) type = "*";
+    switch (type) {
+      case "i1":
+        HEAP8[ptr] = value;
+        break;
+      case "i8":
+        HEAP8[ptr] = value;
+        break;
+      case "i16":
+        LE_HEAP_STORE_I16((ptr >> 1) * 2, value);
+        break;
+      case "i32":
+        LE_HEAP_STORE_I32((ptr >> 2) * 4, value);
+        break;
+      case "i64":
+        LE_HEAP_STORE_I64((ptr >> 3) * 8, BigInt(value));
+        break;
+      case "float":
+        LE_HEAP_STORE_F32((ptr >> 2) * 4, value);
+        break;
+      case "double":
+        LE_HEAP_STORE_F64((ptr >> 3) * 8, value);
+        break;
+      case "*":
+        LE_HEAP_STORE_U32((ptr >> 2) * 4, value);
+        break;
+      default:
+        abort(`invalid type for setValue: ${type}`);
+    }
+  }
+  __name(setValue, "setValue");
+  var ___memory_base = new WebAssembly.Global({
+    "value": "i32",
+    "mutable": false
+  }, 1024);
+  var ___stack_high = 78240;
+  var ___stack_low = 12704;
+  var ___stack_pointer = new WebAssembly.Global({
+    "value": "i32",
+    "mutable": true
+  }, 78240);
+  var ___table_base = new WebAssembly.Global({
+    "value": "i32",
+    "mutable": false
+  }, 1);
+  var __abort_js = /* @__PURE__ */ __name(() => abort(""), "__abort_js");
+  __abort_js.sig = "v";
+  var getHeapMax = /* @__PURE__ */ __name(() => (
+    // Stay one Wasm page short of 4GB: while e.g. Chrome is able to allocate
+    // full 4GB Wasm memories, the size will wrap back to 0 bytes in Wasm side
+    // for any code that deals with heap sizes, which would require special
+    // casing all heap size related code to treat 0 specially.
+    2147483648
+  ), "getHeapMax");
+  var growMemory = /* @__PURE__ */ __name((size) => {
+    var oldHeapSize = wasmMemory.buffer.byteLength;
+    var pages = (size - oldHeapSize + 65535) / 65536 | 0;
+    try {
+      wasmMemory.grow(pages);
+      updateMemoryViews();
+      return 1;
+    } catch (e) {
+    }
+  }, "growMemory");
+  var _emscripten_resize_heap = /* @__PURE__ */ __name((requestedSize) => {
+    var oldSize = HEAPU8.length;
+    requestedSize >>>= 0;
+    var maxHeapSize = getHeapMax();
+    if (requestedSize > maxHeapSize) {
+      return false;
+    }
+    for (var cutDown = 1; cutDown <= 4; cutDown *= 2) {
+      var overGrownHeapSize = oldSize * (1 + 0.2 / cutDown);
+      overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
+      var newSize = Math.min(maxHeapSize, alignMemory(Math.max(requestedSize, overGrownHeapSize), 65536));
+      var replacement = growMemory(newSize);
+      if (replacement) {
+        return true;
+      }
+    }
+    return false;
+  }, "_emscripten_resize_heap");
+  _emscripten_resize_heap.sig = "ip";
+  var _fd_close = /* @__PURE__ */ __name((fd) => 52, "_fd_close");
+  _fd_close.sig = "ii";
+  var INT53_MAX = 9007199254740992;
+  var INT53_MIN = -9007199254740992;
+  var bigintToI53Checked = /* @__PURE__ */ __name((num) => num < INT53_MIN || num > INT53_MAX ? NaN : Number(num), "bigintToI53Checked");
+  function _fd_seek(fd, offset, whence, newOffset) {
+    offset = bigintToI53Checked(offset);
+    return 70;
+  }
+  __name(_fd_seek, "_fd_seek");
+  _fd_seek.sig = "iijip";
+  var printCharBuffers = [null, [], []];
+  var printChar = /* @__PURE__ */ __name((stream, curr) => {
+    var buffer = printCharBuffers[stream];
+    if (curr === 0 || curr === 10) {
+      (stream === 1 ? out : err)(UTF8ArrayToString(buffer));
+      buffer.length = 0;
+    } else {
+      buffer.push(curr);
+    }
+  }, "printChar");
+  var _fd_write = /* @__PURE__ */ __name((fd, iov, iovcnt, pnum) => {
+    var num = 0;
+    for (var i2 = 0; i2 < iovcnt; i2++) {
+      var ptr = LE_HEAP_LOAD_U32((iov >> 2) * 4);
+      var len = LE_HEAP_LOAD_U32((iov + 4 >> 2) * 4);
+      iov += 8;
+      for (var j = 0; j < len; j++) {
+        printChar(fd, HEAPU8[ptr + j]);
+      }
+      num += len;
+    }
+    LE_HEAP_STORE_U32((pnum >> 2) * 4, num);
+    return 0;
+  }, "_fd_write");
+  _fd_write.sig = "iippp";
+  function _tree_sitter_log_callback(isLexMessage, messageAddress) {
+    if (Module.currentLogCallback) {
+      const message = UTF8ToString(messageAddress);
+      Module.currentLogCallback(message, isLexMessage !== 0);
+    }
+  }
+  __name(_tree_sitter_log_callback, "_tree_sitter_log_callback");
+  function _tree_sitter_parse_callback(inputBufferAddress, index, row, column, lengthAddress) {
+    const INPUT_BUFFER_SIZE = 10 * 1024;
+    const string = Module.currentParseCallback(index, {
+      row,
+      column
+    });
+    if (typeof string === "string") {
+      setValue(lengthAddress, string.length, "i32");
+      stringToUTF16(string, inputBufferAddress, INPUT_BUFFER_SIZE);
+    } else {
+      setValue(lengthAddress, 0, "i32");
+    }
+  }
+  __name(_tree_sitter_parse_callback, "_tree_sitter_parse_callback");
+  function _tree_sitter_progress_callback(currentOffset, hasError) {
+    if (Module.currentProgressCallback) {
+      return Module.currentProgressCallback({
+        currentOffset,
+        hasError
+      });
+    }
+    return false;
+  }
+  __name(_tree_sitter_progress_callback, "_tree_sitter_progress_callback");
+  function _tree_sitter_query_progress_callback(currentOffset) {
+    if (Module.currentQueryProgressCallback) {
+      return Module.currentQueryProgressCallback({
+        currentOffset
+      });
+    }
+    return false;
+  }
+  __name(_tree_sitter_query_progress_callback, "_tree_sitter_query_progress_callback");
+  var runtimeKeepaliveCounter = 0;
+  var keepRuntimeAlive = /* @__PURE__ */ __name(() => noExitRuntime || runtimeKeepaliveCounter > 0, "keepRuntimeAlive");
+  var _proc_exit = /* @__PURE__ */ __name((code) => {
+    EXITSTATUS = code;
+    if (!keepRuntimeAlive()) {
+      Module["onExit"]?.(code);
+      ABORT = true;
+    }
+    quit_(code, new ExitStatus(code));
+  }, "_proc_exit");
+  _proc_exit.sig = "vi";
+  var exitJS = /* @__PURE__ */ __name((status, implicit) => {
+    EXITSTATUS = status;
+    _proc_exit(status);
+  }, "exitJS");
+  var handleException = /* @__PURE__ */ __name((e) => {
+    if (e instanceof ExitStatus || e == "unwind") {
+      return EXITSTATUS;
+    }
+    quit_(1, e);
+  }, "handleException");
+  var lengthBytesUTF8 = /* @__PURE__ */ __name((str) => {
+    var len = 0;
+    for (var i2 = 0; i2 < str.length; ++i2) {
+      var c = str.charCodeAt(i2);
+      if (c <= 127) {
+        len++;
+      } else if (c <= 2047) {
+        len += 2;
+      } else if (c >= 55296 && c <= 57343) {
+        len += 4;
+        ++i2;
+      } else {
+        len += 3;
+      }
+    }
+    return len;
+  }, "lengthBytesUTF8");
+  var stringToUTF8Array = /* @__PURE__ */ __name((str, heap, outIdx, maxBytesToWrite) => {
+    if (!(maxBytesToWrite > 0)) return 0;
+    var startIdx = outIdx;
+    var endIdx = outIdx + maxBytesToWrite - 1;
+    for (var i2 = 0; i2 < str.length; ++i2) {
+      var u = str.codePointAt(i2);
+      if (u <= 127) {
+        if (outIdx >= endIdx) break;
+        heap[outIdx++] = u;
+      } else if (u <= 2047) {
+        if (outIdx + 1 >= endIdx) break;
+        heap[outIdx++] = 192 | u >> 6;
+        heap[outIdx++] = 128 | u & 63;
+      } else if (u <= 65535) {
+        if (outIdx + 2 >= endIdx) break;
+        heap[outIdx++] = 224 | u >> 12;
+        heap[outIdx++] = 128 | u >> 6 & 63;
+        heap[outIdx++] = 128 | u & 63;
+      } else {
+        if (outIdx + 3 >= endIdx) break;
+        heap[outIdx++] = 240 | u >> 18;
+        heap[outIdx++] = 128 | u >> 12 & 63;
+        heap[outIdx++] = 128 | u >> 6 & 63;
+        heap[outIdx++] = 128 | u & 63;
+        i2++;
+      }
+    }
+    heap[outIdx] = 0;
+    return outIdx - startIdx;
+  }, "stringToUTF8Array");
+  var stringToUTF8 = /* @__PURE__ */ __name((str, outPtr, maxBytesToWrite) => stringToUTF8Array(str, HEAPU8, outPtr, maxBytesToWrite), "stringToUTF8");
+  var stackAlloc = /* @__PURE__ */ __name((sz) => __emscripten_stack_alloc(sz), "stackAlloc");
+  var stringToUTF8OnStack = /* @__PURE__ */ __name((str) => {
+    var size = lengthBytesUTF8(str) + 1;
+    var ret = stackAlloc(size);
+    stringToUTF8(str, ret, size);
+    return ret;
+  }, "stringToUTF8OnStack");
+  var AsciiToString = /* @__PURE__ */ __name((ptr) => {
+    var str = "";
+    while (1) {
+      var ch = HEAPU8[ptr++];
+      if (!ch) return str;
+      str += String.fromCharCode(ch);
+    }
+  }, "AsciiToString");
+  var stringToUTF16 = /* @__PURE__ */ __name((str, outPtr, maxBytesToWrite) => {
+    maxBytesToWrite ??= 2147483647;
+    if (maxBytesToWrite < 2) return 0;
+    maxBytesToWrite -= 2;
+    var startPtr = outPtr;
+    var numCharsToWrite = maxBytesToWrite < str.length * 2 ? maxBytesToWrite / 2 : str.length;
+    for (var i2 = 0; i2 < numCharsToWrite; ++i2) {
+      var codeUnit = str.charCodeAt(i2);
+      LE_HEAP_STORE_I16((outPtr >> 1) * 2, codeUnit);
+      outPtr += 2;
+    }
+    LE_HEAP_STORE_I16((outPtr >> 1) * 2, 0);
+    return outPtr - startPtr;
+  }, "stringToUTF16");
+  new Int8Array(new Int16Array([1]).buffer)[0] === 1 ? [
+    /* little endian */
+    ((x) => x),
+    ((x) => x),
+    void 0,
+    ((x) => x)
+  ] : [
+    /* big endian */
+    ((x) => x),
+    ((x) => ((x & 65280) << 8 | (x & 255) << 24) >> 16),
+    void 0,
+    ((x) => x >> 24 & 255 | x >> 8 & 65280 | (x & 65280) << 8 | (x & 255) << 24)
+  ];
+  function LE_HEAP_UPDATE() {
+    HEAPU16.unsigned = ((x) => x & 65535);
+    HEAPU32.unsigned = ((x) => x >>> 0);
+  }
+  __name(LE_HEAP_UPDATE, "LE_HEAP_UPDATE");
+  {
+    initMemory();
+    if (Module["noExitRuntime"]) noExitRuntime = Module["noExitRuntime"];
+    if (Module["print"]) out = Module["print"];
+    if (Module["printErr"]) err = Module["printErr"];
+    if (Module["dynamicLibraries"]) dynamicLibraries = Module["dynamicLibraries"];
+    if (Module["wasmBinary"]) wasmBinary = Module["wasmBinary"];
+    if (Module["arguments"]) arguments_ = Module["arguments"];
+    if (Module["thisProgram"]) thisProgram = Module["thisProgram"];
+    if (Module["preInit"]) {
+      if (typeof Module["preInit"] == "function") Module["preInit"] = [Module["preInit"]];
+      while (Module["preInit"].length > 0) {
+        Module["preInit"].shift()();
+      }
+    }
+  }
+  Module["setValue"] = setValue;
+  Module["getValue"] = getValue;
+  Module["UTF8ToString"] = UTF8ToString;
+  Module["stringToUTF8"] = stringToUTF8;
+  Module["lengthBytesUTF8"] = lengthBytesUTF8;
+  Module["AsciiToString"] = AsciiToString;
+  Module["stringToUTF16"] = stringToUTF16;
+  Module["loadWebAssemblyModule"] = loadWebAssemblyModule;
+  Module["LE_HEAP_STORE_I64"] = LE_HEAP_STORE_I64;
+  var _calloc, _setThrew, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current;
+  function assignWasmExports(wasmExports2) {
+    Module["_malloc"] = wasmExports2["malloc"];
+    Module["_calloc"] = _calloc = wasmExports2["calloc"];
+    Module["_realloc"] = wasmExports2["realloc"];
+    Module["_free"] = wasmExports2["free"];
+    Module["_ts_range_edit"] = wasmExports2["ts_range_edit"];
+    Module["_memcmp"] = wasmExports2["memcmp"];
+    Module["_ts_language_symbol_count"] = wasmExports2["ts_language_symbol_count"];
+    Module["_ts_language_state_count"] = wasmExports2["ts_language_state_count"];
+    Module["_ts_language_abi_version"] = wasmExports2["ts_language_abi_version"];
+    Module["_ts_language_name"] = wasmExports2["ts_language_name"];
+    Module["_ts_language_field_count"] = wasmExports2["ts_language_field_count"];
+    Module["_ts_language_next_state"] = wasmExports2["ts_language_next_state"];
+    Module["_ts_language_symbol_name"] = wasmExports2["ts_language_symbol_name"];
+    Module["_ts_language_symbol_for_name"] = wasmExports2["ts_language_symbol_for_name"];
+    Module["_strncmp"] = wasmExports2["strncmp"];
+    Module["_ts_language_symbol_type"] = wasmExports2["ts_language_symbol_type"];
+    Module["_ts_language_field_name_for_id"] = wasmExports2["ts_language_field_name_for_id"];
+    Module["_ts_lookahead_iterator_new"] = wasmExports2["ts_lookahead_iterator_new"];
+    Module["_ts_lookahead_iterator_delete"] = wasmExports2["ts_lookahead_iterator_delete"];
+    Module["_ts_lookahead_iterator_reset_state"] = wasmExports2["ts_lookahead_iterator_reset_state"];
+    Module["_ts_lookahead_iterator_reset"] = wasmExports2["ts_lookahead_iterator_reset"];
+    Module["_ts_lookahead_iterator_next"] = wasmExports2["ts_lookahead_iterator_next"];
+    Module["_ts_lookahead_iterator_current_symbol"] = wasmExports2["ts_lookahead_iterator_current_symbol"];
+    Module["_ts_point_edit"] = wasmExports2["ts_point_edit"];
+    Module["_ts_parser_delete"] = wasmExports2["ts_parser_delete"];
+    Module["_ts_parser_reset"] = wasmExports2["ts_parser_reset"];
+    Module["_ts_parser_set_language"] = wasmExports2["ts_parser_set_language"];
+    Module["_ts_parser_set_included_ranges"] = wasmExports2["ts_parser_set_included_ranges"];
+    Module["_ts_query_new"] = wasmExports2["ts_query_new"];
+    Module["_ts_query_delete"] = wasmExports2["ts_query_delete"];
+    Module["_iswspace"] = wasmExports2["iswspace"];
+    Module["_iswalnum"] = wasmExports2["iswalnum"];
+    Module["_ts_query_pattern_count"] = wasmExports2["ts_query_pattern_count"];
+    Module["_ts_query_capture_count"] = wasmExports2["ts_query_capture_count"];
+    Module["_ts_query_string_count"] = wasmExports2["ts_query_string_count"];
+    Module["_ts_query_capture_name_for_id"] = wasmExports2["ts_query_capture_name_for_id"];
+    Module["_ts_query_capture_quantifier_for_id"] = wasmExports2["ts_query_capture_quantifier_for_id"];
+    Module["_ts_query_string_value_for_id"] = wasmExports2["ts_query_string_value_for_id"];
+    Module["_ts_query_predicates_for_pattern"] = wasmExports2["ts_query_predicates_for_pattern"];
+    Module["_ts_query_start_byte_for_pattern"] = wasmExports2["ts_query_start_byte_for_pattern"];
+    Module["_ts_query_end_byte_for_pattern"] = wasmExports2["ts_query_end_byte_for_pattern"];
+    Module["_ts_query_is_pattern_rooted"] = wasmExports2["ts_query_is_pattern_rooted"];
+    Module["_ts_query_is_pattern_non_local"] = wasmExports2["ts_query_is_pattern_non_local"];
+    Module["_ts_query_is_pattern_guaranteed_at_step"] = wasmExports2["ts_query_is_pattern_guaranteed_at_step"];
+    Module["_ts_query_disable_capture"] = wasmExports2["ts_query_disable_capture"];
+    Module["_ts_query_disable_pattern"] = wasmExports2["ts_query_disable_pattern"];
+    Module["_ts_tree_copy"] = wasmExports2["ts_tree_copy"];
+    Module["_ts_tree_delete"] = wasmExports2["ts_tree_delete"];
+    Module["_ts_init"] = wasmExports2["ts_init"];
+    Module["_ts_parser_new_wasm"] = wasmExports2["ts_parser_new_wasm"];
+    Module["_ts_parser_enable_logger_wasm"] = wasmExports2["ts_parser_enable_logger_wasm"];
+    Module["_ts_parser_parse_wasm"] = wasmExports2["ts_parser_parse_wasm"];
+    Module["_ts_parser_included_ranges_wasm"] = wasmExports2["ts_parser_included_ranges_wasm"];
+    Module["_ts_language_type_is_named_wasm"] = wasmExports2["ts_language_type_is_named_wasm"];
+    Module["_ts_language_type_is_visible_wasm"] = wasmExports2["ts_language_type_is_visible_wasm"];
+    Module["_ts_language_metadata_wasm"] = wasmExports2["ts_language_metadata_wasm"];
+    Module["_ts_language_supertypes_wasm"] = wasmExports2["ts_language_supertypes_wasm"];
+    Module["_ts_language_subtypes_wasm"] = wasmExports2["ts_language_subtypes_wasm"];
+    Module["_ts_tree_root_node_wasm"] = wasmExports2["ts_tree_root_node_wasm"];
+    Module["_ts_tree_root_node_with_offset_wasm"] = wasmExports2["ts_tree_root_node_with_offset_wasm"];
+    Module["_ts_tree_edit_wasm"] = wasmExports2["ts_tree_edit_wasm"];
+    Module["_ts_tree_included_ranges_wasm"] = wasmExports2["ts_tree_included_ranges_wasm"];
+    Module["_ts_tree_get_changed_ranges_wasm"] = wasmExports2["ts_tree_get_changed_ranges_wasm"];
+    Module["_ts_tree_cursor_new_wasm"] = wasmExports2["ts_tree_cursor_new_wasm"];
+    Module["_ts_tree_cursor_copy_wasm"] = wasmExports2["ts_tree_cursor_copy_wasm"];
+    Module["_ts_tree_cursor_delete_wasm"] = wasmExports2["ts_tree_cursor_delete_wasm"];
+    Module["_ts_tree_cursor_reset_wasm"] = wasmExports2["ts_tree_cursor_reset_wasm"];
+    Module["_ts_tree_cursor_reset_to_wasm"] = wasmExports2["ts_tree_cursor_reset_to_wasm"];
+    Module["_ts_tree_cursor_goto_first_child_wasm"] = wasmExports2["ts_tree_cursor_goto_first_child_wasm"];
+    Module["_ts_tree_cursor_goto_last_child_wasm"] = wasmExports2["ts_tree_cursor_goto_last_child_wasm"];
+    Module["_ts_tree_cursor_goto_first_child_for_index_wasm"] = wasmExports2["ts_tree_cursor_goto_first_child_for_index_wasm"];
+    Module["_ts_tree_cursor_goto_first_child_for_position_wasm"] = wasmExports2["ts_tree_cursor_goto_first_child_for_position_wasm"];
+    Module["_ts_tree_cursor_goto_next_sibling_wasm"] = wasmExports2["ts_tree_cursor_goto_next_sibling_wasm"];
+    Module["_ts_tree_cursor_goto_previous_sibling_wasm"] = wasmExports2["ts_tree_cursor_goto_previous_sibling_wasm"];
+    Module["_ts_tree_cursor_goto_descendant_wasm"] = wasmExports2["ts_tree_cursor_goto_descendant_wasm"];
+    Module["_ts_tree_cursor_goto_parent_wasm"] = wasmExports2["ts_tree_cursor_goto_parent_wasm"];
+    Module["_ts_tree_cursor_current_node_type_id_wasm"] = wasmExports2["ts_tree_cursor_current_node_type_id_wasm"];
+    Module["_ts_tree_cursor_current_node_state_id_wasm"] = wasmExports2["ts_tree_cursor_current_node_state_id_wasm"];
+    Module["_ts_tree_cursor_current_node_is_named_wasm"] = wasmExports2["ts_tree_cursor_current_node_is_named_wasm"];
+    Module["_ts_tree_cursor_current_node_is_missing_wasm"] = wasmExports2["ts_tree_cursor_current_node_is_missing_wasm"];
+    Module["_ts_tree_cursor_current_node_id_wasm"] = wasmExports2["ts_tree_cursor_current_node_id_wasm"];
+    Module["_ts_tree_cursor_start_position_wasm"] = wasmExports2["ts_tree_cursor_start_position_wasm"];
+    Module["_ts_tree_cursor_end_position_wasm"] = wasmExports2["ts_tree_cursor_end_position_wasm"];
+    Module["_ts_tree_cursor_start_index_wasm"] = wasmExports2["ts_tree_cursor_start_index_wasm"];
+    Module["_ts_tree_cursor_end_index_wasm"] = wasmExports2["ts_tree_cursor_end_index_wasm"];
+    Module["_ts_tree_cursor_current_field_id_wasm"] = wasmExports2["ts_tree_cursor_current_field_id_wasm"];
+    Module["_ts_tree_cursor_current_depth_wasm"] = wasmExports2["ts_tree_cursor_current_depth_wasm"];
+    Module["_ts_tree_cursor_current_descendant_index_wasm"] = wasmExports2["ts_tree_cursor_current_descendant_index_wasm"];
+    Module["_ts_tree_cursor_current_node_wasm"] = wasmExports2["ts_tree_cursor_current_node_wasm"];
+    Module["_ts_node_symbol_wasm"] = wasmExports2["ts_node_symbol_wasm"];
+    Module["_ts_node_field_name_for_child_wasm"] = wasmExports2["ts_node_field_name_for_child_wasm"];
+    Module["_ts_node_field_name_for_named_child_wasm"] = wasmExports2["ts_node_field_name_for_named_child_wasm"];
+    Module["_ts_node_children_by_field_id_wasm"] = wasmExports2["ts_node_children_by_field_id_wasm"];
+    Module["_ts_node_first_child_for_byte_wasm"] = wasmExports2["ts_node_first_child_for_byte_wasm"];
+    Module["_ts_node_first_named_child_for_byte_wasm"] = wasmExports2["ts_node_first_named_child_for_byte_wasm"];
+    Module["_ts_node_grammar_symbol_wasm"] = wasmExports2["ts_node_grammar_symbol_wasm"];
+    Module["_ts_node_child_count_wasm"] = wasmExports2["ts_node_child_count_wasm"];
+    Module["_ts_node_named_child_count_wasm"] = wasmExports2["ts_node_named_child_count_wasm"];
+    Module["_ts_node_child_wasm"] = wasmExports2["ts_node_child_wasm"];
+    Module["_ts_node_named_child_wasm"] = wasmExports2["ts_node_named_child_wasm"];
+    Module["_ts_node_child_by_field_id_wasm"] = wasmExports2["ts_node_child_by_field_id_wasm"];
+    Module["_ts_node_next_sibling_wasm"] = wasmExports2["ts_node_next_sibling_wasm"];
+    Module["_ts_node_prev_sibling_wasm"] = wasmExports2["ts_node_prev_sibling_wasm"];
+    Module["_ts_node_next_named_sibling_wasm"] = wasmExports2["ts_node_next_named_sibling_wasm"];
+    Module["_ts_node_prev_named_sibling_wasm"] = wasmExports2["ts_node_prev_named_sibling_wasm"];
+    Module["_ts_node_descendant_count_wasm"] = wasmExports2["ts_node_descendant_count_wasm"];
+    Module["_ts_node_parent_wasm"] = wasmExports2["ts_node_parent_wasm"];
+    Module["_ts_node_child_with_descendant_wasm"] = wasmExports2["ts_node_child_with_descendant_wasm"];
+    Module["_ts_node_descendant_for_index_wasm"] = wasmExports2["ts_node_descendant_for_index_wasm"];
+    Module["_ts_node_named_descendant_for_index_wasm"] = wasmExports2["ts_node_named_descendant_for_index_wasm"];
+    Module["_ts_node_descendant_for_position_wasm"] = wasmExports2["ts_node_descendant_for_position_wasm"];
+    Module["_ts_node_named_descendant_for_position_wasm"] = wasmExports2["ts_node_named_descendant_for_position_wasm"];
+    Module["_ts_node_start_point_wasm"] = wasmExports2["ts_node_start_point_wasm"];
+    Module["_ts_node_end_point_wasm"] = wasmExports2["ts_node_end_point_wasm"];
+    Module["_ts_node_start_index_wasm"] = wasmExports2["ts_node_start_index_wasm"];
+    Module["_ts_node_end_index_wasm"] = wasmExports2["ts_node_end_index_wasm"];
+    Module["_ts_node_to_string_wasm"] = wasmExports2["ts_node_to_string_wasm"];
+    Module["_ts_node_children_wasm"] = wasmExports2["ts_node_children_wasm"];
+    Module["_ts_node_named_children_wasm"] = wasmExports2["ts_node_named_children_wasm"];
+    Module["_ts_node_descendants_of_type_wasm"] = wasmExports2["ts_node_descendants_of_type_wasm"];
+    Module["_ts_node_is_named_wasm"] = wasmExports2["ts_node_is_named_wasm"];
+    Module["_ts_node_has_changes_wasm"] = wasmExports2["ts_node_has_changes_wasm"];
+    Module["_ts_node_has_error_wasm"] = wasmExports2["ts_node_has_error_wasm"];
+    Module["_ts_node_is_error_wasm"] = wasmExports2["ts_node_is_error_wasm"];
+    Module["_ts_node_is_missing_wasm"] = wasmExports2["ts_node_is_missing_wasm"];
+    Module["_ts_node_is_extra_wasm"] = wasmExports2["ts_node_is_extra_wasm"];
+    Module["_ts_node_parse_state_wasm"] = wasmExports2["ts_node_parse_state_wasm"];
+    Module["_ts_node_next_parse_state_wasm"] = wasmExports2["ts_node_next_parse_state_wasm"];
+    Module["_ts_query_matches_wasm"] = wasmExports2["ts_query_matches_wasm"];
+    Module["_ts_query_captures_wasm"] = wasmExports2["ts_query_captures_wasm"];
+    Module["_memset"] = wasmExports2["memset"];
+    Module["_memcpy"] = wasmExports2["memcpy"];
+    Module["_memmove"] = wasmExports2["memmove"];
+    Module["_iswalpha"] = wasmExports2["iswalpha"];
+    Module["_iswblank"] = wasmExports2["iswblank"];
+    Module["_iswdigit"] = wasmExports2["iswdigit"];
+    Module["_iswlower"] = wasmExports2["iswlower"];
+    Module["_iswupper"] = wasmExports2["iswupper"];
+    Module["_iswxdigit"] = wasmExports2["iswxdigit"];
+    Module["_memchr"] = wasmExports2["memchr"];
+    Module["_strlen"] = wasmExports2["strlen"];
+    Module["_strcmp"] = wasmExports2["strcmp"];
+    Module["_strncat"] = wasmExports2["strncat"];
+    Module["_strncpy"] = wasmExports2["strncpy"];
+    Module["_towlower"] = wasmExports2["towlower"];
+    Module["_towupper"] = wasmExports2["towupper"];
+    _setThrew = wasmExports2["setThrew"];
+    __emscripten_stack_restore = wasmExports2["_emscripten_stack_restore"];
+    __emscripten_stack_alloc = wasmExports2["_emscripten_stack_alloc"];
+    _emscripten_stack_get_current = wasmExports2["emscripten_stack_get_current"];
+    wasmExports2["__wasm_apply_data_relocs"];
+  }
+  __name(assignWasmExports, "assignWasmExports");
+  var wasmImports = {
+    /** @export */
+    __heap_base: ___heap_base,
+    /** @export */
+    __indirect_function_table: wasmTable,
+    /** @export */
+    __memory_base: ___memory_base,
+    /** @export */
+    __stack_high: ___stack_high,
+    /** @export */
+    __stack_low: ___stack_low,
+    /** @export */
+    __stack_pointer: ___stack_pointer,
+    /** @export */
+    __table_base: ___table_base,
+    /** @export */
+    _abort_js: __abort_js,
+    /** @export */
+    emscripten_resize_heap: _emscripten_resize_heap,
+    /** @export */
+    fd_close: _fd_close,
+    /** @export */
+    fd_seek: _fd_seek,
+    /** @export */
+    fd_write: _fd_write,
+    /** @export */
+    memory: wasmMemory,
+    /** @export */
+    tree_sitter_log_callback: _tree_sitter_log_callback,
+    /** @export */
+    tree_sitter_parse_callback: _tree_sitter_parse_callback,
+    /** @export */
+    tree_sitter_progress_callback: _tree_sitter_progress_callback,
+    /** @export */
+    tree_sitter_query_progress_callback: _tree_sitter_query_progress_callback
+  };
+  function callMain(args2 = []) {
+    var entryFunction = resolveGlobalSymbol("main").sym;
+    if (!entryFunction) return;
+    args2.unshift(thisProgram);
+    var argc = args2.length;
+    var argv = stackAlloc((argc + 1) * 4);
+    var argv_ptr = argv;
+    args2.forEach((arg) => {
+      LE_HEAP_STORE_U32((argv_ptr >> 2) * 4, stringToUTF8OnStack(arg));
+      argv_ptr += 4;
+    });
+    LE_HEAP_STORE_U32((argv_ptr >> 2) * 4, 0);
+    try {
+      var ret = entryFunction(argc, argv);
+      exitJS(
+        ret,
+        /* implicit = */
+        true
+      );
+      return ret;
+    } catch (e) {
+      return handleException(e);
+    }
+  }
+  __name(callMain, "callMain");
+  function run(args2 = arguments_) {
+    if (runDependencies > 0) {
+      dependenciesFulfilled = run;
+      return;
+    }
+    preRun();
+    if (runDependencies > 0) {
+      dependenciesFulfilled = run;
+      return;
+    }
+    function doRun() {
+      Module["calledRun"] = true;
+      if (ABORT) return;
+      initRuntime();
+      readyPromiseResolve?.(Module);
+      Module["onRuntimeInitialized"]?.();
+      var noInitialRun = Module["noInitialRun"] || false;
+      if (!noInitialRun) callMain(args2);
+      postRun();
+    }
+    __name(doRun, "doRun");
+    if (Module["setStatus"]) {
+      Module["setStatus"]("Running...");
+      setTimeout(() => {
+        setTimeout(() => Module["setStatus"](""), 1);
+        doRun();
+      }, 1);
+    } else {
+      doRun();
+    }
+  }
+  __name(run, "run");
+  var wasmExports;
+  wasmExports = await createWasm();
+  run();
+  if (runtimeInitialized) {
+    moduleRtn = Module;
+  } else {
+    moduleRtn = new Promise((resolve, reject) => {
+      readyPromiseResolve = resolve;
+      readyPromiseReject = reject;
+    });
+  }
+  return moduleRtn;
 }
-await TreeSitter.init({
-  locateFile(scriptName, scriptDirectory) {
-    return "/assets/tree-sitter.wasm";
+__name(Module2, "Module");
+var web_tree_sitter_default = Module2;
+
+// src/bindings.ts
+var Module3 = null;
+async function initializeBinding(moduleOptions) {
+  return Module3 ??= await web_tree_sitter_default(moduleOptions);
+}
+__name(initializeBinding, "initializeBinding");
+function checkModule() {
+  return !!Module3;
+}
+__name(checkModule, "checkModule");
+
+// src/parser.ts
+var TRANSFER_BUFFER;
+var LANGUAGE_VERSION;
+var MIN_COMPATIBLE_VERSION;
+var Parser = class {
+  static {
+    __name(this, "Parser");
   }
-});
-const Parser = TreeSitter;
+  /** @internal */
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  [1] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  logCallback = null;
+  /** The parser's current language. */
+  language = null;
+  /**
+   * This must always be called before creating a Parser.
+   *
+   * You can optionally pass in options to configure the Wasm module, the most common
+   * one being `locateFile` to help the module find the `.wasm` file.
+   */
+  static async init(moduleOptions) {
+    setModule(await initializeBinding(moduleOptions));
+    TRANSFER_BUFFER = C._ts_init();
+    LANGUAGE_VERSION = C.getValue(TRANSFER_BUFFER, "i32");
+    MIN_COMPATIBLE_VERSION = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+  }
+  /**
+   * Create a new parser.
+   */
+  constructor() {
+    this.initialize();
+  }
+  /** @internal */
+  initialize() {
+    if (!checkModule()) {
+      throw new Error("cannot construct a Parser before calling `init()`");
+    }
+    C._ts_parser_new_wasm();
+    this[0] = C.getValue(TRANSFER_BUFFER, "i32");
+    this[1] = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+  }
+  /** Delete the parser, freeing its resources. */
+  delete() {
+    C._ts_parser_delete(this[0]);
+    C._free(this[1]);
+    this[0] = 0;
+    this[1] = 0;
+  }
+  /**
+   * Set the language that the parser should use for parsing.
+   *
+   * If the language was not successfully assigned, an error will be thrown.
+   * This happens if the language was generated with an incompatible
+   * version of the Tree-sitter CLI. Check the language's version using
+   * {@link Language#version} and compare it to this library's
+   * {@link LANGUAGE_VERSION} and {@link MIN_COMPATIBLE_VERSION} constants.
+   */
+  setLanguage(language) {
+    let address;
+    if (!language) {
+      address = 0;
+      this.language = null;
+    } else if (language.constructor === Language) {
+      address = language[0];
+      const version = C._ts_language_abi_version(address);
+      if (version < MIN_COMPATIBLE_VERSION || LANGUAGE_VERSION < version) {
+        throw new Error(
+          `Incompatible language version ${version}. Compatibility range ${MIN_COMPATIBLE_VERSION} through ${LANGUAGE_VERSION}.`
+        );
+      }
+      this.language = language;
+    } else {
+      throw new Error("Argument must be a Language");
+    }
+    C._ts_parser_set_language(this[0], address);
+    return this;
+  }
+  /**
+   * Parse a slice of UTF8 text.
+   *
+   * @param {string | ParseCallback} callback - The UTF8-encoded text to parse or a callback function.
+   *
+   * @param {Tree | null} [oldTree] - A previous syntax tree parsed from the same document. If the text of the
+   *   document has changed since `oldTree` was created, then you must edit `oldTree` to match
+   *   the new text using {@link Tree#edit}.
+   *
+   * @param {ParseOptions} [options] - Options for parsing the text.
+   *  This can be used to set the included ranges, or a progress callback.
+   *
+   * @returns {Tree | null} A {@link Tree} if parsing succeeded, or `null` if:
+   *  - The parser has not yet had a language assigned with {@link Parser#setLanguage}.
+   *  - The progress callback returned true.
+   */
+  parse(callback, oldTree, options) {
+    if (typeof callback === "string") {
+      C.currentParseCallback = (index) => callback.slice(index);
+    } else if (typeof callback === "function") {
+      C.currentParseCallback = callback;
+    } else {
+      throw new Error("Argument must be a string or a function");
+    }
+    if (options?.progressCallback) {
+      C.currentProgressCallback = options.progressCallback;
+    } else {
+      C.currentProgressCallback = null;
+    }
+    if (this.logCallback) {
+      C.currentLogCallback = this.logCallback;
+      C._ts_parser_enable_logger_wasm(this[0], 1);
+    } else {
+      C.currentLogCallback = null;
+      C._ts_parser_enable_logger_wasm(this[0], 0);
+    }
+    let rangeCount = 0;
+    let rangeAddress = 0;
+    if (options?.includedRanges) {
+      rangeCount = options.includedRanges.length;
+      rangeAddress = C._calloc(rangeCount, SIZE_OF_RANGE);
+      let address = rangeAddress;
+      for (let i2 = 0; i2 < rangeCount; i2++) {
+        marshalRange(address, options.includedRanges[i2]);
+        address += SIZE_OF_RANGE;
+      }
+    }
+    const treeAddress = C._ts_parser_parse_wasm(
+      this[0],
+      this[1],
+      oldTree ? oldTree[0] : 0,
+      rangeAddress,
+      rangeCount
+    );
+    if (!treeAddress) {
+      C.currentParseCallback = null;
+      C.currentLogCallback = null;
+      C.currentProgressCallback = null;
+      return null;
+    }
+    if (!this.language) {
+      throw new Error("Parser must have a language to parse");
+    }
+    const result = new Tree(INTERNAL, treeAddress, this.language, C.currentParseCallback);
+    C.currentParseCallback = null;
+    C.currentLogCallback = null;
+    C.currentProgressCallback = null;
+    return result;
+  }
+  /**
+   * Instruct the parser to start the next parse from the beginning.
+   *
+   * If the parser previously failed because of a callback, 
+   * then by default, it will resume where it left off on the
+   * next call to {@link Parser#parse} or other parsing functions.
+   * If you don't want to resume, and instead intend to use this parser to
+   * parse some other document, you must call `reset` first.
+   */
+  reset() {
+    C._ts_parser_reset(this[0]);
+  }
+  /** Get the ranges of text that the parser will include when parsing. */
+  getIncludedRanges() {
+    C._ts_parser_included_ranges_wasm(this[0]);
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const buffer = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const result = new Array(count);
+    if (count > 0) {
+      let address = buffer;
+      for (let i2 = 0; i2 < count; i2++) {
+        result[i2] = unmarshalRange(address);
+        address += SIZE_OF_RANGE;
+      }
+      C._free(buffer);
+    }
+    return result;
+  }
+  /** Set the logging callback that a parser should use during parsing. */
+  setLogger(callback) {
+    if (!callback) {
+      this.logCallback = null;
+    } else if (typeof callback !== "function") {
+      throw new Error("Logger callback must be a function");
+    } else {
+      this.logCallback = callback;
+    }
+    return this;
+  }
+  /** Get the parser's current logger. */
+  getLogger() {
+    return this.logCallback;
+  }
+};
+
+// src/query.ts
+var PREDICATE_STEP_TYPE_CAPTURE = 1;
+var PREDICATE_STEP_TYPE_STRING = 2;
+var QUERY_WORD_REGEX = /[\w-]+/g;
+var isCaptureStep = /* @__PURE__ */ __name((step) => step.type === "capture", "isCaptureStep");
+var isStringStep = /* @__PURE__ */ __name((step) => step.type === "string", "isStringStep");
+var QueryErrorKind = {
+  Syntax: 1,
+  NodeName: 2,
+  FieldName: 3,
+  CaptureName: 4,
+  PatternStructure: 5
+};
+var QueryError = class _QueryError extends Error {
+  constructor(kind, info2, index, length) {
+    super(_QueryError.formatMessage(kind, info2));
+    this.kind = kind;
+    this.info = info2;
+    this.index = index;
+    this.length = length;
+    this.name = "QueryError";
+  }
+  static {
+    __name(this, "QueryError");
+  }
+  /** Formats an error message based on the error kind and info */
+  static formatMessage(kind, info2) {
+    switch (kind) {
+      case QueryErrorKind.NodeName:
+        return `Bad node name '${info2.word}'`;
+      case QueryErrorKind.FieldName:
+        return `Bad field name '${info2.word}'`;
+      case QueryErrorKind.CaptureName:
+        return `Bad capture name @${info2.word}`;
+      case QueryErrorKind.PatternStructure:
+        return `Bad pattern structure at offset ${info2.suffix}`;
+      case QueryErrorKind.Syntax:
+        return `Bad syntax at offset ${info2.suffix}`;
+    }
+  }
+};
+function parseAnyPredicate(steps, index, operator, textPredicates) {
+  if (steps.length !== 3) {
+    throw new Error(
+      `Wrong number of arguments to \`#${operator}\` predicate. Expected 2, got ${steps.length - 1}`
+    );
+  }
+  if (!isCaptureStep(steps[1])) {
+    throw new Error(
+      `First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}"`
+    );
+  }
+  const isPositive = operator === "eq?" || operator === "any-eq?";
+  const matchAll = !operator.startsWith("any-");
+  if (isCaptureStep(steps[2])) {
+    const captureName1 = steps[1].name;
+    const captureName2 = steps[2].name;
+    textPredicates[index].push((captures) => {
+      const nodes1 = [];
+      const nodes2 = [];
+      for (const c of captures) {
+        if (c.name === captureName1) nodes1.push(c.node);
+        if (c.name === captureName2) nodes2.push(c.node);
+      }
+      const compare = /* @__PURE__ */ __name((n1, n2, positive) => {
+        return positive ? n1.text === n2.text : n1.text !== n2.text;
+      }, "compare");
+      return matchAll ? nodes1.every((n1) => nodes2.some((n2) => compare(n1, n2, isPositive))) : nodes1.some((n1) => nodes2.some((n2) => compare(n1, n2, isPositive)));
+    });
+  } else {
+    const captureName = steps[1].name;
+    const stringValue = steps[2].value;
+    const matches = /* @__PURE__ */ __name((n) => n.text === stringValue, "matches");
+    const doesNotMatch = /* @__PURE__ */ __name((n) => n.text !== stringValue, "doesNotMatch");
+    textPredicates[index].push((captures) => {
+      const nodes = [];
+      for (const c of captures) {
+        if (c.name === captureName) nodes.push(c.node);
+      }
+      const test = isPositive ? matches : doesNotMatch;
+      return matchAll ? nodes.every(test) : nodes.some(test);
+    });
+  }
+}
+__name(parseAnyPredicate, "parseAnyPredicate");
+function parseMatchPredicate(steps, index, operator, textPredicates) {
+  if (steps.length !== 3) {
+    throw new Error(
+      `Wrong number of arguments to \`#${operator}\` predicate. Expected 2, got ${steps.length - 1}.`
+    );
+  }
+  if (steps[1].type !== "capture") {
+    throw new Error(
+      `First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}".`
+    );
+  }
+  if (steps[2].type !== "string") {
+    throw new Error(
+      `Second argument of \`#${operator}\` predicate must be a string. Got @${steps[2].name}.`
+    );
+  }
+  const isPositive = operator === "match?" || operator === "any-match?";
+  const matchAll = !operator.startsWith("any-");
+  const captureName = steps[1].name;
+  const regex = new RegExp(steps[2].value);
+  textPredicates[index].push((captures) => {
+    const nodes = [];
+    for (const c of captures) {
+      if (c.name === captureName) nodes.push(c.node.text);
+    }
+    const test = /* @__PURE__ */ __name((text, positive) => {
+      return positive ? regex.test(text) : !regex.test(text);
+    }, "test");
+    if (nodes.length === 0) return !isPositive;
+    return matchAll ? nodes.every((text) => test(text, isPositive)) : nodes.some((text) => test(text, isPositive));
+  });
+}
+__name(parseMatchPredicate, "parseMatchPredicate");
+function parseAnyOfPredicate(steps, index, operator, textPredicates) {
+  if (steps.length < 2) {
+    throw new Error(
+      `Wrong number of arguments to \`#${operator}\` predicate. Expected at least 1. Got ${steps.length - 1}.`
+    );
+  }
+  if (steps[1].type !== "capture") {
+    throw new Error(
+      `First argument of \`#${operator}\` predicate must be a capture. Got "${steps[1].value}".`
+    );
+  }
+  const isPositive = operator === "any-of?";
+  const captureName = steps[1].name;
+  const stringSteps = steps.slice(2);
+  if (!stringSteps.every(isStringStep)) {
+    throw new Error(
+      `Arguments to \`#${operator}\` predicate must be strings.".`
+    );
+  }
+  const values = stringSteps.map((s) => s.value);
+  textPredicates[index].push((captures) => {
+    const nodes = [];
+    for (const c of captures) {
+      if (c.name === captureName) nodes.push(c.node.text);
+    }
+    if (nodes.length === 0) return !isPositive;
+    return nodes.every((text) => values.includes(text)) === isPositive;
+  });
+}
+__name(parseAnyOfPredicate, "parseAnyOfPredicate");
+function parseIsPredicate(steps, index, operator, assertedProperties, refutedProperties) {
+  if (steps.length < 2 || steps.length > 3) {
+    throw new Error(
+      `Wrong number of arguments to \`#${operator}\` predicate. Expected 1 or 2. Got ${steps.length - 1}.`
+    );
+  }
+  if (!steps.every(isStringStep)) {
+    throw new Error(
+      `Arguments to \`#${operator}\` predicate must be strings.".`
+    );
+  }
+  const properties = operator === "is?" ? assertedProperties : refutedProperties;
+  if (!properties[index]) properties[index] = {};
+  properties[index][steps[1].value] = steps[2]?.value ?? null;
+}
+__name(parseIsPredicate, "parseIsPredicate");
+function parseSetDirective(steps, index, setProperties) {
+  if (steps.length < 2 || steps.length > 3) {
+    throw new Error(`Wrong number of arguments to \`#set!\` predicate. Expected 1 or 2. Got ${steps.length - 1}.`);
+  }
+  if (!steps.every(isStringStep)) {
+    throw new Error(`Arguments to \`#set!\` predicate must be strings.".`);
+  }
+  if (!setProperties[index]) setProperties[index] = {};
+  setProperties[index][steps[1].value] = steps[2]?.value ?? null;
+}
+__name(parseSetDirective, "parseSetDirective");
+function parsePattern(index, stepType, stepValueId, captureNames, stringValues, steps, textPredicates, predicates, setProperties, assertedProperties, refutedProperties) {
+  if (stepType === PREDICATE_STEP_TYPE_CAPTURE) {
+    const name2 = captureNames[stepValueId];
+    steps.push({ type: "capture", name: name2 });
+  } else if (stepType === PREDICATE_STEP_TYPE_STRING) {
+    steps.push({ type: "string", value: stringValues[stepValueId] });
+  } else if (steps.length > 0) {
+    if (steps[0].type !== "string") {
+      throw new Error("Predicates must begin with a literal value");
+    }
+    const operator = steps[0].value;
+    switch (operator) {
+      case "any-not-eq?":
+      case "not-eq?":
+      case "any-eq?":
+      case "eq?":
+        parseAnyPredicate(steps, index, operator, textPredicates);
+        break;
+      case "any-not-match?":
+      case "not-match?":
+      case "any-match?":
+      case "match?":
+        parseMatchPredicate(steps, index, operator, textPredicates);
+        break;
+      case "not-any-of?":
+      case "any-of?":
+        parseAnyOfPredicate(steps, index, operator, textPredicates);
+        break;
+      case "is?":
+      case "is-not?":
+        parseIsPredicate(steps, index, operator, assertedProperties, refutedProperties);
+        break;
+      case "set!":
+        parseSetDirective(steps, index, setProperties);
+        break;
+      default:
+        predicates[index].push({ operator, operands: steps.slice(1) });
+    }
+    steps.length = 0;
+  }
+}
+__name(parsePattern, "parsePattern");
+var Query = class {
+  static {
+    __name(this, "Query");
+  }
+  /** @internal */
+  [0] = 0;
+  // Internal handle for Wasm
+  /** @internal */
+  exceededMatchLimit;
+  /** @internal */
+  textPredicates;
+  /** The names of the captures used in the query. */
+  captureNames;
+  /** The quantifiers of the captures used in the query. */
+  captureQuantifiers;
+  /**
+   * The other user-defined predicates associated with the given index.
+   *
+   * This includes predicates with operators other than:
+   * - `match?`
+   * - `eq?` and `not-eq?`
+   * - `any-of?` and `not-any-of?`
+   * - `is?` and `is-not?`
+   * - `set!`
+   */
+  predicates;
+  /** The properties for predicates with the operator `set!`. */
+  setProperties;
+  /** The properties for predicates with the operator `is?`. */
+  assertedProperties;
+  /** The properties for predicates with the operator `is-not?`. */
+  refutedProperties;
+  /** The maximum number of in-progress matches for this cursor. */
+  matchLimit;
+  /**
+   * Create a new query from a string containing one or more S-expression
+   * patterns.
+   *
+   * The query is associated with a particular language, and can only be run
+   * on syntax nodes parsed with that language. References to Queries can be
+   * shared between multiple threads.
+   *
+   * @link {@see https://tree-sitter.github.io/tree-sitter/using-parsers/queries}
+   */
+  constructor(language, source) {
+    const sourceLength = C.lengthBytesUTF8(source);
+    const sourceAddress = C._malloc(sourceLength + 1);
+    C.stringToUTF8(source, sourceAddress, sourceLength + 1);
+    const address = C._ts_query_new(
+      language[0],
+      sourceAddress,
+      sourceLength,
+      TRANSFER_BUFFER,
+      TRANSFER_BUFFER + SIZE_OF_INT
+    );
+    if (!address) {
+      const errorId = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+      const errorByte = C.getValue(TRANSFER_BUFFER, "i32");
+      const errorIndex = C.UTF8ToString(sourceAddress, errorByte).length;
+      const suffix = source.slice(errorIndex, errorIndex + 100).split("\n")[0];
+      const word = suffix.match(QUERY_WORD_REGEX)?.[0] ?? "";
+      C._free(sourceAddress);
+      switch (errorId) {
+        case QueryErrorKind.Syntax:
+          throw new QueryError(QueryErrorKind.Syntax, { suffix: `${errorIndex}: '${suffix}'...` }, errorIndex, 0);
+        case QueryErrorKind.NodeName:
+          throw new QueryError(errorId, { word }, errorIndex, word.length);
+        case QueryErrorKind.FieldName:
+          throw new QueryError(errorId, { word }, errorIndex, word.length);
+        case QueryErrorKind.CaptureName:
+          throw new QueryError(errorId, { word }, errorIndex, word.length);
+        case QueryErrorKind.PatternStructure:
+          throw new QueryError(errorId, { suffix: `${errorIndex}: '${suffix}'...` }, errorIndex, 0);
+      }
+    }
+    const stringCount = C._ts_query_string_count(address);
+    const captureCount = C._ts_query_capture_count(address);
+    const patternCount = C._ts_query_pattern_count(address);
+    const captureNames = new Array(captureCount);
+    const captureQuantifiers = new Array(patternCount);
+    const stringValues = new Array(stringCount);
+    for (let i2 = 0; i2 < captureCount; i2++) {
+      const nameAddress = C._ts_query_capture_name_for_id(
+        address,
+        i2,
+        TRANSFER_BUFFER
+      );
+      const nameLength = C.getValue(TRANSFER_BUFFER, "i32");
+      captureNames[i2] = C.UTF8ToString(nameAddress, nameLength);
+    }
+    for (let i2 = 0; i2 < patternCount; i2++) {
+      const captureQuantifiersArray = new Array(captureCount);
+      for (let j = 0; j < captureCount; j++) {
+        const quantifier = C._ts_query_capture_quantifier_for_id(address, i2, j);
+        captureQuantifiersArray[j] = quantifier;
+      }
+      captureQuantifiers[i2] = captureQuantifiersArray;
+    }
+    for (let i2 = 0; i2 < stringCount; i2++) {
+      const valueAddress = C._ts_query_string_value_for_id(
+        address,
+        i2,
+        TRANSFER_BUFFER
+      );
+      const nameLength = C.getValue(TRANSFER_BUFFER, "i32");
+      stringValues[i2] = C.UTF8ToString(valueAddress, nameLength);
+    }
+    const setProperties = new Array(patternCount);
+    const assertedProperties = new Array(patternCount);
+    const refutedProperties = new Array(patternCount);
+    const predicates = new Array(patternCount);
+    const textPredicates = new Array(patternCount);
+    for (let i2 = 0; i2 < patternCount; i2++) {
+      const predicatesAddress = C._ts_query_predicates_for_pattern(address, i2, TRANSFER_BUFFER);
+      const stepCount = C.getValue(TRANSFER_BUFFER, "i32");
+      predicates[i2] = [];
+      textPredicates[i2] = [];
+      const steps = new Array();
+      let stepAddress = predicatesAddress;
+      for (let j = 0; j < stepCount; j++) {
+        const stepType = C.getValue(stepAddress, "i32");
+        stepAddress += SIZE_OF_INT;
+        const stepValueId = C.getValue(stepAddress, "i32");
+        stepAddress += SIZE_OF_INT;
+        parsePattern(
+          i2,
+          stepType,
+          stepValueId,
+          captureNames,
+          stringValues,
+          steps,
+          textPredicates,
+          predicates,
+          setProperties,
+          assertedProperties,
+          refutedProperties
+        );
+      }
+      Object.freeze(textPredicates[i2]);
+      Object.freeze(predicates[i2]);
+      Object.freeze(setProperties[i2]);
+      Object.freeze(assertedProperties[i2]);
+      Object.freeze(refutedProperties[i2]);
+    }
+    C._free(sourceAddress);
+    this[0] = address;
+    this.captureNames = captureNames;
+    this.captureQuantifiers = captureQuantifiers;
+    this.textPredicates = textPredicates;
+    this.predicates = predicates;
+    this.setProperties = setProperties;
+    this.assertedProperties = assertedProperties;
+    this.refutedProperties = refutedProperties;
+    this.exceededMatchLimit = false;
+  }
+  /** Delete the query, freeing its resources. */
+  delete() {
+    C._ts_query_delete(this[0]);
+    this[0] = 0;
+  }
+  /**
+   * Iterate over all of the matches in the order that they were found.
+   *
+   * Each match contains the index of the pattern that matched, and a list of
+   * captures. Because multiple patterns can match the same set of nodes,
+   * one match may contain captures that appear *before* some of the
+   * captures from a previous match.
+   *
+   * @param {Node} node - The node to execute the query on.
+   *
+   * @param {QueryOptions} options - Options for query execution.
+   */
+  matches(node, options = {}) {
+    const startPosition = options.startPosition ?? ZERO_POINT;
+    const endPosition = options.endPosition ?? ZERO_POINT;
+    const startIndex = options.startIndex ?? 0;
+    const endIndex = options.endIndex ?? 0;
+    const startContainingPosition = options.startContainingPosition ?? ZERO_POINT;
+    const endContainingPosition = options.endContainingPosition ?? ZERO_POINT;
+    const startContainingIndex = options.startContainingIndex ?? 0;
+    const endContainingIndex = options.endContainingIndex ?? 0;
+    const matchLimit = options.matchLimit ?? 4294967295;
+    const maxStartDepth = options.maxStartDepth ?? 4294967295;
+    const progressCallback = options.progressCallback;
+    if (typeof matchLimit !== "number") {
+      throw new Error("Arguments must be numbers");
+    }
+    this.matchLimit = matchLimit;
+    if (endIndex !== 0 && startIndex > endIndex) {
+      throw new Error("`startIndex` cannot be greater than `endIndex`");
+    }
+    if (endPosition !== ZERO_POINT && (startPosition.row > endPosition.row || startPosition.row === endPosition.row && startPosition.column > endPosition.column)) {
+      throw new Error("`startPosition` cannot be greater than `endPosition`");
+    }
+    if (endContainingIndex !== 0 && startContainingIndex > endContainingIndex) {
+      throw new Error("`startContainingIndex` cannot be greater than `endContainingIndex`");
+    }
+    if (endContainingPosition !== ZERO_POINT && (startContainingPosition.row > endContainingPosition.row || startContainingPosition.row === endContainingPosition.row && startContainingPosition.column > endContainingPosition.column)) {
+      throw new Error("`startContainingPosition` cannot be greater than `endContainingPosition`");
+    }
+    if (progressCallback) {
+      C.currentQueryProgressCallback = progressCallback;
+    }
+    marshalNode(node);
+    C._ts_query_matches_wasm(
+      this[0],
+      node.tree[0],
+      startPosition.row,
+      startPosition.column,
+      endPosition.row,
+      endPosition.column,
+      startIndex,
+      endIndex,
+      startContainingPosition.row,
+      startContainingPosition.column,
+      endContainingPosition.row,
+      endContainingPosition.column,
+      startContainingIndex,
+      endContainingIndex,
+      matchLimit,
+      maxStartDepth
+    );
+    const rawCount = C.getValue(TRANSFER_BUFFER, "i32");
+    const startAddress = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const didExceedMatchLimit = C.getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
+    const result = new Array(rawCount);
+    this.exceededMatchLimit = Boolean(didExceedMatchLimit);
+    let filteredCount = 0;
+    let address = startAddress;
+    for (let i2 = 0; i2 < rawCount; i2++) {
+      const patternIndex = C.getValue(address, "i32");
+      address += SIZE_OF_INT;
+      const captureCount = C.getValue(address, "i32");
+      address += SIZE_OF_INT;
+      const captures = new Array(captureCount);
+      address = unmarshalCaptures(this, node.tree, address, patternIndex, captures);
+      if (this.textPredicates[patternIndex].every((p) => p(captures))) {
+        result[filteredCount] = { patternIndex, captures };
+        const setProperties = this.setProperties[patternIndex];
+        result[filteredCount].setProperties = setProperties;
+        const assertedProperties = this.assertedProperties[patternIndex];
+        result[filteredCount].assertedProperties = assertedProperties;
+        const refutedProperties = this.refutedProperties[patternIndex];
+        result[filteredCount].refutedProperties = refutedProperties;
+        filteredCount++;
+      }
+    }
+    result.length = filteredCount;
+    C._free(startAddress);
+    C.currentQueryProgressCallback = null;
+    return result;
+  }
+  /**
+   * Iterate over all of the individual captures in the order that they
+   * appear.
+   *
+   * This is useful if you don't care about which pattern matched, and just
+   * want a single, ordered sequence of captures.
+   *
+   * @param {Node} node - The node to execute the query on.
+   *
+   * @param {QueryOptions} options - Options for query execution.
+   */
+  captures(node, options = {}) {
+    const startPosition = options.startPosition ?? ZERO_POINT;
+    const endPosition = options.endPosition ?? ZERO_POINT;
+    const startIndex = options.startIndex ?? 0;
+    const endIndex = options.endIndex ?? 0;
+    const startContainingPosition = options.startContainingPosition ?? ZERO_POINT;
+    const endContainingPosition = options.endContainingPosition ?? ZERO_POINT;
+    const startContainingIndex = options.startContainingIndex ?? 0;
+    const endContainingIndex = options.endContainingIndex ?? 0;
+    const matchLimit = options.matchLimit ?? 4294967295;
+    const maxStartDepth = options.maxStartDepth ?? 4294967295;
+    const progressCallback = options.progressCallback;
+    if (typeof matchLimit !== "number") {
+      throw new Error("Arguments must be numbers");
+    }
+    this.matchLimit = matchLimit;
+    if (endIndex !== 0 && startIndex > endIndex) {
+      throw new Error("`startIndex` cannot be greater than `endIndex`");
+    }
+    if (endPosition !== ZERO_POINT && (startPosition.row > endPosition.row || startPosition.row === endPosition.row && startPosition.column > endPosition.column)) {
+      throw new Error("`startPosition` cannot be greater than `endPosition`");
+    }
+    if (endContainingIndex !== 0 && startContainingIndex > endContainingIndex) {
+      throw new Error("`startContainingIndex` cannot be greater than `endContainingIndex`");
+    }
+    if (endContainingPosition !== ZERO_POINT && (startContainingPosition.row > endContainingPosition.row || startContainingPosition.row === endContainingPosition.row && startContainingPosition.column > endContainingPosition.column)) {
+      throw new Error("`startContainingPosition` cannot be greater than `endContainingPosition`");
+    }
+    if (progressCallback) {
+      C.currentQueryProgressCallback = progressCallback;
+    }
+    marshalNode(node);
+    C._ts_query_captures_wasm(
+      this[0],
+      node.tree[0],
+      startPosition.row,
+      startPosition.column,
+      endPosition.row,
+      endPosition.column,
+      startIndex,
+      endIndex,
+      startContainingPosition.row,
+      startContainingPosition.column,
+      endContainingPosition.row,
+      endContainingPosition.column,
+      startContainingIndex,
+      endContainingIndex,
+      matchLimit,
+      maxStartDepth
+    );
+    const count = C.getValue(TRANSFER_BUFFER, "i32");
+    const startAddress = C.getValue(TRANSFER_BUFFER + SIZE_OF_INT, "i32");
+    const didExceedMatchLimit = C.getValue(TRANSFER_BUFFER + 2 * SIZE_OF_INT, "i32");
+    const result = new Array();
+    this.exceededMatchLimit = Boolean(didExceedMatchLimit);
+    const captures = new Array();
+    let address = startAddress;
+    for (let i2 = 0; i2 < count; i2++) {
+      const patternIndex = C.getValue(address, "i32");
+      address += SIZE_OF_INT;
+      const captureCount = C.getValue(address, "i32");
+      address += SIZE_OF_INT;
+      const captureIndex = C.getValue(address, "i32");
+      address += SIZE_OF_INT;
+      captures.length = captureCount;
+      address = unmarshalCaptures(this, node.tree, address, patternIndex, captures);
+      if (this.textPredicates[patternIndex].every((p) => p(captures))) {
+        const capture = captures[captureIndex];
+        const setProperties = this.setProperties[patternIndex];
+        capture.setProperties = setProperties;
+        const assertedProperties = this.assertedProperties[patternIndex];
+        capture.assertedProperties = assertedProperties;
+        const refutedProperties = this.refutedProperties[patternIndex];
+        capture.refutedProperties = refutedProperties;
+        result.push(capture);
+      }
+    }
+    C._free(startAddress);
+    C.currentQueryProgressCallback = null;
+    return result;
+  }
+  /** Get the predicates for a given pattern. */
+  predicatesForPattern(patternIndex) {
+    return this.predicates[patternIndex];
+  }
+  /**
+   * Disable a certain capture within a query.
+   *
+   * This prevents the capture from being returned in matches, and also
+   * avoids any resource usage associated with recording the capture.
+   */
+  disableCapture(captureName) {
+    const captureNameLength = C.lengthBytesUTF8(captureName);
+    const captureNameAddress = C._malloc(captureNameLength + 1);
+    C.stringToUTF8(captureName, captureNameAddress, captureNameLength + 1);
+    C._ts_query_disable_capture(this[0], captureNameAddress, captureNameLength);
+    C._free(captureNameAddress);
+  }
+  /**
+   * Disable a certain pattern within a query.
+   *
+   * This prevents the pattern from matching, and also avoids any resource
+   * usage associated with the pattern. This throws an error if the pattern
+   * index is out of bounds.
+   */
+  disablePattern(patternIndex) {
+    if (patternIndex >= this.predicates.length) {
+      throw new Error(
+        `Pattern index is ${patternIndex} but the pattern count is ${this.predicates.length}`
+      );
+    }
+    C._ts_query_disable_pattern(this[0], patternIndex);
+  }
+  /**
+   * Check if, on its last execution, this cursor exceeded its maximum number
+   * of in-progress matches.
+   */
+  didExceedMatchLimit() {
+    return this.exceededMatchLimit;
+  }
+  /** Get the byte offset where the given pattern starts in the query's source. */
+  startIndexForPattern(patternIndex) {
+    if (patternIndex >= this.predicates.length) {
+      throw new Error(
+        `Pattern index is ${patternIndex} but the pattern count is ${this.predicates.length}`
+      );
+    }
+    return C._ts_query_start_byte_for_pattern(this[0], patternIndex);
+  }
+  /** Get the byte offset where the given pattern ends in the query's source. */
+  endIndexForPattern(patternIndex) {
+    if (patternIndex >= this.predicates.length) {
+      throw new Error(
+        `Pattern index is ${patternIndex} but the pattern count is ${this.predicates.length}`
+      );
+    }
+    return C._ts_query_end_byte_for_pattern(this[0], patternIndex);
+  }
+  /** Get the number of patterns in the query. */
+  patternCount() {
+    return C._ts_query_pattern_count(this[0]);
+  }
+  /** Get the index for a given capture name. */
+  captureIndexForName(captureName) {
+    return this.captureNames.indexOf(captureName);
+  }
+  /** Check if a given pattern within a query has a single root node. */
+  isPatternRooted(patternIndex) {
+    return C._ts_query_is_pattern_rooted(this[0], patternIndex) === 1;
+  }
+  /** Check if a given pattern within a query has a single root node. */
+  isPatternNonLocal(patternIndex) {
+    return C._ts_query_is_pattern_non_local(this[0], patternIndex) === 1;
+  }
+  /**
+   * Check if a given step in a query is 'definite'.
+   *
+   * A query step is 'definite' if its parent pattern will be guaranteed to
+   * match successfully once it reaches the step.
+   */
+  isPatternGuaranteedAtStep(byteIndex) {
+    return C._ts_query_is_pattern_guaranteed_at_step(this[0], byteIndex) === 1;
+  }
+};
 
 /*
  * SPDX-FileCopyrightText: 2021 Geoffroy Couprie <contact@geoffroycouprie.com>, Clément Delafargue <clement@delafargue.name>
@@ -3374,6 +4088,7 @@ function dispatchCustomEvent(node, suffix, detail, options = {}) {
     }));
 }
 
+const treeSitterReady = Parser.init();
 const QUERY = `
 ;; Literals
 (number) @constant.numeric.integer
@@ -3390,13 +4105,8 @@ const QUERY = `
 (variable) @variable
 (param) @variable.parameter
 
-(predicate
-  (nname) @function
-)
-
-(fact
-  (nname) @function
-)
+(predicate_name) @function
+(method_name) @function.method
 
 ;; Keywords
 [
@@ -3457,13 +4167,16 @@ let BcDatalogEditor = class BcDatalogEditor extends s {
     connectedCallback() {
         super.connectedCallback();
         console.log("connected callback");
-        console.log("Parser initialized");
-        console.log(Parser.Language);
-        Parser.Language.load("/assets/tree-sitter-biscuit.wasm").then((BiscuitDatalog) => {
+        treeSitterReady
+            .then(() => {
+            console.log("Parser initialized");
+            return Language.load(new URL(new URL('assets/tree-sitter-biscuit-b72dfd28.wasm', import.meta.url).href, import.meta.url).href);
+        })
+            .then((BiscuitDatalog) => {
             console.log("Language initialized");
             const p = new Parser();
             p.setLanguage(BiscuitDatalog);
-            this._query = BiscuitDatalog.query(QUERY);
+            this._query = new Query(BiscuitDatalog, QUERY);
             this._parser = p;
             this.handleInput(this.code);
         });
@@ -3486,9 +4199,8 @@ let BcDatalogEditor = class BcDatalogEditor extends s {
         if (this._parser && this._query) {
             const code = value !== null && value !== void 0 ? value : "";
             const tree = this._parser.parse(code);
-            const captures = this._query.captures(tree.rootNode);
             this._tree = tree;
-            this._captures = captures;
+            this._captures = tree ? this._query.captures(tree.rootNode) : [];
             this.code = code;
         }
         this.syncScroll();
@@ -3786,41 +4498,9 @@ BcDatalogEditor.styles = i$3 `
         --red-bg: rgba(240, 113, 120, 0.5);
         --yellow: #e6b450;
       }
-      .comment {
-        color: var(--gray);
-        text-transform: italic;
-      }
       .error {
         color: var(--red);
         font-weight: bold;
-      }
-      .hint {
-        color: var(--blue);
-        font-weight: bold;
-      }
-      .constant {
-        color: var(--magenta);
-      }
-      .function {
-        color: var(--yellow);
-      }
-      .keyword {
-        color: var(--orange);
-      }
-      .operator {
-        color: var(--orange);
-      }
-      .punctuation {
-        color: var(--foreground);
-      }
-      .string {
-        color: var(--green);
-      }
-      .variable {
-        color: var(--foreground);
-      }
-      .warning {
-        color: var(--yellow);
       }
     }
   `;
@@ -4138,6 +4818,11 @@ function getStringFromWasm0(ptr, len) {
     return cachedTextDecoder.decode(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
+function getArrayU8FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
+}
+
 let WASM_VECTOR_LEN = 0;
 
 const cachedTextEncoder = (typeof TextEncoder !== 'undefined' ? new TextEncoder('utf-8') : { encode: () => { throw Error('TextEncoder not available') } } );
@@ -4271,30 +4956,13 @@ function debugString(val) {
     // TODO we could test for more things here, like `Set`s and `Map`s.
     return className;
 }
-/**
- * @param {any} query
- * @returns {any}
- */
-function attenuate_token(query) {
-    const ret = wasm.attenuate_token(query);
-    return ret;
-}
 
 /**
  * @param {any} query
  * @returns {any}
  */
-function execute(query) {
-    const ret = wasm.execute(query);
-    return ret;
-}
-
-/**
- * @param {any} query
- * @returns {any}
- */
-function execute_serialized(query) {
-    const ret = wasm.execute_serialized(query);
+function parse_token(query) {
+    const ret = wasm.parse_token(query);
     return ret;
 }
 
@@ -4311,6 +4979,14 @@ function generate_keypair() {
  */
 function generate_ecdsa_keypair() {
     const ret = wasm.generate_ecdsa_keypair();
+    return ret;
+}
+
+/**
+ * @returns {any}
+ */
+function generate_secp384r1_keypair() {
+    const ret = wasm.generate_secp384r1_keypair();
     return ret;
 }
 
@@ -4380,8 +5056,26 @@ function inspect_snapshot(query) {
  * @param {any} query
  * @returns {any}
  */
-function parse_token(query) {
-    const ret = wasm.parse_token(query);
+function execute_serialized(query) {
+    const ret = wasm.execute_serialized(query);
+    return ret;
+}
+
+/**
+ * @param {any} query
+ * @returns {any}
+ */
+function execute(query) {
+    const ret = wasm.execute(query);
+    return ret;
+}
+
+/**
+ * @param {any} query
+ * @returns {any}
+ */
+function attenuate_token(query) {
+    const ret = wasm.attenuate_token(query);
     return ret;
 }
 
@@ -4427,19 +5121,15 @@ function __wbg_get_imports() {
         const ret = arg0.call(arg1);
         return ret;
     }, arguments) };
-    imports.wbg.__wbg_call_7cccdd69e0791ae2 = function() { return handleError(function (arg0, arg1, arg2) {
-        const ret = arg0.call(arg1, arg2);
-        return ret;
-    }, arguments) };
-    imports.wbg.__wbg_crypto_574e78ad8b13b65f = function(arg0) {
-        const ret = arg0.crypto;
-        return ret;
-    };
     imports.wbg.__wbg_debug_e17b51583ca6a632 = function(arg0, arg1, arg2, arg3) {
         console.debug(arg0, arg1, arg2, arg3);
     };
     imports.wbg.__wbg_done_769e5ede4b31c67b = function(arg0) {
         const ret = arg0.done;
+        return ret;
+    };
+    imports.wbg.__wbg_entries_3265d4158b33e5dc = function(arg0) {
+        const ret = Object.entries(arg0);
         return ret;
     };
     imports.wbg.__wbg_error_524f506f44df1645 = function(arg0) {
@@ -4459,8 +5149,8 @@ function __wbg_get_imports() {
     imports.wbg.__wbg_error_80de38b3f7cc3c3c = function(arg0, arg1, arg2, arg3) {
         console.error(arg0, arg1, arg2, arg3);
     };
-    imports.wbg.__wbg_getRandomValues_b8f5dbd5f3995a9e = function() { return handleError(function (arg0, arg1) {
-        arg0.getRandomValues(arg1);
+    imports.wbg.__wbg_getRandomValues_a8ddca022803a145 = function() { return handleError(function (arg0, arg1) {
+        globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
     }, arguments) };
     imports.wbg.__wbg_get_67b2ba62fc30de12 = function() { return handleError(function (arg0, arg1) {
         const ret = Reflect.get(arg0, arg1);
@@ -4501,6 +5191,10 @@ function __wbg_get_imports() {
         const ret = Array.isArray(arg0);
         return ret;
     };
+    imports.wbg.__wbg_isSafeInteger_343e2beeeece1bb0 = function(arg0) {
+        const ret = Number.isSafeInteger(arg0);
+        return ret;
+    };
     imports.wbg.__wbg_iterator_9a24c88df860dc65 = function() {
         const ret = Symbol.iterator;
         return ret;
@@ -4513,15 +5207,11 @@ function __wbg_get_imports() {
         const ret = arg0.length;
         return ret;
     };
-    imports.wbg.__wbg_log_1144c23b82f0ec1c = function(arg0, arg1) {
+    imports.wbg.__wbg_log_a6a0b4f5be98bae4 = function(arg0, arg1) {
         console.log(getStringFromWasm0(arg0, arg1));
     };
     imports.wbg.__wbg_log_cad59bb680daec67 = function(arg0, arg1, arg2, arg3) {
         console.log(arg0, arg1, arg2, arg3);
-    };
-    imports.wbg.__wbg_msCrypto_a61aeb35a24c1329 = function(arg0) {
-        const ret = arg0.msCrypto;
-        return ret;
     };
     imports.wbg.__wbg_new_405e22f390576ce2 = function() {
         const ret = new Object();
@@ -4539,39 +5229,12 @@ function __wbg_get_imports() {
         const ret = new Uint8Array(arg0);
         return ret;
     };
-    imports.wbg.__wbg_newnoargs_105ed471475aaf50 = function(arg0, arg1) {
-        const ret = new Function(getStringFromWasm0(arg0, arg1));
-        return ret;
-    };
-    imports.wbg.__wbg_newwithbyteoffsetandlength_d97e637ebe145a9a = function(arg0, arg1, arg2) {
-        const ret = new Uint8Array(arg0, arg1 >>> 0, arg2 >>> 0);
-        return ret;
-    };
-    imports.wbg.__wbg_newwithlength_a381634e90c276d4 = function(arg0) {
-        const ret = new Uint8Array(arg0 >>> 0);
-        return ret;
-    };
     imports.wbg.__wbg_next_25feadfc0913fea9 = function(arg0) {
         const ret = arg0.next;
         return ret;
     };
     imports.wbg.__wbg_next_6574e1a8a62d1055 = function() { return handleError(function (arg0) {
         const ret = arg0.next();
-        return ret;
-    }, arguments) };
-    imports.wbg.__wbg_node_905d3e251edff8a2 = function(arg0) {
-        const ret = arg0.node;
-        return ret;
-    };
-    imports.wbg.__wbg_process_dc0fbacc7c1c06f7 = function(arg0) {
-        const ret = arg0.process;
-        return ret;
-    };
-    imports.wbg.__wbg_randomFillSync_ac0988aba3254290 = function() { return handleError(function (arg0, arg1) {
-        arg0.randomFillSync(arg1);
-    }, arguments) };
-    imports.wbg.__wbg_require_60cc747a6bc5215a = function() { return handleError(function () {
-        const ret = module.require;
         return ret;
     }, arguments) };
     imports.wbg.__wbg_set_37837023f3d740e8 = function(arg0, arg1, arg2) {
@@ -4590,36 +5253,16 @@ function __wbg_get_imports() {
         getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
         getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
     };
-    imports.wbg.__wbg_static_accessor_GLOBAL_88a902d13a557d07 = function() {
-        const ret = typeof global === 'undefined' ? null : global;
-        return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
-    };
-    imports.wbg.__wbg_static_accessor_GLOBAL_THIS_56578be7e9f832b0 = function() {
-        const ret = typeof globalThis === 'undefined' ? null : globalThis;
-        return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
-    };
-    imports.wbg.__wbg_static_accessor_SELF_37c5d418e4bf5819 = function() {
-        const ret = typeof self === 'undefined' ? null : self;
-        return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
-    };
-    imports.wbg.__wbg_static_accessor_WINDOW_5de37043a91a9c40 = function() {
-        const ret = typeof window === 'undefined' ? null : window;
-        return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
-    };
-    imports.wbg.__wbg_subarray_aa9065fa9dc5df96 = function(arg0, arg1, arg2) {
-        const ret = arg0.subarray(arg1 >>> 0, arg2 >>> 0);
-        return ret;
-    };
     imports.wbg.__wbg_value_cd1ffa7b1ab794f1 = function(arg0) {
         const ret = arg0.value;
         return ret;
     };
-    imports.wbg.__wbg_versions_c01dfd4722a88165 = function(arg0) {
-        const ret = arg0.versions;
-        return ret;
-    };
     imports.wbg.__wbg_warn_aaf1f4664a035bd6 = function(arg0, arg1, arg2, arg3) {
         console.warn(arg0, arg1, arg2, arg3);
+    };
+    imports.wbg.__wbindgen_bigint_from_i64 = function(arg0) {
+        const ret = arg0;
+        return ret;
     };
     imports.wbg.__wbindgen_bigint_from_u128 = function(arg0, arg1) {
         const ret = BigInt.asUintN(64, arg0) << BigInt(64) | BigInt.asUintN(64, arg1);
@@ -4628,6 +5271,12 @@ function __wbg_get_imports() {
     imports.wbg.__wbindgen_bigint_from_u64 = function(arg0) {
         const ret = BigInt.asUintN(64, arg0);
         return ret;
+    };
+    imports.wbg.__wbindgen_bigint_get_as_i64 = function(arg0, arg1) {
+        const v = arg1;
+        const ret = typeof(v) === 'bigint' ? v : undefined;
+        getDataViewMemory0().setBigInt64(arg0 + 8 * 1, isLikeNone(ret) ? BigInt(0) : ret, true);
+        getDataViewMemory0().setInt32(arg0 + 4 * 0, !isLikeNone(ret), true);
     };
     imports.wbg.__wbindgen_boolean_get = function(arg0) {
         const v = arg0;
@@ -4658,6 +5307,10 @@ function __wbg_get_imports() {
         table.set(offset + 2, true);
         table.set(offset + 3, false);
     };
+    imports.wbg.__wbindgen_is_bigint = function(arg0) {
+        const ret = typeof(arg0) === 'bigint';
+        return ret;
+    };
     imports.wbg.__wbindgen_is_function = function(arg0) {
         const ret = typeof(arg0) === 'function';
         return ret;
@@ -4673,6 +5326,10 @@ function __wbg_get_imports() {
     };
     imports.wbg.__wbindgen_is_undefined = function(arg0) {
         const ret = arg0 === undefined;
+        return ret;
+    };
+    imports.wbg.__wbindgen_jsval_eq = function(arg0, arg1) {
+        const ret = arg0 === arg1;
         return ret;
     };
     imports.wbg.__wbindgen_jsval_loose_eq = function(arg0, arg1) {
@@ -4708,7 +5365,7 @@ function __wbg_get_imports() {
     imports.wbg.__wbindgen_throw = function(arg0, arg1) {
         throw new Error(getStringFromWasm0(arg0, arg1));
     };
-    imports['./snippets/biscuit-auth-314ca57174ae0e6d/inline0.js'] = __wbg_star0;
+    imports['./snippets/biscuit-auth-3a404752177f7696/inline0.js'] = __wbg_star0;
 
     return imports;
 }
@@ -4737,7 +5394,7 @@ async function __wbg_init(module_or_path) {
     }
 
     if (typeof module_or_path === 'undefined') {
-        module_or_path = new URL(new URL('assets/biscuit_bg-4cb62f78.wasm', import.meta.url).href, import.meta.url);
+        module_or_path = new URL(new URL('assets/biscuit_bg-f8df86b2.wasm', import.meta.url).href, import.meta.url);
     }
     const imports = __wbg_get_imports();
 
@@ -4755,26 +5412,36 @@ async function __wbg_init(module_or_path) {
  */
 let BcAuthorizerResult = class BcAuthorizerResult extends s {
     renderLogicError(e) {
-        var _a, _b, _c, _d;
-        const failedChecksCount = (_d = (_b = (_a = e.Unauthorized) === null || _a === void 0 ? void 0 : _a.checks.length) !== null && _b !== void 0 ? _b : (_c = e.NoMatchingPolicy) === null || _c === void 0 ? void 0 : _c.checks.length) !== null && _d !== void 0 ? _d : 0;
+        const failedChecksCount = e.type === "unauthorized" || e.type === "no_matching_policy"
+            ? e.value.checks.length
+            : 0;
         const failedChecks = failedChecksCount > 0
             ? x `<pre>${failedChecksCount} failed checks</pre>`
             : null;
         let policyError;
-        if (e.NoMatchingPolicy) {
+        if (e.type === "no_matching_policy") {
             policyError = x `<pre>No policy matched</pre>`;
         }
-        else if (e.Unauthorized && e.Unauthorized.policy.Deny !== undefined) {
+        else if (e.type === "unauthorized" && e.value.policy.type === "deny") {
             policyError = x `<pre>A deny policy matched</pre>`;
         }
         return x `<div>${failedChecks} ${policyError}</div>`;
     }
     renderResult() {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
-        const logicError = (_d = (_c = (_b = (_a = this.content) === null || _a === void 0 ? void 0 : _a.Ok) === null || _b === void 0 ? void 0 : _b.authorizer_result) === null || _c === void 0 ? void 0 : _c.Err) === null || _d === void 0 ? void 0 : _d.FailedLogic;
-        const parsingError = (_f = (_e = this.content) === null || _e === void 0 ? void 0 : _e.Err) === null || _f === void 0 ? void 0 : _f.token;
-        const publicKeyError = (_h = (_g = this.content) === null || _g === void 0 ? void 0 : _g.Err) === null || _h === void 0 ? void 0 : _h.root_key;
-        const success = ((_l = (_k = (_j = this.content) === null || _j === void 0 ? void 0 : _j.Ok) === null || _k === void 0 ? void 0 : _k.authorizer_result) === null || _l === void 0 ? void 0 : _l.Ok) !== undefined;
+        const content = this.content;
+        const authorizerResult = (content === null || content === void 0 ? void 0 : content.ok)
+            ? content.value.authorizer_result
+            : undefined;
+        const authorizerError = authorizerResult && !authorizerResult.ok
+            ? authorizerResult.error
+            : undefined;
+        const logicError = (authorizerError === null || authorizerError === void 0 ? void 0 : authorizerError.type) === "failed_logic"
+            ? authorizerError.value
+            : undefined;
+        const contentError = content && !content.ok ? content.error : undefined;
+        const parsingError = contentError === null || contentError === void 0 ? void 0 : contentError.token;
+        const publicKeyError = contentError === null || contentError === void 0 ? void 0 : contentError.root_key;
+        const success = (authorizerResult === null || authorizerResult === void 0 ? void 0 : authorizerResult.ok) === true;
         if (success) {
             return x `<div><pre>Success</pre></div>`;
         }
@@ -4787,7 +5454,7 @@ let BcAuthorizerResult = class BcAuthorizerResult extends s {
         else if (parsingError) {
             return x `<div><pre>Token parsing error</pre></div>`;
         }
-        else if ((_m = this.content) === null || _m === void 0 ? void 0 : _m.Err) {
+        else if (contentError) {
             return x `<div><pre>Datalog execution error</pre></div>`;
         }
         else {
@@ -4874,7 +5541,6 @@ class BcAuthorizerExample extends s {
         super.update(changedProperties);
     }
     render() {
-        var _a, _b, _c, _d;
         var parseErrors = [];
         var markers = [];
         var authorizer_world = [];
@@ -4890,8 +5556,8 @@ class BcAuthorizerExample extends s {
                 query: "",
             };
             var result = execute(state);
-            if (result.Ok === undefined) {
-                for (let b of result.Err.blocks) {
+            if (!result.ok) {
+                for (let b of result.error.blocks) {
                     var errors = [];
                     var marks = [];
                     for (let error of b) {
@@ -4904,7 +5570,7 @@ class BcAuthorizerExample extends s {
                     }
                     blockParseErrors.push(errors);
                 }
-                for (let error of result.Err.authorizer) {
+                for (let error of result.error.authorizer) {
                     parseErrors.push({
                         message: error.message,
                         severity: "error",
@@ -4914,7 +5580,7 @@ class BcAuthorizerExample extends s {
                 }
             }
             else {
-                for (let b of result.Ok.token_blocks) {
+                for (let b of result.value.token_blocks) {
                     var marks = [];
                     for (let marker of b.markers) {
                         marks.push({
@@ -4925,7 +5591,7 @@ class BcAuthorizerExample extends s {
                     }
                     blockMarkers.push(marks);
                 }
-                for (let marker of result.Ok.authorizer_editor.markers) {
+                for (let marker of result.value.authorizer_editor.markers) {
                     console.log(marker);
                     markers.push({
                         start: marker.position.start,
@@ -4934,8 +5600,8 @@ class BcAuthorizerExample extends s {
                     });
                 }
             }
-            authorizer_world = (_b = (_a = result.Ok) === null || _a === void 0 ? void 0 : _a.authorizer_world) !== null && _b !== void 0 ? _b : [];
-            (_d = (_c = result.Ok) === null || _c === void 0 ? void 0 : _c.authorizer_result) !== null && _d !== void 0 ? _d : null;
+            authorizer_world = result.ok ? result.value.authorizer_world : [];
+            result.ok ? result.value.authorizer_result : null;
             if (result.authorizer_editor != null) {
                 for (let error of result.authorizer_editor.errors) {
                     parseErrors.push({
@@ -5039,8 +5705,8 @@ class BcDatalogExample extends s {
                 query: "",
             };
             var result = execute(state);
-            result.authorizer_result;
-            authorizer_world = result.authorizer_world;
+            result.ok ? result.value.authorizer_result : null;
+            authorizer_world = result.ok ? result.value.authorizer_world : [];
             if (result.authorizer_editor != null) {
                 for (let error of result.authorizer_editor.errors) {
                     parseErrors.push({
@@ -5145,7 +5811,6 @@ class BcFullExample extends s {
         super.update(changedProperties);
     }
     render() {
-        var _a, _b, _c, _d;
         console.log("render0");
         if (!this._started) {
             return x ``;
@@ -5170,8 +5835,8 @@ class BcFullExample extends s {
         var blockParseErrors = [];
         var blockMarkers = [];
         // handle parse errors
-        if (result.Ok === undefined) {
-            for (let b of result.Err.blocks) {
+        if (!result.ok) {
+            for (let b of result.error.blocks) {
                 var errors = [];
                 var marks = [];
                 for (let error of b) {
@@ -5184,7 +5849,7 @@ class BcFullExample extends s {
                 }
                 blockParseErrors.push(errors);
             }
-            for (let error of result.Err.authorizer) {
+            for (let error of result.error.authorizer) {
                 parseErrors.push({
                     message: error.message,
                     severity: "error",
@@ -5194,7 +5859,7 @@ class BcFullExample extends s {
             }
         }
         else {
-            for (let b of result.Ok.token_blocks) {
+            for (let b of result.value.token_blocks) {
                 var marks = [];
                 for (let marker of b.markers) {
                     marks.push({
@@ -5205,7 +5870,7 @@ class BcFullExample extends s {
                 }
                 blockMarkers.push(marks);
             }
-            for (let marker of result.Ok.authorizer_editor.markers) {
+            for (let marker of result.value.authorizer_editor.markers) {
                 console.log(marker);
                 markers.push({
                     start: marker.position.start,
@@ -5214,8 +5879,8 @@ class BcFullExample extends s {
                 });
             }
         }
-        authorizer_world = (_b = (_a = result.Ok) === null || _a === void 0 ? void 0 : _a.authorizer_world) !== null && _b !== void 0 ? _b : [];
-        (_d = (_c = result.Ok) === null || _c === void 0 ? void 0 : _c.authorizer_result) !== null && _d !== void 0 ? _d : null;
+        authorizer_world = result.ok ? result.value.authorizer_world : [];
+        result.ok ? result.value.authorizer_result : null;
         return x `
       <div class="blocks">
         <p>Token</p>
@@ -5418,7 +6083,6 @@ let BCDatalogPlayground = class BCDatalogPlayground extends s {
         this.code = e.detail.code;
     }
     render() {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
         let authorizer_world = [];
         let authorizer_result = null;
         const parseErrors = {
@@ -5438,16 +6102,18 @@ let BCDatalogPlayground = class BCDatalogPlayground extends s {
             };
             const authorizerResult = execute(authorizerQuery);
             console.warn({ authorizerQuery, authorizerResult });
-            authorizer_world = (_b = (_a = authorizerResult.Ok) === null || _a === void 0 ? void 0 : _a.authorizer_world) !== null && _b !== void 0 ? _b : [];
             authorizer_result = authorizerResult;
-            markers.authorizer =
-                (_d = (_c = authorizerResult.Ok) === null || _c === void 0 ? void 0 : _c.authorizer_editor.markers.map(convertMarker)) !== null && _d !== void 0 ? _d : [];
-            parseErrors.authorizer =
-                (_f = (_e = authorizerResult.Err) === null || _e === void 0 ? void 0 : _e.authorizer.map(convertError)) !== null && _f !== void 0 ? _f : [];
-            markers.blocks =
-                (_h = (_g = authorizerResult.Ok) === null || _g === void 0 ? void 0 : _g.token_blocks.map((b) => b.markers.map(convertMarker))) !== null && _h !== void 0 ? _h : [];
-            parseErrors.blocks =
-                (_k = (_j = authorizerResult.Err) === null || _j === void 0 ? void 0 : _j.blocks.map((b) => b.map(convertError))) !== null && _k !== void 0 ? _k : [];
+            if (authorizerResult.ok) {
+                const value = authorizerResult.value;
+                authorizer_world = value.authorizer_world;
+                markers.authorizer = value.authorizer_editor.markers.map(convertMarker);
+                markers.blocks = value.token_blocks.map((b) => b.markers.map(convertMarker));
+            }
+            else {
+                const error = authorizerResult.error;
+                parseErrors.authorizer = error.authorizer.map(convertError);
+                parseErrors.blocks = error.blocks.map((b) => b.map(convertError));
+            }
         }
         return x `
       ${this.renderBlocks(markers.blocks, parseErrors.blocks)}
@@ -5520,12 +6186,39 @@ BCDatalogPlayground = __decorate([
     e$3("bc-datalog-playground")
 ], BCDatalogPlayground);
 
+/*
+ * SPDX-FileCopyrightText: 2021 Geoffroy Couprie <contact@geoffroycouprie.com>, Clément Delafargue <clement@delafargue.name>
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+function renderDuration(micros) {
+    if (micros === undefined) {
+        return "n/a";
+    }
+    return `${micros}μs`;
+}
+function renderQueryResult({ facts, elapsed_micros, steps, }) {
+    const stats = x `
+    <p>Query elapsed time: ${renderDuration(elapsed_micros)}</p>
+    <p>Query steps: ${steps}</p>
+  `;
+    if (!facts.ok) {
+        console.error(facts.error);
+        return x `${stats}
+      <p>error</p>`;
+    }
+    else {
+        return x `${stats}<bc-authorizer-content .content=${facts.value}>
+      </bc-authorizer-content>`;
+    }
+}
+
 /**
  * TODO DOCS
  */
 let BcTokenPrinter = class BcTokenPrinter extends s {
     constructor() {
-        var _a;
+        var _a, _b;
         super();
         this.biscuit = "";
         this.readonly = false;
@@ -5533,11 +6226,17 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
         this.authorizer = "";
         this.rootPublicKey = "";
         this.showAttenuation = false;
+        this.showQuery = false;
+        this.query = "";
         this.extraBlocks = [];
         this._started = false;
         const authorizerChild = this.querySelector(".authorizer");
         if (authorizerChild !== null) {
             this.authorizer = trimLines((_a = authorizerChild.textContent) !== null && _a !== void 0 ? _a : "");
+        }
+        const queryChild = this.querySelector(".query");
+        if (queryChild !== null) {
+            this.query = trimLines((_b = queryChild.textContent) !== null && _b !== void 0 ? _b : "");
         }
     }
     firstUpdated() {
@@ -5555,6 +6254,11 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
         if (!this.showAuthorizer)
             return;
         this.authorizer = e.detail.code;
+    }
+    _onUpdatedQuery(e) {
+        if (!this.showQuery)
+            return;
+        this.query = e.detail.code;
     }
     _onUpdatedExtraBlock(blockId, e) {
         const newBlocks = [...this.extraBlocks];
@@ -5632,11 +6336,10 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
     `;
     }
     renderAuthorizer(result) {
-        var _a, _b, _c, _d;
         if (!this.showAuthorizer)
             return;
-        const markers = (_b = (_a = result.Ok) === null || _a === void 0 ? void 0 : _a.authorizer_editor.markers) !== null && _b !== void 0 ? _b : [];
-        const errors = (_d = (_c = result.Err) === null || _c === void 0 ? void 0 : _c.authorizer) !== null && _d !== void 0 ? _d : [];
+        const markers = result.ok ? result.value.authorizer_editor.markers : [];
+        const errors = result.ok ? [] : result.error.authorizer;
         return x `
       <div class="code">
         <p class="public-key-input">
@@ -5655,12 +6358,32 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
           @bc-authorizer-editor:update=${this._onUpdatedAuthorizer}
         >
         </bc-authorizer-editor>
+        ${this.renderQueryInput()}
       </div>
       <div class="content">
         <p>Result</p>
         ${this.renderAuthorizerResult(result)}
+        ${this.renderAuthorizerQueryResult(result)}
       </div>
     `;
+    }
+    renderQueryInput() {
+        if (!this.showQuery)
+            return;
+        return x `
+      <p>Query authorizer</p>
+      <bc-datalog-editor
+        code=${this.query}
+        @bc-datalog-editor:update=${this._onUpdatedQuery}
+      >
+      </bc-datalog-editor>
+    `;
+    }
+    renderAuthorizerQueryResult(result) {
+        if (!this.showQuery)
+            return;
+        const queryResult = result.ok ? result.value.query_result : undefined;
+        return queryResult && renderQueryResult(queryResult);
     }
     renderAuthorizerResult(result) {
         if (this.biscuit === "") {
@@ -5686,15 +6409,18 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
     `;
     }
     renderAttenuation(blocksOffset) {
-        var _a, _b, _c, _d;
+        var _a;
         if (!this.showAttenuation)
             return;
         const result = attenuate_token({
             token: this.biscuit,
             blocks: this.extraBlocks.filter((b) => b !== ""),
         });
+        const blockParseErrors = !result.ok && result.error.type === "block_parse_errors"
+            ? result.error.value
+            : undefined;
         const blocksWithErrors = [];
-        ((_c = (_b = (_a = result.Err) === null || _a === void 0 ? void 0 : _a.BlockParseErrors) === null || _b === void 0 ? void 0 : _b.blocks) !== null && _c !== void 0 ? _c : []).forEach((errors, bId) => {
+        ((_a = blockParseErrors === null || blockParseErrors === void 0 ? void 0 : blockParseErrors.blocks) !== null && _a !== void 0 ? _a : []).forEach((errors, bId) => {
             if (errors.length > 0) {
                 blocksWithErrors.push(bId);
             }
@@ -5713,14 +6439,14 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
             attenuated = x `Please enter a base64-encoded token`;
         }
         else {
-            attenuated = (_d = result.Ok) !== null && _d !== void 0 ? _d : errorMessage;
+            attenuated = result.ok ? result.value : errorMessage;
         }
         return x `
       <div class="code">
         <p>Extra blocks</p>
         ${this.extraBlocks.map((_, id) => {
-            var _a, _b, _c;
-            const blockErrors = (_c = (_b = (_a = result.Err) === null || _a === void 0 ? void 0 : _a.BlockParseErrors) === null || _b === void 0 ? void 0 : _b.blocks[id]) !== null && _c !== void 0 ? _c : [];
+            var _a;
+            const blockErrors = (_a = blockParseErrors === null || blockParseErrors === void 0 ? void 0 : blockParseErrors.blocks[id]) !== null && _a !== void 0 ? _a : [];
             return this.renderExtraBlock(id, blockErrors, blocksOffset);
         })}
         <button @click=${this._addExtraBlock}>Add block</button>
@@ -5732,7 +6458,6 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
     `;
     }
     render() {
-        var _a, _b;
         if (!this._started)
             return this.renderNotStarted();
         const parseResult = parse_token({ data: this.biscuit });
@@ -5745,10 +6470,12 @@ let BcTokenPrinter = class BcTokenPrinter extends s {
             token: this.biscuit,
             root_public_key: this.rootPublicKey,
             authorizer_code: this.authorizer,
-            query: "",
+            query: this.showQuery ? this.query : "",
         };
         const authorizerResult = execute_serialized(authorizerQuery);
-        const blockMarkers = (_b = (_a = authorizerResult.Ok) === null || _a === void 0 ? void 0 : _a.token_blocks.map((b) => b.markers.map(convertMarker))) !== null && _b !== void 0 ? _b : [];
+        const blockMarkers = authorizerResult.ok
+            ? authorizerResult.value.token_blocks.map((b) => b.markers.map(convertMarker))
+            : [];
         // Extra blocks numbers are offset by the amount of blocks already in the token
         const blocksOffset = blocks.length;
         return x `
@@ -5886,6 +6613,12 @@ __decorate([
     n$1()
 ], BcTokenPrinter.prototype, "showAttenuation", void 0);
 __decorate([
+    n$1()
+], BcTokenPrinter.prototype, "showQuery", void 0);
+__decorate([
+    n$1()
+], BcTokenPrinter.prototype, "query", void 0);
+__decorate([
     t$1()
 ], BcTokenPrinter.prototype, "extraBlocks", void 0);
 __decorate([
@@ -5954,6 +6687,10 @@ let BcTokenGenerator = class BcTokenGenerator extends s {
             const { private_key } = generate_ecdsa_keypair();
             this.privateKey = private_key;
         }
+        else if (this._alg == "secp384r1") {
+            const { private_key } = generate_secp384r1_keypair();
+            this.privateKey = private_key;
+        }
         else {
             const { private_key } = generate_keypair();
             this.privateKey = private_key;
@@ -5984,6 +6721,7 @@ let BcTokenGenerator = class BcTokenGenerator extends s {
           <select @change=${this._onUpdatedAlg}>
             <option value="ed25519">ed25519</option>
             <option value="secp256r1">secp256r1</option>
+            <option value="secp384r1">secp384r1</option>
           </select>
         </p>
       </div>
@@ -6011,7 +6749,7 @@ let BcTokenGenerator = class BcTokenGenerator extends s {
     `;
     }
     render() {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var _a;
         if (!this._started)
             return this.renderNotStarted();
         const nonEmptyBlocks = this._blocks.filter(({ code }) => code !== "");
@@ -6022,25 +6760,26 @@ let BcTokenGenerator = class BcTokenGenerator extends s {
         };
         let result;
         try {
-            result = {
-                Ok: generate_token(query),
-            };
+            result = { ok: true, value: generate_token(query) };
         }
         catch (error) {
-            result = { Err: error };
+            result = { ok: false, error: error };
         }
+        const error = result.ok ? undefined : result.error;
+        const parseErrors = (error === null || error === void 0 ? void 0 : error.type) === "parse" ? error.value : undefined;
+        const biscuitError = (error === null || error === void 0 ? void 0 : error.type) === "biscuit" ? error.value : undefined;
         const blocksWithErrors = [];
-        ((_c = (_b = (_a = result.Err) === null || _a === void 0 ? void 0 : _a.Parse) === null || _b === void 0 ? void 0 : _b.blocks) !== null && _c !== void 0 ? _c : []).forEach((errors, bId) => {
+        ((_a = parseErrors === null || parseErrors === void 0 ? void 0 : parseErrors.blocks) !== null && _a !== void 0 ? _a : []).forEach((errors, bId) => {
             if (errors.length > 0) {
                 blocksWithErrors.push(bId);
             }
         });
         let errorMessage = "Please correct the datalog input";
-        if (((_d = result.Err) === null || _d === void 0 ? void 0 : _d.Biscuit) === "InternalError") {
+        if ((biscuitError === null || biscuitError === void 0 ? void 0 : biscuitError.type) === "internal_error") {
             errorMessage = "Please provide an authority block";
         }
-        else if (typeof ((_e = result.Err) === null || _e === void 0 ? void 0 : _e.Biscuit) === "object" &&
-            ((_h = (_g = (_f = result.Err) === null || _f === void 0 ? void 0 : _f.Biscuit) === null || _g === void 0 ? void 0 : _g.Format) === null || _h === void 0 ? void 0 : _h.InvalidKeySize) !== undefined) {
+        else if ((biscuitError === null || biscuitError === void 0 ? void 0 : biscuitError.type) === "format" &&
+            biscuitError.value.type === "invalid_key_size") {
             errorMessage = "Please enter (or generate) a valid private key";
         }
         else if (blocksWithErrors.length > 0) {
@@ -6051,14 +6790,14 @@ let BcTokenGenerator = class BcTokenGenerator extends s {
                 "Please correct the datalog input on the following blocks: " +
                     blockList;
         }
-        const token = (_j = result.Ok) !== null && _j !== void 0 ? _j : errorMessage;
+        const token = result.ok ? result.value : errorMessage;
         return x `
       <div class="row">
         <div class="code">
           ${this.renderKeyInput()}
           ${this._blocks.map((code, id) => {
-            var _a, _b, _c;
-            const blockErrors = (_c = (_b = (_a = result.Err) === null || _a === void 0 ? void 0 : _a.Parse) === null || _b === void 0 ? void 0 : _b.blocks[id]) !== null && _c !== void 0 ? _c : [];
+            var _a;
+            const blockErrors = (_a = parseErrors === null || parseErrors === void 0 ? void 0 : parseErrors.blocks[id]) !== null && _a !== void 0 ? _a : [];
             return this.renderBlock(id, blockErrors);
         })}
           <button @click=${this.addBlock}>Add block</button>
@@ -6236,15 +6975,16 @@ let BcSnapshotPrinter = class BcSnapshotPrinter extends s {
         <div class="content">Please enter a base64-encoded snapshot</div>
       `;
         }
-        if (result.snapshot.Err) {
+        if (!result.snapshot.ok) {
             return x `
         ${this.renderSnapshotInput()}
-        <div class="content">${result.snapshot.Err}</div>
+        <div class="content">${result.snapshot.error.type}</div>
       `;
         }
-        const { code, elapsed_micros, iterations, authorization_result, query_result, } = result.snapshot.Ok;
+        const { code, elapsed_micros, iterations, steps, authorization_result, query_result, } = result.snapshot.value;
         const auth_res = {
-            Ok: {
+            ok: true,
+            value: {
                 authorizer_editor: { markers: [] },
                 authorizer_result: authorization_result,
                 authorizer_world: [],
@@ -6254,22 +6994,17 @@ let BcSnapshotPrinter = class BcSnapshotPrinter extends s {
         return x `
       ${this.renderSnapshotInput()}
       <div class="content">
-        <p>Elapsed time: ${this.renderDuration(elapsed_micros)}</p>
+        <p>Elapsed time: ${renderDuration(elapsed_micros)}</p>
         <p>Iterations: ${iterations}</p>
+        <p>Steps: ${steps}</p>
         <p>Snapshot contents</p>
         <bc-datalog-editor code=${code} .marks=${[]} readonly="true">
         </bc-datalog-editor>
         <bc-authorizer-result .content=${auth_res}></bc-authorizer-result>
         ${this.renderQueryInput()}
-        ${query_result && this.renderQueryResult(query_result)}
+        ${query_result && renderQueryResult(query_result)}
       </div>
     `;
-    }
-    renderDuration(micros) {
-        if (micros === undefined) {
-            return "n/a";
-        }
-        return `${micros}μs`;
     }
     renderQueryInput() {
         if (!this.showQuery)
@@ -6282,16 +7017,6 @@ let BcSnapshotPrinter = class BcSnapshotPrinter extends s {
       </bc-datalog-editor>
     `;
     }
-    renderQueryResult(result) {
-        if (result.Err) {
-            console.error(result.Err);
-            return x `<p>error</p>`;
-        }
-        else {
-            return x `<bc-authorizer-content .content=${result.Ok}>
-      </bc-authorizer-content>`;
-        }
-    }
     render() {
         if (!this._started)
             return this.renderNotStarted();
@@ -6301,6 +7026,7 @@ let BcSnapshotPrinter = class BcSnapshotPrinter extends s {
             query: this.query != "" ? this.query : undefined,
         };
         const parseResult = inspect_snapshot(inspectQuery);
+        console.log({ parseResult });
         return x ` <div class="row">${this.renderResult(parseResult)}</div> `;
     }
 };

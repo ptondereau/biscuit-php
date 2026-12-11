@@ -26,7 +26,7 @@ final class GenerateKeysCommand extends Command
             'algorithm',
             'a',
             InputOption::VALUE_REQUIRED,
-            'Algorithm to use (ed25519 or secp256r1)',
+            'Algorithm to use (ed25519, secp256r1 or secp384r1)',
             'ed25519',
         );
     }
@@ -41,7 +41,8 @@ final class GenerateKeysCommand extends Command
         $algo = match ($algorithm) {
             'ed25519' => Algorithm::Ed25519,
             'secp256r1' => Algorithm::Secp256r1,
-            default => throw new InvalidArgumentException(sprintf('Unknown algorithm: %s. Use "ed25519" or "secp256r1".', $algorithm)),
+            'secp384r1' => Algorithm::Secp384r1,
+            default => throw new InvalidArgumentException(sprintf('Unknown algorithm: %s. Use "ed25519", "secp256r1" or "secp384r1".', $algorithm)),
         };
 
         $privateKey = PrivateKey::generate($algo);

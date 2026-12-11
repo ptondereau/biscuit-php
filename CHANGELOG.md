@@ -6,6 +6,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Added
+
+- ECDSA P-384 keys and signatures, with `Algorithm::Secp384r1` and `ScopeKind::Secp384r1PublicKey`. Like secp256r1, `revocationIds()` lists the alternate form of each secp384r1 signature after the block identifiers.
+
+#### Changed
+
+- Built on biscuit-auth 7.0.0.
+
+### Stubs
+
+#### Added
+
+- `Algorithm::Secp384r1` and `ScopeKind::Secp384r1PublicKey`.
+
+### Symfony bundle
+
+#### Added
+
+- `biscuit:keys:generate --algorithm=secp384r1`.
+
+#### Changed
+
+- The profiler uses `@biscuit-auth/web-components` 0.8.0, built on biscuit-auth 7.0.0. It shows tokens with secp384r1 signatures.
+
+#### Fixed
+
+- The profiler loads the tree-sitter wasm files from the bundle's public directory. It requested them from `/assets/` at the site root, where they are not installed.
+
+### Tooling
+
+#### Changed
+
+- CI checks the Symfony bundle and the Laravel package against the stubs of the same commit, not the released ones.
+
 ## [0.8.3] - 2026-12-07
 
 ### Extension

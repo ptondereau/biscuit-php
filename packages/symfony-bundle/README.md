@@ -421,7 +421,7 @@ Every successful attenuation dispatches `Biscuit\BiscuitBundle\Event\BiscuitToke
 
 | Command | Purpose |
 |---|---|
-| `biscuit:keys:generate`   | Generate an ed25519 or secp256r1 key pair |
+| `biscuit:keys:generate`   | Generate an ed25519, secp256r1 or secp384r1 key pair |
 | `biscuit:token:create`    | Mint a token from a configured template |
 | `biscuit:token:attenuate` | Append a block to an existing token, from a template or inline Datalog |
 | `biscuit:token:inspect`   | Decode and pretty-print a Biscuit token |
@@ -454,10 +454,10 @@ invalidating every share link the user ever minted.
 Identifiers come from the token structure, so you never add a `jti` yourself, and the list holds
 no secrets. You can hand it to every service that verifies tokens.
 
-A token with secp256r1 signatures carries more identifiers than blocks: each of these signatures
-has an alternate form, listed after the block identifiers. The deepest identifier is always the
-one of the last block. Revoke block identifiers only: the check compares every identifier of a
-token with the list, so it also rejects the alternate form of a revoked signature.
+A token with secp256r1 or secp384r1 signatures carries more identifiers than blocks: each of these
+signatures has an alternate form, listed after the block identifiers. The deepest identifier is
+always the one of the last block. Revoke block identifiers only: the check compares every
+identifier of a token with the list, so it also rejects the alternate form of a revoked signature.
 
 ### Turning It On
 
