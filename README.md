@@ -260,6 +260,18 @@ try {
 
 Arguments left `null` keep their current value. Limits travel with snapshots.
 
+Pass `AuthorizerLimits` to `authorize()`, `query()`, `queryAll()` or
+`queryExactlyOne()` to replace the limits of the builder for one call:
+
+```php
+$authorizer->authorize(new AuthorizerLimits(maxTime: 0.05));
+```
+
+Arguments left `null` keep the value set on the builder. The limits of the builder
+are shared by all the calls on an authorizer, but `AuthorizerLimits` do not count
+the time and the steps of the previous calls. For a query, `maxTime` limits the
+generation of facts, not the query itself: use `maxSteps` to limit both.
+
 ### Deserialization Limits
 
 `Biscuit::fromBase64()`, `Biscuit::fromBytes()` and `UnverifiedBiscuit::fromBase64()`

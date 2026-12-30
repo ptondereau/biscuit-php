@@ -95,10 +95,12 @@ class Authorizer
      * throws an {@see AuthorizationException} carrying the matched `deny`
      * policy (when one matched) and the list of failed checks.
      *
+     * @param AuthorizerLimits|null $limits Run limits for this call. Null uses the limits of the builder.
+     *
      * @throws RunLimitException If a Datalog run limit is reached before a decision.
      * @throws AuthorizationException If a check fails or no `allow` policy matches.
      */
-    public function authorize(): MatchedPolicy
+    public function authorize(?AuthorizerLimits $limits = null): MatchedPolicy
     {
         throw new Error('Biscuit\Auth\Authorizer::authorize() should be implemented by the biscuit_php extension.');
     }
@@ -108,12 +110,14 @@ class Authorizer
      * facts it produces. The query only sees facts from the authorizer and
      * the token's authority block.
      *
+     * @param AuthorizerLimits|null $limits Run limits for this call. Null uses the limits of the builder.
+     *
      * @return list<Fact>
      *
      * @throws RunLimitException If a Datalog run limit is reached.
      * @throws AuthorizerBuildException If the query cannot be executed.
      */
-    public function query(Rule $rule): array
+    public function query(Rule $rule, ?AuthorizerLimits $limits = null): array
     {
         throw new Error('Biscuit\Auth\Authorizer::query() should be implemented by the biscuit_php extension.');
     }
@@ -124,12 +128,14 @@ class Authorizer
      * Anyone holding the token can append a block: do not trust these facts to
      * authorize a request.
      *
+     * @param AuthorizerLimits|null $limits Run limits for this call. Null uses the limits of the builder.
+     *
      * @return list<Fact>
      *
      * @throws RunLimitException If a Datalog run limit is reached.
      * @throws AuthorizerBuildException If the query cannot be executed.
      */
-    public function queryAll(Rule $rule): array
+    public function queryAll(Rule $rule, ?AuthorizerLimits $limits = null): array
     {
         throw new Error('Biscuit\Auth\Authorizer::queryAll() should be implemented by the biscuit_php extension.');
     }
@@ -137,10 +143,12 @@ class Authorizer
     /**
      * Same as {@see Authorizer::query()}, but expects exactly one fact.
      *
+     * @param AuthorizerLimits|null $limits Run limits for this call. Null uses the limits of the builder.
+     *
      * @throws RunLimitException If a Datalog run limit is reached, or with code `0` if the query does not return exactly one fact.
      * @throws AuthorizerBuildException If the query cannot be executed.
      */
-    public function queryExactlyOne(Rule $rule): Fact
+    public function queryExactlyOne(Rule $rule, ?AuthorizerLimits $limits = null): Fact
     {
         throw new Error(
             'Biscuit\Auth\Authorizer::queryExactlyOne() should be implemented by the biscuit_php extension.',

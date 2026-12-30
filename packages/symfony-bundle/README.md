@@ -129,6 +129,12 @@ biscuit:
             header: true     # Extract token from Authorization header
             cookie: false    # Cookie name to read from, or false to disable
 
+    run_limits:              # Datalog run limits, null keeps the default of the extension
+        max_facts:      ~    # 1000
+        max_iterations: ~    # 100
+        max_time:       ~    # 0.001, in seconds
+        max_steps:      ~    # 1000
+
     revocation:
         enabled:               false     # Enable revocation checking
         on_unavailable:        ~         # allow or deny; REQUIRED when enabled
@@ -354,6 +360,20 @@ You can also pass a Datalog string directly to `#[IsGranted]` for ad-hoc policie
 ```
 
 If the configured policies do not match, the voter abstains and falls back to other voters.
+
+### Run Limits
+
+The Datalog engine stops after 1 ms by default, which can be too tight for a loaded host. The voter
+then denies access and logs a `Biscuit policy check reached a run limit` warning. Raise the limits
+with `run_limits`:
+
+```yaml
+biscuit:
+    run_limits:
+        max_time: 0.05
+```
+
+They apply to the voter, to `validate_checks` and to `biscuit:policy:test`.
 
 ## Authorizer Fact Templates
 
