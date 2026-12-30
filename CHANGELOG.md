@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - `ThirdPartyRequest` and `ThirdPartyBlock` have `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()`, so the third party can sign its block in another process.
+- `UnverifiedBiscuit::appendThirdParty()`. The block must be signed for this token, but the key that signed it is not checked.
 
 #### Changed
 
@@ -22,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()` on `ThirdPartyRequest` and `ThirdPartyBlock`.
+- `UnverifiedBiscuit::appendThirdParty()`.
 
 ### Symfony bundle
 

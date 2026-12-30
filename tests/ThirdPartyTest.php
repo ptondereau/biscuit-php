@@ -10,9 +10,11 @@ use Biscuit\Auth\BlockBuilder;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\ThirdPartyBlock;
 use Biscuit\Auth\ThirdPartyRequest;
+use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\Exception\Base64Exception;
 use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\BytesException;
+use Biscuit\Exception\ThirdPartyBlockAppendException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -44,6 +46,30 @@ class ThirdPartyTest extends TestCase
         ));
 
         self::assertCarriesBlock($token->appendThirdParty($thirdParty->getPublicKey(), $block), $thirdParty);
+    }
+
+    #[Test]
+    public function unverifiedTokenCarriesTheBlockOnceVerified(): void
+    {
+        $root = PrivateKey::generate();
+        $token = (new BiscuitBuilder('user("alice")'))->build($root);
+        $thirdParty = PrivateKey::generate();
+        $block = $token->thirdPartyRequest()->createBlock($thirdParty, self::block());
+
+        $unverified = UnverifiedBiscuit::fromBase64($token->toBase64())->appendThirdParty($block);
+
+        self::assertCarriesBlock($unverified->verify($root->getPublicKey()), $thirdParty);
+    }
+
+    #[Test]
+    public function unverifiedTokenRejectsBlockOfAnotherToken(): void
+    {
+        $block = self::token()->thirdPartyRequest()->createBlock(PrivateKey::generate(), self::block());
+        $unverified = UnverifiedBiscuit::fromBase64(self::token()->toBase64());
+
+        $this->expectException(ThirdPartyBlockAppendException::class);
+
+        $unverified->appendThirdParty($block);
     }
 
     #[Test]

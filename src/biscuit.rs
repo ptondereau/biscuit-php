@@ -192,6 +192,15 @@ impl UnverifiedBiscuit {
         ))
     }
 
+    pub fn append_third_party(&self, block: &ThirdPartyBlock) -> PhpResult<Self> {
+        let block = block.0.serialize().build(BuildKind::ThirdPartyAppend)?;
+        Ok(Self(
+            self.0
+                .append_third_party(&block)
+                .build(BuildKind::ThirdPartyAppend)?,
+        ))
+    }
+
     pub fn revocation_ids(&self) -> Vec<String> {
         self.0
             .revocation_identifiers()

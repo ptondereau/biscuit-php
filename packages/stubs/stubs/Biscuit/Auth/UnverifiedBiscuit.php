@@ -10,6 +10,7 @@ use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\SignatureException;
 use Biscuit\Exception\SnapshotException;
+use Biscuit\Exception\ThirdPartyBlockAppendException;
 use Error;
 use TypeError;
 
@@ -94,6 +95,23 @@ class UnverifiedBiscuit
     public function append(BlockBuilder $block): UnverifiedBiscuit
     {
         throw new Error('Biscuit\Auth\UnverifiedBiscuit::append() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Adds a third-party block created by {@see ThirdPartyRequest::createBlock()}
+     * and returns the new token; the original token is left unchanged.
+     *
+     * The block must be signed for this token, but the key that signed it is
+     * not checked. Read it with {@see Biscuit::blockExternalKey()} after
+     * {@see UnverifiedBiscuit::verify()}.
+     *
+     * @throws ThirdPartyBlockAppendException If the block cannot be appended.
+     */
+    public function appendThirdParty(ThirdPartyBlock $block): UnverifiedBiscuit
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::appendThirdParty() should be implemented by the biscuit_php extension.',
+        );
     }
 
     /**
