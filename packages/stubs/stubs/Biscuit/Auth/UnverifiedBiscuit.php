@@ -15,6 +15,7 @@ use Biscuit\Exception\SnapshotException;
 use Biscuit\Exception\ThirdPartyBlockAppendException;
 use Biscuit\Exception\ThirdPartyException;
 use Error;
+use SensitiveParameter;
 use TypeError;
 
 /**
@@ -48,8 +49,11 @@ class UnverifiedBiscuit
      * @throws DeserializationLimitException If the token does not respect $limits.
      * @throws BytesException If the input is not a valid token.
      */
-    public static function fromBytes(string $data, ?DeserializationLimits $limits = null): UnverifiedBiscuit
-    {
+    public static function fromBytes(
+        #[SensitiveParameter]
+        string $data,
+        ?DeserializationLimits $limits = null,
+    ): UnverifiedBiscuit {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::fromBytes() should be implemented by the biscuit_php extension.',
         );
@@ -64,8 +68,11 @@ class UnverifiedBiscuit
      * @throws DeserializationLimitException If the token does not respect $limits.
      * @throws Base64Exception If the input is not a valid token.
      */
-    public static function fromBase64(string $data, ?DeserializationLimits $limits = null): UnverifiedBiscuit
-    {
+    public static function fromBase64(
+        #[SensitiveParameter]
+        string $data,
+        ?DeserializationLimits $limits = null,
+    ): UnverifiedBiscuit {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::fromBase64() should be implemented by the biscuit_php extension.',
         );

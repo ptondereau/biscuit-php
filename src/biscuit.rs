@@ -63,6 +63,7 @@ impl Biscuit {
         BiscuitBuilder(Some(biscuit_auth::builder::BiscuitBuilder::new()))
     }
 
+    #[php(sensitive(data))]
     pub fn from_bytes(
         data: BinarySlice<u8>,
         root: &Zval,
@@ -76,6 +77,7 @@ impl Biscuit {
         ))
     }
 
+    #[php(sensitive(data))]
     pub fn from_base64(
         data: &str,
         root: &Zval,
@@ -178,6 +180,7 @@ pub struct UnverifiedBiscuit(biscuit_auth::UnverifiedBiscuit);
 
 #[php_impl]
 impl UnverifiedBiscuit {
+    #[php(sensitive(data))]
     pub fn from_bytes(
         data: BinarySlice<u8>,
         limits: Option<&DeserializationLimits>,
@@ -189,6 +192,7 @@ impl UnverifiedBiscuit {
         ))
     }
 
+    #[php(sensitive(data))]
     pub fn from_base64(data: &str, limits: Option<&DeserializationLimits>) -> PhpResult<Self> {
         let limits = DeserializationLimits::or_allow_everything(limits);
         Ok(Self(

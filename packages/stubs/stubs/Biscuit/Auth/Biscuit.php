@@ -14,6 +14,7 @@ use Biscuit\Exception\SnapshotException;
 use Biscuit\Exception\ThirdPartyBlockAppendException;
 use Biscuit\Exception\ThirdPartyException;
 use Error;
+use SensitiveParameter;
 use TypeError;
 
 /**
@@ -70,6 +71,7 @@ class Biscuit
      * @throws TypeError If $root is not a PublicKey and not an array of PublicKey.
      */
     public static function fromBytes(
+        #[SensitiveParameter]
         string $data,
         PublicKey|array $root,
         ?DeserializationLimits $limits = null,
@@ -93,6 +95,7 @@ class Biscuit
      * @throws TypeError If $root is not a PublicKey and not an array of PublicKey.
      */
     public static function fromBase64(
+        #[SensitiveParameter]
         string $data,
         PublicKey|array $root,
         ?DeserializationLimits $limits = null,

@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Biscuit\Tests;
 
 use Biscuit\Auth\AuthorizerBuilder;
+use Biscuit\Auth\Biscuit;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\ThirdPartyRequest;
+use Biscuit\Auth\UnverifiedBiscuit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\Attributes\Test;
@@ -43,6 +45,10 @@ class SensitiveParameterTest extends TestCase
         yield 'KeyPair::fromPrivateKey' => [KeyPair::class, 'fromPrivateKey', 'private_key'];
         yield 'BiscuitBuilder::build' => [BiscuitBuilder::class, 'build', 'root'];
         yield 'AuthorizerBuilder::build' => [AuthorizerBuilder::class, 'build', 'token'];
+        yield 'Biscuit::fromBytes' => [Biscuit::class, 'fromBytes', 'data'];
+        yield 'Biscuit::fromBase64' => [Biscuit::class, 'fromBase64', 'data'];
+        yield 'UnverifiedBiscuit::fromBytes' => [UnverifiedBiscuit::class, 'fromBytes', 'data'];
+        yield 'UnverifiedBiscuit::fromBase64' => [UnverifiedBiscuit::class, 'fromBase64', 'data'];
         yield 'ThirdPartyRequest::createBlock' => [ThirdPartyRequest::class, 'createBlock', 'private_key'];
     }
 }
