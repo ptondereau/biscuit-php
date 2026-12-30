@@ -67,6 +67,15 @@ class Authorizer
     }
 
     /**
+     * Returns the number of Datalog evaluation steps taken so far, the value
+     * limited by `maxSteps` in {@see AuthorizerBuilder::setLimits()}.
+     */
+    public function elapsedSteps(): int
+    {
+        throw new Error('Biscuit\Auth\Authorizer::elapsedSteps() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
      * Returns the number of facts currently stored in the Datalog engine.
      *
      * Includes initial and derived facts. The same logical fact can be counted
@@ -107,6 +116,35 @@ class Authorizer
     public function query(Rule $rule): array
     {
         throw new Error('Biscuit\Auth\Authorizer::query() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Same as {@see Authorizer::query()}, but sees the facts of every block.
+     *
+     * Anyone holding the token can append a block: do not trust these facts to
+     * authorize a request.
+     *
+     * @return list<Fact>
+     *
+     * @throws RunLimitException If a Datalog run limit is reached.
+     * @throws AuthorizerBuildException If the query cannot be executed.
+     */
+    public function queryAll(Rule $rule): array
+    {
+        throw new Error('Biscuit\Auth\Authorizer::queryAll() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Same as {@see Authorizer::query()}, but expects exactly one fact.
+     *
+     * @throws RunLimitException If a Datalog run limit is reached, or with code `0` if the query does not return exactly one fact.
+     * @throws AuthorizerBuildException If the query cannot be executed.
+     */
+    public function queryExactlyOne(Rule $rule): Fact
+    {
+        throw new Error(
+            'Biscuit\Auth\Authorizer::queryExactlyOne() should be implemented by the biscuit_php extension.',
+        );
     }
 
     /**

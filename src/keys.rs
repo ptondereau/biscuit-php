@@ -6,7 +6,7 @@ use ext_php_rs::error::php_error;
 use ext_php_rs::flags::ErrorType;
 use ext_php_rs::prelude::*;
 
-use crate::errors::{KeyKind, ResultExt};
+use crate::errors::{BiscuitError, KeyKind, ResultExt, StaticError};
 
 #[php_enum]
 #[php(name = "Biscuit\\Auth\\Algorithm")]
@@ -25,6 +25,17 @@ impl From<Algorithm> for BiscuitAlgorithm {
             Algorithm::Ed25519 => BiscuitAlgorithm::Ed25519,
             Algorithm::Secp256r1 => BiscuitAlgorithm::Secp256r1,
             Algorithm::Secp384r1 => BiscuitAlgorithm::Secp384r1,
+        }
+    }
+}
+
+impl Algorithm {
+    fn from_upstream(algorithm: BiscuitAlgorithm, kind: KeyKind) -> Result<Self, BiscuitError> {
+        match algorithm {
+            BiscuitAlgorithm::Ed25519 => Ok(Self::Ed25519),
+            BiscuitAlgorithm::Secp256r1 => Ok(Self::Secp256r1),
+            BiscuitAlgorithm::Secp384r1 => Ok(Self::Secp384r1),
+            _ => Err(StaticError("unsupported key algorithm")).key(kind),
         }
     }
 }
@@ -96,6 +107,21 @@ impl PublicKey {
         self.0.to_bytes()
     }
 
+    pub fn get_algorithm(&self) -> PhpResult<Algorithm> {
+        Ok(Algorithm::from_upstream(
+            self.0.algorithm(),
+            KeyKind::PublicKey,
+        )?)
+    }
+
+    pub fn to_pem(&self) -> PhpResult<String> {
+        Ok(self.0.to_pem().key(KeyKind::PublicKey)?)
+    }
+
+    pub fn to_der(&self) -> PhpResult<Vec<u8>> {
+        Ok(self.0.to_der().key(KeyKind::PublicKey)?)
+    }
+
     pub fn to_hex(&self) -> String {
         self.0.to_string()
     }
@@ -153,6 +179,21 @@ impl PrivateKey {
 
     pub fn to_bytes(&self) -> Vec<u8> {
         self.0.to_bytes().to_vec()
+    }
+
+    pub fn get_algorithm(&self) -> PhpResult<Algorithm> {
+        Ok(Algorithm::from_upstream(
+            self.0.algorithm(),
+            KeyKind::PrivateKey,
+        )?)
+    }
+
+    pub fn to_pem(&self) -> PhpResult<String> {
+        Ok(self.0.to_pem().key(KeyKind::PrivateKey)?.to_string())
+    }
+
+    pub fn to_der(&self) -> PhpResult<Vec<u8>> {
+        Ok(self.0.to_der().key(KeyKind::PrivateKey)?.to_vec())
     }
 
     pub fn to_hex(&self) -> String {

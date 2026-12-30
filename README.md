@@ -141,20 +141,22 @@ echo "Authorized by policy #{$policy->getPolicyId()} ({$policy->getKind()})";
 ### Third-Party Blocks
 
 ```php
-// Create biscuit
+// Token holder: create the request
 $biscuit = $builder->build($rootKey);
+$serializedRequest = $biscuit->thirdPartyRequest()->toBase64();
 
-// Third-party attestation
+// Third party: sign a block
 $thirdPartyKey = PrivateKey::generate();
-$request = $biscuit->thirdPartyRequest();
-
 $externalBlock = new BlockBuilder();
 $externalBlock->addCode('external_fact("verified");');
-$signedBlock = $request->createBlock($thirdPartyKey, $externalBlock);
+$serializedBlock = ThirdPartyRequest::fromBase64($serializedRequest)
+    ->createBlock($thirdPartyKey, $externalBlock)
+    ->toBase64();
 
+// Token holder: append the block
 $biscuitWithAttestation = $biscuit->appendThirdParty(
     $thirdPartyKey->getPublicKey(),
-    $signedBlock
+    ThirdPartyBlock::fromBase64($serializedBlock)
 );
 ```
 

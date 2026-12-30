@@ -6,6 +6,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Added
+
+- `ThirdPartyRequest` and `ThirdPartyBlock` have `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()`, so the third party can sign its block in another process.
+- `UnverifiedBiscuit::thirdPartyRequest()` and `UnverifiedBiscuit::appendThirdParty()`. The block must be signed for this token, but the key that signed it is not checked: read it with `blockExternalKey()`.
+- `seal()` and `externalPublicKeys()` on `Biscuit` and `UnverifiedBiscuit`.
+- `Biscuit::rootKeyId()`.
+- `fromBytes()`, `toBytes()`, `toBase64()` and `blockExternalKey()` on `UnverifiedBiscuit`.
+- `getAlgorithm()`, `toPem()` and `toDer()` on `PublicKey` and `PrivateKey`.
+- `Authorizer::queryAll()`, `Authorizer::queryExactlyOne()` and `Authorizer::elapsedSteps()`.
+
+#### Changed
+
+- Built on biscuit-auth 7.1.0.
+- `ThirdPartyRequest::createBlock()` no longer consumes the request.
+- Token parameters are marked `#[\SensitiveParameter]`: `$data` of `fromBase64()` and `fromBytes()` on `Biscuit` and `UnverifiedBiscuit`.
+- Appending a block to a sealed token fails with `tried to append a block to a sealed token`. The message was `tried to seal an already sealed token`.
+
+#### Fixed
+
+- The `$token` parameter of `AuthorizerBuilder::build()` is marked `#[\SensitiveParameter]`, as the stub already said.
+
+### Stubs
+
+#### Added
+
+- The methods added to the extension.
+
+#### Changed
+
+- `$data` of `fromBase64()` and `fromBytes()` on `Biscuit` and `UnverifiedBiscuit` is marked `#[\SensitiveParameter]`.
+
 ### Symfony bundle
 
 #### Added
@@ -19,6 +52,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Fixed
 
 - `TestBiscuitAuthenticator` works in a firewall. Its `createToken()` threw a `LogicException`, but Symfony calls it on every successful authentication, so no request could authenticate with it.
+
+### Tooling
+
+#### Changed
+
+- Mago 1.74.0.
 
 ## [0.8.4] - 2026-12-11
 

@@ -36,6 +36,10 @@ impl Authorizer {
         self.0.iterations()
     }
 
+    pub fn elapsed_steps(&self) -> u64 {
+        self.0.elapsed_steps()
+    }
+
     /// Counts stored facts across the engine's origin sets without running it.
     pub fn fact_count(&self) -> usize {
         self.0.fact_count()
@@ -60,6 +64,22 @@ impl Authorizer {
         let facts: Vec<biscuit_auth::builder::Fact> =
             self.0.query(rule.0.clone()).build(BuildKind::Authorizer)?;
         Ok(facts.into_iter().map(Fact).collect())
+    }
+
+    pub fn query_all(&mut self, rule: &Rule) -> PhpResult<Vec<Fact>> {
+        let facts: Vec<biscuit_auth::builder::Fact> = self
+            .0
+            .query_all(rule.0.clone())
+            .build(BuildKind::Authorizer)?;
+        Ok(facts.into_iter().map(Fact).collect())
+    }
+
+    pub fn query_exactly_one(&mut self, rule: &Rule) -> PhpResult<Fact> {
+        Ok(Fact(
+            self.0
+                .query_exactly_one(rule.0.clone())
+                .build(BuildKind::Authorizer)?,
+        ))
     }
 
     pub fn base64_snapshot(&self) -> PhpResult<String> {
@@ -222,6 +242,7 @@ impl AuthorizerBuilder {
         Ok(Self(Some(builder)))
     }
 
+    #[php(sensitive(token))]
     pub fn build(&self, token: &Biscuit) -> PhpResult<Authorizer> {
         let authorizer = get_builder(&self.0)?
             .clone()
