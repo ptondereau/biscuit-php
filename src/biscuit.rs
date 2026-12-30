@@ -97,6 +97,10 @@ impl Biscuit {
         Ok(self.0.to_base64().format(FormatKind::Base64)?)
     }
 
+    pub fn root_key_id(&self) -> Option<u32> {
+        self.0.root_key_id()
+    }
+
     pub fn block_count(&self) -> usize {
         self.0.block_count()
     }
@@ -106,6 +110,10 @@ impl Biscuit {
             .0
             .print_block_source(index as usize)
             .format(FormatKind::Snapshot)?)
+    }
+
+    pub fn seal(&self) -> PhpResult<Self> {
+        Ok(Self(self.0.seal().build(BuildKind::Token)?))
     }
 
     pub fn append(&self, block: &BlockBuilder) -> PhpResult<Self> {
@@ -129,8 +137,9 @@ impl Biscuit {
     }
 
     pub fn third_party_request(&self) -> PhpResult<ThirdPartyRequest> {
-        let request = self.0.third_party_request().third_party()?;
-        Ok(ThirdPartyRequest(Some(request)))
+        Ok(ThirdPartyRequest(
+            self.0.third_party_request().third_party()?,
+        ))
     }
 
     pub fn revocation_ids(&self) -> Vec<String> {
@@ -149,6 +158,14 @@ impl Biscuit {
         Ok(key.map(PublicKey))
     }
 
+    pub fn external_public_keys(&self) -> Vec<Option<PublicKey>> {
+        self.0
+            .external_public_keys()
+            .into_iter()
+            .map(|key| key.map(PublicKey))
+            .collect()
+    }
+
     pub fn __to_string(&self) -> String {
         self.0.print()
     }
@@ -161,12 +178,31 @@ pub struct UnverifiedBiscuit(biscuit_auth::UnverifiedBiscuit);
 
 #[php_impl]
 impl UnverifiedBiscuit {
+    pub fn from_bytes(
+        data: BinarySlice<u8>,
+        limits: Option<&DeserializationLimits>,
+    ) -> PhpResult<Self> {
+        let limits = DeserializationLimits::or_allow_everything(limits);
+        Ok(Self(
+            biscuit_auth::UnverifiedBiscuit::from_with_limits(data.as_ref(), &limits)
+                .format(FormatKind::Bytes)?,
+        ))
+    }
+
     pub fn from_base64(data: &str, limits: Option<&DeserializationLimits>) -> PhpResult<Self> {
         let limits = DeserializationLimits::or_allow_everything(limits);
         Ok(Self(
             biscuit_auth::UnverifiedBiscuit::from_base64_with_limits(data, &limits)
                 .format(FormatKind::Base64)?,
         ))
+    }
+
+    pub fn to_bytes(&self) -> PhpResult<Vec<u8>> {
+        Ok(self.0.to_vec().format(FormatKind::Bytes)?)
+    }
+
+    pub fn to_base64(&self) -> PhpResult<String> {
+        Ok(self.0.to_base64().format(FormatKind::Base64)?)
     }
 
     pub fn root_key_id(&self) -> Option<u32> {
@@ -182,6 +218,10 @@ impl UnverifiedBiscuit {
             .0
             .print_block_source(index as usize)
             .format(FormatKind::Snapshot)?)
+    }
+
+    pub fn seal(&self) -> PhpResult<Self> {
+        Ok(Self(self.0.seal().build(BuildKind::Token)?))
     }
 
     pub fn append(&self, block: &BlockBuilder) -> PhpResult<Self> {
@@ -201,11 +241,33 @@ impl UnverifiedBiscuit {
         ))
     }
 
+    pub fn third_party_request(&self) -> PhpResult<ThirdPartyRequest> {
+        Ok(ThirdPartyRequest(
+            self.0.third_party_request().third_party()?,
+        ))
+    }
+
     pub fn revocation_ids(&self) -> Vec<String> {
         self.0
             .revocation_identifiers()
             .into_iter()
             .map(hex::encode)
+            .collect()
+    }
+
+    pub fn block_external_key(&self, index: i64) -> PhpResult<Option<PublicKey>> {
+        let key = self
+            .0
+            .block_external_key(index as usize)
+            .format(FormatKind::Snapshot)?;
+        Ok(key.map(PublicKey))
+    }
+
+    pub fn external_public_keys(&self) -> Vec<Option<PublicKey>> {
+        self.0
+            .external_public_keys()
+            .into_iter()
+            .map(|key| key.map(PublicKey))
             .collect()
     }
 

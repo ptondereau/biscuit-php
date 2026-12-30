@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Biscuit\Auth;
 
 use Biscuit\Exception\Base64Exception;
+use Biscuit\Exception\BiscuitBuildException;
 use Biscuit\Exception\BlockAppendException;
 use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\BytesException;
@@ -122,6 +123,15 @@ class Biscuit
     }
 
     /**
+     * Returns the optional root key identifier stored in the token
+     * (see {@see BiscuitBuilder::setRootKeyId()}).
+     */
+    public function rootKeyId(): ?int
+    {
+        throw new Error('Biscuit\Auth\Biscuit::rootKeyId() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
      * Returns the number of blocks in the token (at least 1).
      */
     public function blockCount(): int
@@ -137,6 +147,17 @@ class Biscuit
     public function blockSource(int $index): string
     {
         throw new Error('Biscuit\Auth\Biscuit::blockSource() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Returns a sealed copy of the token. No block can be appended to a sealed
+     * token.
+     *
+     * @throws BiscuitBuildException If the token is already sealed.
+     */
+    public function seal(): Biscuit
+    {
+        throw new Error('Biscuit\Auth\Biscuit::seal() should be implemented by the biscuit_php extension.');
     }
 
     /**
@@ -207,6 +228,19 @@ class Biscuit
     public function blockExternalKey(int $index): ?PublicKey
     {
         throw new Error('Biscuit\Auth\Biscuit::blockExternalKey() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Returns the external public key of each block, in order, or null for the
+     * blocks that have none (see {@see Biscuit::blockExternalKey()}).
+     *
+     * @return list<PublicKey|null>
+     */
+    public function externalPublicKeys(): array
+    {
+        throw new Error(
+            'Biscuit\Auth\Biscuit::externalPublicKeys() should be implemented by the biscuit_php extension.',
+        );
     }
 
     /**

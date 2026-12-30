@@ -11,19 +11,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Added
 
 - `ThirdPartyRequest` and `ThirdPartyBlock` have `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()`, so the third party can sign its block in another process.
-- `UnverifiedBiscuit::appendThirdParty()`. The block must be signed for this token, but the key that signed it is not checked.
+- `UnverifiedBiscuit::thirdPartyRequest()` and `UnverifiedBiscuit::appendThirdParty()`. The block must be signed for this token, but the key that signed it is not checked: read it with `blockExternalKey()`.
+- `seal()` and `externalPublicKeys()` on `Biscuit` and `UnverifiedBiscuit`.
+- `Biscuit::rootKeyId()`.
+- `fromBytes()`, `toBytes()`, `toBase64()` and `blockExternalKey()` on `UnverifiedBiscuit`.
+- `getAlgorithm()`, `toPem()` and `toDer()` on `PublicKey` and `PrivateKey`.
+- `Authorizer::queryAll()`, `Authorizer::queryExactlyOne()` and `Authorizer::elapsedSteps()`.
 
 #### Changed
 
 - Built on biscuit-auth 7.1.0.
+- `ThirdPartyRequest::createBlock()` no longer consumes the request.
 - Appending a block to a sealed token fails with `tried to append a block to a sealed token`. The message was `tried to seal an already sealed token`.
+
+#### Fixed
+
+- The `$token` parameter of `AuthorizerBuilder::build()` is marked `#[\SensitiveParameter]`, as the stub already said.
 
 ### Stubs
 
 #### Added
 
-- `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()` on `ThirdPartyRequest` and `ThirdPartyBlock`.
-- `UnverifiedBiscuit::appendThirdParty()`.
+- The methods added to the extension.
 
 ### Symfony bundle
 

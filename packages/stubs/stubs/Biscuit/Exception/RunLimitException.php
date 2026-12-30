@@ -16,6 +16,7 @@ namespace Biscuit\Exception;
  *
  * `getCode()` identifies the limit that was hit:
  *
+ * - `0` not exactly one fact, from {@see \Biscuit\Auth\Authorizer::queryExactlyOne()}
  * - `1` too many facts generated
  * - `2` too many engine iterations
  * - `3` too much time spent (default limit is 1 ms)

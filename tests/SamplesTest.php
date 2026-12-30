@@ -6,19 +6,14 @@ namespace Biscuit\Tests;
 
 use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\Biscuit;
-use Biscuit\Auth\BlockBuilder;
 use Biscuit\Auth\DeserializationLimits;
 use Biscuit\Auth\FailedCheck;
-use Biscuit\Auth\PrivateKey;
 use Biscuit\Auth\PublicKey;
-use Biscuit\Auth\ThirdPartyRequest;
 use Biscuit\Exception\AuthorizationException;
 use Biscuit\Exception\AuthorizerBuildException;
 use Biscuit\Exception\BiscuitException;
-use Biscuit\Exception\BlockAppendException;
 use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\FormatException;
-use Biscuit\Exception\ThirdPartyBlockAppendException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -89,35 +84,6 @@ class SamplesTest extends TestCase
             PublicKey::fromBytes(hex2bin(self::samples()['root_public_key'])),
             new DeserializationLimits(allowSealedTokens: false),
         );
-    }
-
-    #[Test]
-    public function sealedTokenRejectsBlock(): void
-    {
-        $sealed = self::token('test020_sealed.bc');
-
-        $this->expectException(BlockAppendException::class);
-        $this->expectExceptionMessage('tried to append a block to a sealed token');
-
-        $sealed->append(new BlockBuilder('group("admin")'));
-    }
-
-    #[Test]
-    public function sealedTokenRejectsThirdPartyBlock(): void
-    {
-        $sealed = self::token('test020_sealed.bc');
-        $thirdParty = PrivateKey::generate();
-        $lastSignature = hex2bin($sealed->revocationIds()[$sealed->blockCount() - 1]);
-        $previousSignatureField = "\x1a" . chr(strlen($lastSignature));
-        $block = ThirdPartyRequest::fromBytes($previousSignatureField . $lastSignature)->createBlock(
-            $thirdParty,
-            new BlockBuilder('group("admin")'),
-        );
-
-        $this->expectException(ThirdPartyBlockAppendException::class);
-        $this->expectExceptionMessage('tried to append a block to a sealed token');
-
-        $sealed->appendThirdParty($thirdParty->getPublicKey(), $block);
     }
 
     private static function expectedOutcome(array $result): array

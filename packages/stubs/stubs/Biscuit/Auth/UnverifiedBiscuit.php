@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Biscuit\Auth;
 
 use Biscuit\Exception\Base64Exception;
+use Biscuit\Exception\BiscuitBuildException;
 use Biscuit\Exception\BlockAppendException;
 use Biscuit\Exception\BuilderStateException;
+use Biscuit\Exception\BytesException;
 use Biscuit\Exception\DeserializationLimitException;
 use Biscuit\Exception\SignatureException;
 use Biscuit\Exception\SnapshotException;
 use Biscuit\Exception\ThirdPartyBlockAppendException;
+use Biscuit\Exception\ThirdPartyException;
 use Error;
 use TypeError;
 
@@ -31,9 +34,26 @@ use TypeError;
 class UnverifiedBiscuit
 {
     /**
-     * Instances are obtained through {@see UnverifiedBiscuit::fromBase64()}.
+     * Instances are obtained through {@see UnverifiedBiscuit::fromBase64()} or
+     * {@see UnverifiedBiscuit::fromBytes()}.
      */
     private function __construct() {}
+
+    /**
+     * Deserializes a token from raw bytes (binary string), without verifying
+     * its signatures.
+     *
+     * @param DeserializationLimits|null $limits Restrictions on the token. Null allows everything.
+     *
+     * @throws DeserializationLimitException If the token does not respect $limits.
+     * @throws BytesException If the input is not a valid token.
+     */
+    public static function fromBytes(string $data, ?DeserializationLimits $limits = null): UnverifiedBiscuit
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::fromBytes() should be implemented by the biscuit_php extension.',
+        );
+    }
 
     /**
      * Deserializes a token from a URL-safe base64 string, without verifying
@@ -48,6 +68,32 @@ class UnverifiedBiscuit
     {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::fromBase64() should be implemented by the biscuit_php extension.',
+        );
+    }
+
+    /**
+     * Serializes the token to raw bytes.
+     *
+     * @return list<int>
+     *
+     * @throws BytesException If the token cannot be serialized.
+     */
+    public function toBytes(): array
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::toBytes() should be implemented by the biscuit_php extension.',
+        );
+    }
+
+    /**
+     * Serializes the token to a URL-safe base64 string.
+     *
+     * @throws Base64Exception If the token cannot be serialized.
+     */
+    public function toBase64(): string
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::toBase64() should be implemented by the biscuit_php extension.',
         );
     }
 
@@ -86,6 +132,17 @@ class UnverifiedBiscuit
     }
 
     /**
+     * Returns a sealed copy of the token. No block can be appended to a sealed
+     * token.
+     *
+     * @throws BiscuitBuildException If the token is already sealed.
+     */
+    public function seal(): UnverifiedBiscuit
+    {
+        throw new Error('Biscuit\Auth\UnverifiedBiscuit::seal() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
      * Adds an attenuation block and returns the new token; the original
      * token is left unchanged.
      *
@@ -102,8 +159,7 @@ class UnverifiedBiscuit
      * and returns the new token; the original token is left unchanged.
      *
      * The block must be signed for this token, but the key that signed it is
-     * not checked. Read it with {@see Biscuit::blockExternalKey()} after
-     * {@see UnverifiedBiscuit::verify()}.
+     * not checked. Read it with {@see UnverifiedBiscuit::blockExternalKey()}.
      *
      * @throws ThirdPartyBlockAppendException If the block cannot be appended.
      */
@@ -111,6 +167,19 @@ class UnverifiedBiscuit
     {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::appendThirdParty() should be implemented by the biscuit_php extension.',
+        );
+    }
+
+    /**
+     * Creates the request to send to a third party so it can produce a
+     * signed block for this token.
+     *
+     * @throws ThirdPartyException If the token is sealed.
+     */
+    public function thirdPartyRequest(): ThirdPartyRequest
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::thirdPartyRequest() should be implemented by the biscuit_php extension.',
         );
     }
 
@@ -130,6 +199,32 @@ class UnverifiedBiscuit
     {
         throw new Error(
             'Biscuit\Auth\UnverifiedBiscuit::revocationIds() should be implemented by the biscuit_php extension.',
+        );
+    }
+
+    /**
+     * Returns the external public key of the given block, or null when the
+     * block has none.
+     *
+     * @throws SnapshotException If the block index is out of range.
+     */
+    public function blockExternalKey(int $index): ?PublicKey
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::blockExternalKey() should be implemented by the biscuit_php extension.',
+        );
+    }
+
+    /**
+     * Returns the external public key of each block, in order, or null for the
+     * blocks that have none (see {@see UnverifiedBiscuit::blockExternalKey()}).
+     *
+     * @return list<PublicKey|null>
+     */
+    public function externalPublicKeys(): array
+    {
+        throw new Error(
+            'Biscuit\Auth\UnverifiedBiscuit::externalPublicKeys() should be implemented by the biscuit_php extension.',
         );
     }
 

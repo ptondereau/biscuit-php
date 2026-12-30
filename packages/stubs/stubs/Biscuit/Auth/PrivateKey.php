@@ -95,6 +95,38 @@ class PrivateKey
     }
 
     /**
+     * Returns the signature algorithm of the key.
+     *
+     * @throws PrivateKeyException If the algorithm is not a case of {@see Algorithm}.
+     */
+    public function getAlgorithm(): Algorithm
+    {
+        throw new Error('Biscuit\Auth\PrivateKey::getAlgorithm() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Serializes the key to a PEM document.
+     *
+     * @throws PrivateKeyException If the key cannot be serialized.
+     */
+    public function toPem(): string
+    {
+        throw new Error('Biscuit\Auth\PrivateKey::toPem() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
+     * Serializes the key to DER bytes.
+     *
+     * @return list<int>
+     *
+     * @throws PrivateKeyException If the key cannot be serialized.
+     */
+    public function toDer(): array
+    {
+        throw new Error('Biscuit\Auth\PrivateKey::toDer() should be implemented by the biscuit_php extension.');
+    }
+
+    /**
      * Serializes the key to its algorithm-prefixed hex form (`<algorithm>-private/<hex>`).
      *
      * @return non-empty-string

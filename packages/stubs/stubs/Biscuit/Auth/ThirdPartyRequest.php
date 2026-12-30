@@ -33,6 +33,7 @@ class ThirdPartyRequest
 {
     /**
      * Instances are obtained through {@see Biscuit::thirdPartyRequest()},
+     * {@see UnverifiedBiscuit::thirdPartyRequest()},
      * {@see ThirdPartyRequest::fromBase64()} or
      * {@see ThirdPartyRequest::fromBytes()}.
      */
@@ -67,7 +68,6 @@ class ThirdPartyRequest
      *
      * @return list<int>
      *
-     * @throws BuilderStateException If the request has already been consumed.
      * @throws BytesException If the request cannot be serialized.
      */
     public function toBytes(): array
@@ -80,7 +80,6 @@ class ThirdPartyRequest
     /**
      * Serializes the request to a URL-safe base64 string.
      *
-     * @throws BuilderStateException If the request has already been consumed.
      * @throws Base64Exception If the request cannot be serialized.
      */
     public function toBase64(): string
@@ -94,10 +93,7 @@ class ThirdPartyRequest
      * Creates a {@see ThirdPartyBlock} signed with the third party's
      * private key.
      *
-     * The request is consumed by this call: calling it a second time throws
-     * a {@see BuilderStateException}.
-     *
-     * @throws BuilderStateException If the request or $block has already been consumed.
+     * @throws BuilderStateException If $block has already been consumed.
      * @throws ThirdPartyException If the block cannot be created.
      */
     public function createBlock(#[SensitiveParameter] PrivateKey $private_key, BlockBuilder $block): ThirdPartyBlock

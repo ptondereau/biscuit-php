@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Biscuit\Tests;
 
+use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\BiscuitBuilder;
 use Biscuit\Auth\KeyPair;
 use Biscuit\Auth\PrivateKey;
@@ -22,8 +23,8 @@ class SensitiveParameterTest extends TestCase
      */
     #[Test]
     #[RequiresPhp('>= 8.2')]
-    #[DataProvider('privateKeyParameters')]
-    public function privateKeyParameterIsSensitive(string $class, string $method, string $parameter): void
+    #[DataProvider('sensitiveParameters')]
+    public function parameterIsSensitive(string $class, string $method, string $parameter): void
     {
         $reflection = new ReflectionParameter([$class, $method], $parameter);
 
@@ -33,7 +34,7 @@ class SensitiveParameterTest extends TestCase
     /**
      * @return iterable<string, array{class-string, string, string}>
      */
-    public static function privateKeyParameters(): iterable
+    public static function sensitiveParameters(): iterable
     {
         yield 'PrivateKey::__construct' => [PrivateKey::class, '__construct', 'data'];
         yield 'PrivateKey::fromBytes' => [PrivateKey::class, 'fromBytes', 'data'];
@@ -41,6 +42,7 @@ class SensitiveParameterTest extends TestCase
         yield 'PrivateKey::fromDer' => [PrivateKey::class, 'fromDer', 'der'];
         yield 'KeyPair::fromPrivateKey' => [KeyPair::class, 'fromPrivateKey', 'private_key'];
         yield 'BiscuitBuilder::build' => [BiscuitBuilder::class, 'build', 'root'];
+        yield 'AuthorizerBuilder::build' => [AuthorizerBuilder::class, 'build', 'token'];
         yield 'ThirdPartyRequest::createBlock' => [ThirdPartyRequest::class, 'createBlock', 'private_key'];
     }
 }

@@ -12,9 +12,9 @@ use Biscuit\Auth\ThirdPartyBlock;
 use Biscuit\Auth\ThirdPartyRequest;
 use Biscuit\Auth\UnverifiedBiscuit;
 use Biscuit\Exception\Base64Exception;
-use Biscuit\Exception\BuilderStateException;
 use Biscuit\Exception\BytesException;
 use Biscuit\Exception\ThirdPartyBlockAppendException;
+use Biscuit\Exception\ThirdPartyException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -58,6 +58,7 @@ class ThirdPartyTest extends TestCase
 
         $unverified = UnverifiedBiscuit::fromBase64($token->toBase64())->appendThirdParty($block);
 
+        static::assertSame($thirdParty->getPublicKey()->toHex(), $unverified->blockExternalKey(1)?->toHex());
         self::assertCarriesBlock($unverified->verify($root->getPublicKey()), $thirdParty);
     }
 
@@ -73,22 +74,50 @@ class ThirdPartyTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('serializers')]
-    public function consumedRequestCannotBeSerialized(string $serializer): void
+    public function requestSignsSeveralBlocks(): void
     {
-        $request = self::token()->thirdPartyRequest();
-        $request->createBlock(PrivateKey::generate(), self::block());
+        $token = self::token();
+        $request = $token->thirdPartyRequest();
 
-        $this->expectException(BuilderStateException::class);
-        $this->expectExceptionMessage('third-party request has already been consumed');
+        foreach ([PrivateKey::generate(), PrivateKey::generate()] as $thirdParty) {
+            $block = $request->createBlock($thirdParty, self::block());
 
-        $request->{$serializer}();
+            self::assertCarriesBlock($token->appendThirdParty($thirdParty->getPublicKey(), $block), $thirdParty);
+        }
     }
 
-    public static function serializers(): iterable
+    #[Test]
+    public function unverifiedTokenCreatesTheRequest(): void
     {
-        yield 'toBytes' => ['toBytes'];
-        yield 'toBase64' => ['toBase64'];
+        $token = self::token();
+        $thirdParty = PrivateKey::generate();
+        $request = UnverifiedBiscuit::fromBase64($token->toBase64())->thirdPartyRequest();
+
+        $block = $request->createBlock($thirdParty, self::block());
+
+        self::assertCarriesBlock($token->appendThirdParty($thirdParty->getPublicKey(), $block), $thirdParty);
+    }
+
+    #[Test]
+    public function sealedTokenRejectsThirdPartyBlock(): void
+    {
+        $token = self::token();
+        $thirdParty = PrivateKey::generate();
+        $block = $token->thirdPartyRequest()->createBlock($thirdParty, self::block());
+
+        $this->expectException(ThirdPartyBlockAppendException::class);
+        $this->expectExceptionMessage('tried to append a block to a sealed token');
+
+        $token->seal()->appendThirdParty($thirdParty->getPublicKey(), $block);
+    }
+
+    #[Test]
+    public function sealedTokenCannotCreateARequest(): void
+    {
+        $this->expectException(ThirdPartyException::class);
+        $this->expectExceptionMessage('tried to append a block to a sealed token');
+
+        self::token()->seal()->thirdPartyRequest();
     }
 
     #[Test]
