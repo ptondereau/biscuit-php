@@ -49,9 +49,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `BiscuitAuthenticator` and `TestBiscuitAuthenticator` return a `BiscuitPostAuthenticationToken`, whose `getBiscuit()` holds the verified token. `BiscuitVoter` reads it from there, so policies work with your own user class.
 - Autowiring aliases for `AuthenticationFailureResponseFactory` and `AuthorizerBuilderFactory`.
 - `biscuit.user_provider` lets a stateful firewall use `BiscuitUser`. Declare it under `security.providers`: the session drops the `BiscuitUser`, so every request must carry its token. `BiscuitUser` used to fail the first response, because the Biscuit cannot be serialized into the session.
+- `biscuit.run_limits` sets the Datalog run limits of the voter, of `biscuit.security.validate_checks` and of `biscuit:policy:test`.
 
 #### Fixed
 
+- `BiscuitVoter` logs a warning when a run limit stops a policy check. It denied access without a trace.
 - `TestBiscuitAuthenticator` works in a firewall. Its `createToken()` threw a `LogicException`, but Symfony calls it on every successful authentication, so no request could authenticate with it.
 
 ### Tooling

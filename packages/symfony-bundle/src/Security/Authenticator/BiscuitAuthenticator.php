@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Biscuit\BiscuitBundle\Security\Authenticator;
 
-use Biscuit\Auth\AuthorizerBuilder;
 use Biscuit\Auth\Biscuit;
+use Biscuit\Auth\Policy;
+use Biscuit\BiscuitBundle\Authorizer\AuthorizerBuilderFactory;
 use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Key\KeyManager;
 use Biscuit\BiscuitBundle\Revocation\RevocationChecker;
@@ -43,6 +44,7 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
         private readonly ?AuthenticationFailureResponseFactory $failureResponseFactory = null,
         private readonly bool $loadUserFromProvider = false,
         private readonly bool $validateChecks = false,
+        private readonly AuthorizerBuilderFactory $authorizerBuilderFactory = new AuthorizerBuilderFactory(),
     ) {
     }
 
@@ -135,8 +137,9 @@ final class BiscuitAuthenticator extends AbstractAuthenticator implements Authen
 
     private function authorizeChecks(Biscuit $biscuit): void
     {
-        $builder = new AuthorizerBuilder('allow if true');
-        $builder->setTime();
+        $policy = 'allow if true';
+        $builder = $this->authorizerBuilderFactory->create($policy);
+        $builder->addPolicy(new Policy($policy));
 
         try {
             $builder->build($biscuit)->authorize();

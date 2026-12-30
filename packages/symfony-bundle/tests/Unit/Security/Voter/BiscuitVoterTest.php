@@ -15,14 +15,17 @@ use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
 use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
 use Biscuit\BiscuitBundle\Security\Voter\BiscuitVoter;
 use Biscuit\BiscuitBundle\Token\Template\Applier;
+use Biscuit\Exception\RunLimitException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionMethod;
+use Symfony\Component\ErrorHandler\BufferingLogger;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Throwable;
@@ -446,6 +449,27 @@ final class BiscuitVoterTest extends TestCase
         $token->method('getUser')->willReturn(new BiscuitUser($this->buildAgentToken(), 'agent-1'));
 
         self::assertSame(Voter::ACCESS_DENIED, $voter->vote($token, [], ['credit']));
+    }
+
+    #[Test]
+    public function itLogsWhenARunLimitStopsAPolicyCheck(): void
+    {
+        $logger = new BufferingLogger();
+        $voter = new BiscuitVoter(
+            new PolicyRegistry(['agent' => 'allow if role("agent")']),
+            null,
+            new AuthorizerBuilderFactory(runLimits: ['max_time' => 0.0]),
+            $logger,
+        );
+        $token = new UsernamePasswordToken(new BiscuitUser($this->buildAgentToken(), 'agent-1'), 'main');
+
+        $vote = $voter->vote($token, [], ['agent']);
+        [[$level, $message, $context]] = $logger->cleanLogs();
+
+        self::assertSame(Voter::ACCESS_DENIED, $vote);
+        self::assertSame(['warning', 'Biscuit policy check reached a run limit'], [$level, $message]);
+        self::assertSame('agent', $context['policy']);
+        self::assertInstanceOf(RunLimitException::class, $context['exception']);
     }
 
     #[Test]

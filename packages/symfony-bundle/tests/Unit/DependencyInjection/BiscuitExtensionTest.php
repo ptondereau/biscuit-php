@@ -398,9 +398,10 @@ final class BiscuitExtensionTest extends TestCase
 
         $factory = $this->container->getDefinition('biscuit.authorizer_builder_factory');
 
-        self::assertCount(2, $factory->getArguments());
+        self::assertCount(3, $factory->getArguments());
         self::assertSame('biscuit.template_applier', (string) $factory->getArgument(0));
         self::assertSame('%biscuit.authorizer_fact_templates%', $factory->getArgument(1));
+        self::assertSame('%biscuit.run_limits%', $factory->getArgument(2));
     }
 
     #[Test]

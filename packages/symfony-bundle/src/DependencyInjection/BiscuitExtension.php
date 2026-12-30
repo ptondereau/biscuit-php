@@ -241,6 +241,7 @@ final class BiscuitExtension extends Extension
             'biscuit.token_templates' => $config['token_templates'],
             'biscuit.block_templates' => $config['block_templates'],
             'biscuit.authorizer_fact_templates' => $config['authorizer_fact_templates'],
+            'biscuit.run_limits' => $config['run_limits'],
         ];
 
         foreach ($parameters as $name => $value) {

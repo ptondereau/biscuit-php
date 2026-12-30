@@ -9,17 +9,20 @@ use Biscuit\BiscuitBundle\Token\Template\Applier;
 use Biscuit\BiscuitBundle\Token\Template\Template;
 
 /**
- * Single place where an authorizer is set up, so `BiscuitVoter` and
- * `biscuit:policy:test` evaluate a policy against the same facts.
+ * Single place where an authorizer is set up, so `BiscuitVoter`,
+ * `BiscuitAuthenticator` and `biscuit:policy:test` use the same facts and the
+ * same run limits.
  */
 final class AuthorizerBuilderFactory
 {
     /**
      * @param array<string, array{facts?: list<non-empty-string>, checks?: list<non-empty-string>, rules?: list<non-empty-string>}> $authorizerFactTemplates
+     * @param array{max_facts?: int|null, max_iterations?: int|null, max_time?: float|null, max_steps?: int|null} $runLimits
      */
     public function __construct(
         private readonly ?Applier $applier = null,
         private readonly array $authorizerFactTemplates = [],
+        private readonly array $runLimits = [],
     ) {
     }
 
@@ -37,6 +40,12 @@ final class AuthorizerBuilderFactory
     {
         $builder = new AuthorizerBuilder();
         $builder->setTime();
+        $builder->setLimits(
+            maxFacts: $this->runLimits['max_facts'] ?? null,
+            maxIterations: $this->runLimits['max_iterations'] ?? null,
+            maxTime: $this->runLimits['max_time'] ?? null,
+            maxSteps: $this->runLimits['max_steps'] ?? null,
+        );
 
         if (null === $this->applier || !isset($this->authorizerFactTemplates[$policyName])) {
             return $builder;

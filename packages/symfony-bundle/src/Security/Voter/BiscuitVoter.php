@@ -10,6 +10,7 @@ use Biscuit\BiscuitBundle\DataCollector\BiscuitDataCollector;
 use Biscuit\BiscuitBundle\Policy\PolicyRegistry;
 use Biscuit\BiscuitBundle\Security\Authenticator\Token\BiscuitPostAuthenticationToken;
 use Biscuit\BiscuitBundle\Security\User\BiscuitUser;
+use Biscuit\Exception\RunLimitException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Vote;
@@ -70,7 +71,14 @@ final class BiscuitVoter extends Voter
             $this->dataCollector?->recordPolicyCheck($attribute, true, $params);
 
             return true;
-        } catch (Throwable) {
+        } catch (Throwable $e) {
+            if ($e instanceof RunLimitException) {
+                $this->logger?->warning('Biscuit policy check reached a run limit', [
+                    'policy' => $attribute,
+                    'exception' => $e,
+                ]);
+            }
+
             $this->dataCollector?->recordPolicyCheck($attribute, false, $params);
 
             return false;

@@ -61,6 +61,7 @@ return static function (ContainerConfigurator $container): void {
         ->args([
             service('biscuit.template_applier'),
             '%biscuit.authorizer_fact_templates%',
+            '%biscuit.run_limits%',
         ]);
 
     $services->set('biscuit.token_factory', BiscuitTokenFactory::class)
@@ -115,7 +116,8 @@ return static function (ContainerConfigurator $container): void {
         ->arg('$keyManager', service('biscuit.key_manager'))
         ->arg('$failureResponseFactory', service('biscuit.authentication_failure_response_factory'))
         ->arg('$loadUserFromProvider', '%biscuit.security.load_user_from_provider%')
-        ->arg('$validateChecks', '%biscuit.security.validate_checks%');
+        ->arg('$validateChecks', '%biscuit.security.validate_checks%')
+        ->arg('$authorizerBuilderFactory', service('biscuit.authorizer_builder_factory'));
 
     $services->set('biscuit.user_provider', BiscuitUserProvider::class);
 

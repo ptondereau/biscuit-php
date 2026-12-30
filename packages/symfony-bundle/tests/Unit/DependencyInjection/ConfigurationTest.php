@@ -37,6 +37,23 @@ final class ConfigurationTest extends TestCase
     }
 
     #[Test]
+    public function itKeepsTheExtensionRunLimitsByDefault(): void
+    {
+        self::assertSame(
+            ['max_facts' => null, 'max_iterations' => null, 'max_time' => null, 'max_steps' => null],
+            $this->processConfiguration([])['run_limits'],
+        );
+    }
+
+    #[Test]
+    public function itRejectsAZeroIterationLimit(): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+
+        $this->processConfiguration(['run_limits' => ['max_iterations' => 0]]);
+    }
+
+    #[Test]
     public function itHasDefaultKeysConfiguration(): void
     {
         $config = $this->processConfiguration([]);
