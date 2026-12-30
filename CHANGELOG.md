@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Extension
+
+#### Added
+
+- `ThirdPartyRequest` and `ThirdPartyBlock` have `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()`, so the third party can sign its block in another process.
+
+#### Changed
+
+- Built on biscuit-auth 7.1.0.
+- Appending a block to a sealed token fails with `tried to append a block to a sealed token`. The message was `tried to seal an already sealed token`.
+
+### Stubs
+
+#### Added
+
+- `toBase64()`, `toBytes()`, `fromBase64()` and `fromBytes()` on `ThirdPartyRequest` and `ThirdPartyBlock`.
+
 ### Symfony bundle
 
 #### Added
@@ -19,6 +36,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 #### Fixed
 
 - `TestBiscuitAuthenticator` works in a firewall. Its `createToken()` threw a `LogicException`, but Symfony calls it on every successful authentication, so no request could authenticate with it.
+
+### Tooling
+
+#### Changed
+
+- Mago 1.74.0.
 
 ## [0.8.4] - 2026-12-11
 

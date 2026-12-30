@@ -1,0 +1,118 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Biscuit\Tests;
+
+use Biscuit\Auth\Biscuit;
+use Biscuit\Auth\BiscuitBuilder;
+use Biscuit\Auth\BlockBuilder;
+use Biscuit\Auth\PrivateKey;
+use Biscuit\Auth\ThirdPartyBlock;
+use Biscuit\Auth\ThirdPartyRequest;
+use Biscuit\Exception\Base64Exception;
+use Biscuit\Exception\BuilderStateException;
+use Biscuit\Exception\BytesException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+class ThirdPartyTest extends TestCase
+{
+    #[Test]
+    public function requestAndBlockSurviveBase64(): void
+    {
+        $token = self::token();
+        $thirdParty = PrivateKey::generate();
+
+        $request = ThirdPartyRequest::fromBase64($token->thirdPartyRequest()->toBase64());
+        $block = ThirdPartyBlock::fromBase64($request->createBlock($thirdParty, self::block())->toBase64());
+
+        self::assertCarriesBlock($token->appendThirdParty($thirdParty->getPublicKey(), $block), $thirdParty);
+    }
+
+    #[Test]
+    public function requestAndBlockSurviveBytes(): void
+    {
+        $token = self::token();
+        $thirdParty = PrivateKey::generate();
+
+        $request = ThirdPartyRequest::fromBytes(pack('C*', ...$token->thirdPartyRequest()->toBytes()));
+        $block = ThirdPartyBlock::fromBytes(pack(
+            'C*',
+            ...$request->createBlock($thirdParty, self::block())->toBytes(),
+        ));
+
+        self::assertCarriesBlock($token->appendThirdParty($thirdParty->getPublicKey(), $block), $thirdParty);
+    }
+
+    #[Test]
+    #[DataProvider('serializers')]
+    public function consumedRequestCannotBeSerialized(string $serializer): void
+    {
+        $request = self::token()->thirdPartyRequest();
+        $request->createBlock(PrivateKey::generate(), self::block());
+
+        $this->expectException(BuilderStateException::class);
+        $this->expectExceptionMessage('third-party request has already been consumed');
+
+        $request->{$serializer}();
+    }
+
+    public static function serializers(): iterable
+    {
+        yield 'toBytes' => ['toBytes'];
+        yield 'toBase64' => ['toBase64'];
+    }
+
+    #[Test]
+    public function requestWithoutPreviousSignatureIsRejected(): void
+    {
+        $this->expectException(BytesException::class);
+
+        ThirdPartyRequest::fromBytes('');
+    }
+
+    /** @param class-string<ThirdPartyRequest|ThirdPartyBlock> $class */
+    #[Test]
+    #[DataProvider('messages')]
+    public function invalidBytesThrowBytesException(string $class): void
+    {
+        $this->expectException(BytesException::class);
+
+        $class::fromBytes('garbage-bytes');
+    }
+
+    /** @param class-string<ThirdPartyRequest|ThirdPartyBlock> $class */
+    #[Test]
+    #[DataProvider('messages')]
+    public function invalidBase64ThrowsBase64Exception(string $class): void
+    {
+        $this->expectException(Base64Exception::class);
+
+        $class::fromBase64('not base64!');
+    }
+
+    public static function messages(): iterable
+    {
+        yield 'request' => [ThirdPartyRequest::class];
+        yield 'block' => [ThirdPartyBlock::class];
+    }
+
+    private static function assertCarriesBlock(Biscuit $token, PrivateKey $thirdParty): void
+    {
+        static::assertSame(2, $token->blockCount());
+        static::assertSame("group(\"admin\");\n", $token->blockSource(1));
+        static::assertSame($thirdParty->getPublicKey()->toHex(), $token->blockExternalKey(1)?->toHex());
+    }
+
+    private static function token(): Biscuit
+    {
+        return (new BiscuitBuilder('user("alice")'))->build(PrivateKey::generate());
+    }
+
+    private static function block(): BlockBuilder
+    {
+        return new BlockBuilder('group("admin")');
+    }
+}
