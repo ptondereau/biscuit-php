@@ -134,7 +134,8 @@ class AuthorizerBuilder
      * Limits apply to `authorize()` and `query()`; exceeding one throws a
      * {@see RunLimitException}. Arguments left null keep the current value
      * (defaults: 1000 facts, 100 iterations, 0.001 seconds, 1000 steps). Limits are
-     * preserved in snapshots.
+     * preserved in snapshots. Give {@see AuthorizerLimits} to a call to replace them
+     * for this call only.
      *
      * @param int|null $maxFacts Maximum number of facts the engine may generate.
      * @param int|null $maxIterations Maximum number of inference iterations.

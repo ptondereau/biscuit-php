@@ -1,8 +1,8 @@
 #![allow(non_snake_case)]
 
 use std::collections::HashMap;
-use std::time::Duration;
 
+use biscuit_auth::error::{RunLimit, Token};
 use ext_php_rs::binary_slice::BinarySlice;
 use ext_php_rs::prelude::*;
 
@@ -12,10 +12,10 @@ use crate::builders::BlockBuilder;
 use crate::datalog::{Check, Fact, Policy, Rule};
 use crate::errors::{BiscuitError, BuildKind, DatalogKind, FormatKind, ResultExt};
 use crate::helpers::{
-    MixedValue, collect_scope_params, collect_term_params, get_builder, non_negative, take_builder,
-    value_error,
+    MixedValue, collect_scope_params, collect_term_params, get_builder, take_builder,
 };
 use crate::keys::PublicKey;
+use crate::limits::AuthorizerLimits;
 
 #[php_class]
 #[php(name = "Biscuit\\Auth\\Authorizer")]
@@ -45,9 +45,13 @@ impl Authorizer {
         self.0.fact_count()
     }
 
-    pub fn authorize(&mut self) -> PhpResult<MatchedPolicy> {
+    pub fn authorize(&mut self, limits: Option<&AuthorizerLimits>) -> PhpResult<MatchedPolicy> {
         let (_, _, _, policies) = self.0.dump();
-        match self.0.authorize() {
+        let result = match limits.map(|limits| limits.or(self.0.limits())) {
+            Some(limits) => self.0.authorize_with_limits(limits),
+            None => self.0.authorize(),
+        };
+        match result {
             Ok(idx) => {
                 let code = policies.get(idx).map(ToString::to_string);
                 Ok(MatchedPolicy::allow(idx, code))
@@ -60,26 +64,45 @@ impl Authorizer {
         }
     }
 
-    pub fn query(&mut self, rule: &Rule) -> PhpResult<Vec<Fact>> {
+    pub fn query(
+        &mut self,
+        rule: &Rule,
+        limits: Option<&AuthorizerLimits>,
+    ) -> PhpResult<Vec<Fact>> {
+        let rule = rule.0.clone();
         let facts: Vec<biscuit_auth::builder::Fact> =
-            self.0.query(rule.0.clone()).build(BuildKind::Authorizer)?;
-        Ok(facts.into_iter().map(Fact).collect())
-    }
-
-    pub fn query_all(&mut self, rule: &Rule) -> PhpResult<Vec<Fact>> {
-        let facts: Vec<biscuit_auth::builder::Fact> = self
-            .0
-            .query_all(rule.0.clone())
+            match limits.map(|limits| limits.or(self.0.limits())) {
+                Some(limits) => self.0.query_with_limits(rule, limits),
+                None => self.0.query(rule),
+            }
             .build(BuildKind::Authorizer)?;
         Ok(facts.into_iter().map(Fact).collect())
     }
 
-    pub fn query_exactly_one(&mut self, rule: &Rule) -> PhpResult<Fact> {
-        Ok(Fact(
-            self.0
-                .query_exactly_one(rule.0.clone())
-                .build(BuildKind::Authorizer)?,
-        ))
+    pub fn query_all(
+        &mut self,
+        rule: &Rule,
+        limits: Option<&AuthorizerLimits>,
+    ) -> PhpResult<Vec<Fact>> {
+        let rule = rule.0.clone();
+        let facts: Vec<biscuit_auth::builder::Fact> =
+            match limits.map(|limits| limits.or(self.0.limits())) {
+                Some(limits) => self.0.query_all_with_limits(rule, limits),
+                None => self.0.query_all(rule),
+            }
+            .build(BuildKind::Authorizer)?;
+        Ok(facts.into_iter().map(Fact).collect())
+    }
+
+    pub fn query_exactly_one(
+        &mut self,
+        rule: &Rule,
+        limits: Option<&AuthorizerLimits>,
+    ) -> PhpResult<Fact> {
+        let [fact] = <[Fact; 1]>::try_from(self.query(rule, limits)?)
+            .map_err(|facts| Token::RunLimit(RunLimit::UnexpectedQueryResult(1, facts.len())))
+            .build(BuildKind::Authorizer)?;
+        Ok(fact)
     }
 
     pub fn base64_snapshot(&self) -> PhpResult<String> {
@@ -187,21 +210,9 @@ impl AuthorizerBuilder {
         maxTime: Option<f64>,
         maxSteps: Option<i64>,
     ) -> PhpResult<()> {
-        let mut limits = get_builder(&self.0)?.limits().clone();
-        if let Some(max_facts) = maxFacts {
-            limits.max_facts = non_negative(max_facts, "maxFacts")?;
-        }
-        if let Some(max_iterations) = maxIterations {
-            limits.max_iterations = non_negative(max_iterations, "maxIterations")?;
-        }
-        if let Some(max_time) = maxTime {
-            limits.max_time = Duration::try_from_secs_f64(max_time).map_err(|_| {
-                value_error("maxTime must be a finite, non-negative number of seconds")
-            })?;
-        }
-        if let Some(max_steps) = maxSteps {
-            limits.max_steps = non_negative(max_steps, "maxSteps")?;
-        }
+        let current = get_builder(&self.0)?.limits();
+        let limits =
+            AuthorizerLimits::__construct(maxFacts, maxIterations, maxTime, maxSteps)?.or(current);
         self.0 = Some(take_builder(&mut self.0)?.set_limits(limits));
         Ok(())
     }

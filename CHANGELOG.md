@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `fromBytes()`, `toBytes()`, `toBase64()` and `blockExternalKey()` on `UnverifiedBiscuit`.
 - `getAlgorithm()`, `toPem()` and `toDer()` on `PublicKey` and `PrivateKey`.
 - `Authorizer::queryAll()`, `Authorizer::queryExactlyOne()` and `Authorizer::elapsedSteps()`.
+- `AuthorizerLimits` replaces the run limits of the builder for one call. Pass it as `$limits` to `authorize()`, `query()`, `queryAll()` or `queryExactlyOne()` on `Authorizer`.
 
 #### Changed
 
@@ -33,7 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 #### Added
 
-- The methods added to the extension.
+- The classes, methods and parameters added to the extension.
 
 #### Changed
 

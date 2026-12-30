@@ -12,7 +12,8 @@ namespace Biscuit\Exception;
  * Extends {@see AuthorizationException} so existing `catch` blocks keep
  * failing closed; `getMatchedPolicy()` is always null and
  * `getFailedChecks()` always empty. Raise the limits with
- * {@see \Biscuit\Auth\AuthorizerBuilder::setLimits()}.
+ * {@see \Biscuit\Auth\AuthorizerBuilder::setLimits()}, or for one call with
+ * {@see \Biscuit\Auth\AuthorizerLimits}.
  *
  * `getCode()` identifies the limit that was hit:
  *

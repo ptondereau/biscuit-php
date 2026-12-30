@@ -48,6 +48,7 @@ pub fn get_module(module: ModuleBuilder) -> ModuleBuilder {
         .class::<UnverifiedBiscuit>()
         .class::<BlockLimits>()
         .class::<DeserializationLimits>()
+        .class::<AuthorizerLimits>()
         .class::<Authorizer>()
         .class::<AuthorizerBuilder>()
         .class::<BiscuitBuilder>()

@@ -1,11 +1,12 @@
 #![allow(non_snake_case)]
 
 use std::borrow::Cow;
+use std::time::Duration;
 
 use biscuit_auth::limits;
 use ext_php_rs::prelude::*;
 
-use crate::helpers::non_negative;
+use crate::helpers::{non_negative, value_error};
 use crate::keys::Algorithm;
 
 // Rust cases keep the biscuit-auth names. `#[php(name)]` gives the PHP name when
@@ -356,3 +357,50 @@ limits_constructors!(
         }
     }
 );
+
+#[php_class]
+#[php(name = "Biscuit\\Auth\\AuthorizerLimits")]
+#[derive(Debug, Clone)]
+pub struct AuthorizerLimits {
+    max_facts: Option<u64>,
+    max_iterations: Option<u64>,
+    max_time: Option<Duration>,
+    max_steps: Option<u64>,
+}
+
+#[php_impl]
+impl AuthorizerLimits {
+    pub fn __construct(
+        maxFacts: Option<i64>,
+        maxIterations: Option<i64>,
+        maxTime: Option<f64>,
+        maxSteps: Option<i64>,
+    ) -> PhpResult<Self> {
+        let max = |value: Option<i64>, name| value.map(|v| non_negative(v, name)).transpose();
+        Ok(Self {
+            max_facts: max(maxFacts, "maxFacts")?,
+            max_iterations: max(maxIterations, "maxIterations")?,
+            max_time: maxTime
+                .map(Duration::try_from_secs_f64)
+                .transpose()
+                .map_err(|_| {
+                    value_error("maxTime must be a finite, non-negative number of seconds")
+                })?,
+            max_steps: max(maxSteps, "maxSteps")?,
+        })
+    }
+}
+
+impl AuthorizerLimits {
+    pub(crate) fn or(
+        &self,
+        base: &biscuit_auth::AuthorizerLimits,
+    ) -> biscuit_auth::AuthorizerLimits {
+        biscuit_auth::AuthorizerLimits {
+            max_facts: self.max_facts.unwrap_or(base.max_facts),
+            max_iterations: self.max_iterations.unwrap_or(base.max_iterations),
+            max_time: self.max_time.unwrap_or(base.max_time),
+            max_steps: self.max_steps.unwrap_or(base.max_steps),
+        }
+    }
+}
